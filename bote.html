@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bote · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=bote1"></head>
+<body data-page="bote">
+<header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav><a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="bote.html" data-page="bote">Bote</a></nav><div class="heart">♡</div></header>
+<main>
+<section class="hero"><div class="eyebrow"><i></i>UN PEQUEÑO TESORO<i></i></div><h1>Nuestro <span>bote</span></h1><div class="ornament"><span></span>♡<span></span></div></section>
+<section class="bote-intro"><h2>Un bote lleno de ti</h2><p>En este bote están las cosas que me gustan de ti.</p></section>
+<section class="bote-stage" aria-label="Bote interactivo con una nota secreta">
+<p class="bote-instruction" id="boteInstruction" aria-live="polite">Pulsa la tapa para abrir el bote.</p>
+<div class="jar-wrap">
+<button class="jar-lid" id="jarLid" type="button" aria-label="Abrir la tapa del bote"></button>
+<div class="jar-body">
+<div class="jar-glint"></div><div class="jar-label">cositas bonitas ♡</div>
+<button class="jar-inside" id="jarInside" type="button" aria-label="Buscar dentro del bote" tabindex="-1" disabled></button>
+<button class="red-note" id="redNote" type="button" aria-label="Abrir el papel rojo doblado"><span class="note-message">Aquí irá el texto que pondremos más adelante. ♡</span></button>
+</div></div>
+<button class="bote-reset" id="boteReset" type="button" hidden>Volver a cerrar el bote</button>
+</section>
+</main>
+<footer>Hecho con ♥ para guardar todas las cosas bonitas de ti · Ibai &amp; Ángela</footer>
+<script>
+(()=>{const lid=document.getElementById('jarLid'),inside=document.getElementById('jarInside'),note=document.getElementById('redNote'),instruction=document.getElementById('boteInstruction'),reset=document.getElementById('boteReset');let opened=false,found=false,unfolded=false;
+lid.addEventListener('click',()=>{if(opened)return;opened=true;lid.classList.add('open');lid.setAttribute('aria-label','Tapa abierta');inside.disabled=false;inside.tabIndex=0;instruction.textContent='Ahora pulsa dentro del bote para encontrar algo.';});
+inside.addEventListener('click',()=>{if(!opened||found)return;found=true;note.classList.add('visible');instruction.textContent='¡Has encontrado un papelito! Pulsa sobre él para abrirlo.';});
+note.addEventListener('click',()=>{if(!found||unfolded)return;unfolded=true;note.classList.add('unfolded');instruction.textContent='Un mensaje guardado con mucho cariño. ♡';reset.hidden=false;});
+reset.addEventListener('click',()=>{opened=false;found=false;unfolded=false;lid.classList.remove('open');lid.setAttribute('aria-label','Abrir la tapa del bote');inside.disabled=true;inside.tabIndex=-1;note.classList.remove('visible','unfolded');instruction.textContent='Pulsa la tapa para abrir el bote.';reset.hidden=true;});
+})();
+</script>
+</body></html>
