@@ -276,3 +276,13 @@ body.letter-open{overflow:hidden}
   .letters-loose .letter-card:nth-child(2){right:0;top:225px}
   .letters-loose .letter-card:nth-child(3){left:24%;top:442px}
 }
+
+
+/* Navegación de hojas para la carta larga */
+.letter-paper{padding-bottom:105px}
+.letter-page-controls{position:absolute;right:clamp(28px,6vw,78px);bottom:24px;z-index:5;display:flex;align-items:center;gap:12px}
+.letter-page-controls[hidden],.letter-page-controls button[hidden]{display:none!important}
+.letter-page-controls button{width:42px;height:42px;border:1px solid #b8758d;border-radius:50%;background:#8e3d5b;color:#fff8ee;font:28px/1 'Cormorant Garamond',serif;cursor:pointer;box-shadow:0 3px 10px #49313a33;transition:transform .2s,background .2s}
+.letter-page-controls button:hover{transform:translateX(3px);background:#a64e70}
+.letter-page-controls span{font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;color:#986276}
+@media(max-width:650px){.letter-page-controls{right:25px;bottom:18px}.letter-page-controls button{width:38px;height:38px}.letter-paper{padding-bottom:95px}}
