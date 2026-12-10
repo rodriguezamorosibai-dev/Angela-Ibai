@@ -53,3 +53,10 @@
 .float-heart{font-family:"Segoe UI Symbol","Apple Symbols",Georgia,serif!important;font-size:var(--size)!important;font-weight:400!important;color:#ff9fc4!important;text-shadow:0 0 3px #fff0f6,0 0 8px #ff8fba,0 0 17px #f45b9a,0 0 28px #dc3e83!important;filter:drop-shadow(0 0 4px #ff8fba)}
 .float-heart::before,.float-heart::after{content:none!important;display:none!important}
 .float-dot{box-shadow:0 0 4px 1px #ff9fbe,0 0 10px 2px #e95795!important}
+
+/* Google Maps integrado en Lugares */
+.google-map-wrap{width:100%;max-width:860px;margin:22px auto 0;border-radius:18px;overflow:hidden;border:1px solid #e8a7c455;box-shadow:0 12px 38px #0006;background:#170d15}
+.google-map{display:block;width:100%;height:430px;border:0;filter:saturate(.88) contrast(1.02)}
+.google-map-wrap .map-legend{margin:0;padding:15px 12px;gap:12px 22px;background:#1b1019;align-items:center}
+.map-road-distance{color:#ffd4e3;font-weight:600;letter-spacing:.3px}
+@media(max-width:600px){.google-map{height:340px}.google-map-wrap .map-legend{flex-direction:column;gap:10px}}
