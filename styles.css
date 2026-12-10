@@ -224,7 +224,7 @@ body.letter-open{overflow:hidden}
 
 /* Cartas sueltas sobre el fondo: sin sobres, títulos ni tarjetas */
 .letters-loose{max-width:980px;margin:-8px auto 70px;padding:0 28px}
-.letters-loose .letters-grid{position:relative;min-height:390px;display:block}
+.letters-loose .letters-grid{position:relative;min-height:530px;display:block}
 .letters-loose .letter-card{position:absolute;display:block;width:clamp(190px,24vw,260px);height:clamp(245px,30vw,320px);min-height:0;padding:24px;border:0;border-radius:2px;background:linear-gradient(110deg,#e8d9c5,#fff8e9 12%,#fffaf0 82%,#e8d8c1);color:#67434c;box-shadow:0 14px 32px #0008,0 2px 5px #0005;transition:transform .35s ease,box-shadow .35s ease;overflow:visible}
 .letters-loose .letter-card:nth-child(1){left:7%;top:12px;transform:rotate(-1deg)}
 .letters-loose .letter-card:nth-child(2){right:8%;top:28px;transform:rotate(8deg)}
