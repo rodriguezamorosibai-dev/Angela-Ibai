@@ -262,3 +262,17 @@ body.letter-open{overflow:hidden}
 .letters-loose .letter-card:nth-child(3) .loose-envelope{transform:translate(-50%,-50%) rotate(-5deg)}
 .letters-loose .letter-card:hover .loose-envelope{filter:brightness(1.08);box-shadow:0 19px 36px #0009,0 0 22px #ef9eb533}
 @media(max-width:650px){.loose-envelope{width:clamp(185px,61vw,230px);height:145px}}
+
+
+/* Más aire entre los sobres de la página Cartas */
+.letters-loose{max-width:1120px}
+.letters-loose .letters-grid{min-height:610px}
+.letters-loose .letter-card:nth-child(1){left:2%;top:12px}
+.letters-loose .letter-card:nth-child(2){right:2%;top:28px}
+.letters-loose .letter-card:nth-child(3){top:245px}
+@media(max-width:650px){
+  .letters-loose .letters-grid{min-height:700px}
+  .letters-loose .letter-card:nth-child(1){left:0;top:8px}
+  .letters-loose .letter-card:nth-child(2){right:0;top:225px}
+  .letters-loose .letter-card:nth-child(3){left:24%;top:442px}
+}
