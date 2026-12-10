@@ -7,11 +7,11 @@ async function refresh(){grid.innerHTML='';let a=await getAll();empty.hidden=a.l
  const layer=document.createElement('div');layer.className='ambient-layer';layer.setAttribute('aria-hidden','true');document.body.prepend(layer);
  const rand=(a,b)=>Math.random()*(b-a)+a;
  function spawn(kind){const el=document.createElement('span');el.className=kind==='heart'?'float-heart':'float-dot';
-  el.style.setProperty('--x',rand(2,98)+'vw');el.style.setProperty('--size',kind==='heart'?rand(15,34)+'px':rand(2,4.5)+'px');
+  el.style.setProperty('--x',rand(2,98)+'vw');el.style.setProperty('--size',kind==='heart'?rand(20,38)+'px':rand(3,5)+'px');
   el.style.setProperty('--duration',rand(kind==='heart'?12:9,kind==='heart'?21:16)+'s');el.style.setProperty('--drift',rand(-75,75)+'px');
-  el.style.setProperty('--tilt',rand(-28,28)+'deg');el.style.setProperty('--alpha',rand(.35,.8));layer.appendChild(el);
+  el.style.setProperty('--tilt',rand(-28,28)+'deg');el.style.setProperty('--alpha',rand(.55,.9));layer.appendChild(el);
   el.addEventListener('animationend',()=>el.remove(),{once:true});
  }
- for(let i=0;i<13;i++)setTimeout(()=>spawn(i%3===0?'heart':'dot'),i*380);
- setInterval(()=>spawn(Math.random()<.38?'heart':'dot'),520);
+ for(let i=0;i<18;i++)setTimeout(()=>spawn(i%3===0?'heart':'dot'),i*260);
+ setInterval(()=>spawn(Math.random()<.48?'heart':'dot'),420);
 })();
