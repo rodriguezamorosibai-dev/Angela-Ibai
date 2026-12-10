@@ -2,17 +2,17 @@ const page=document.body.dataset.page,grid=document.querySelector('#content'),em
 const DB='ibaiAngelaSite',STORE='items';function db(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}async function getAll(){let d=await db();return new Promise(ok=>{let r=d.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>ok(r.result.filter(x=>x.page===page).sort((a,b)=>a.time-b.time))})}async function save(x){let d=await db();return new Promise(ok=>{let r=d.transaction(STORE,'readwrite').objectStore(STORE).put(x);r.onsuccess=ok})}async function del(id){let d=await db();return new Promise(ok=>{let r=d.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=ok})}function fileData(f){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
 function draw(x){let c=document.createElement('article');c.className='memory-card';let b=document.createElement('button');b.className='delete';b.textContent='×';b.onclick=async()=>{if(confirm('¿Borrar este recuerdo?')){await del(x.id);refresh()}};c.append(b);if(x.type==='text'){let h=document.createElement('div');h.className='caption';h.contentEditable='true';h.textContent=x.title;h.onblur=()=>{x.title=h.textContent;save(x)};let p=document.createElement('p');p.contentEditable='true';p.textContent=x.body;p.onblur=()=>{x.body=p.textContent;save(x)};c.append(h,p)}else{let m=document.createElement(x.type==='image'?'img':x.type);m.src=x.data;if(x.type!=='image')m.controls=true;c.append(m);let h=document.createElement('div');h.className='caption';h.contentEditable='true';h.textContent=x.title;h.onblur=()=>{x.title=h.textContent;save(x)};c.append(h)}grid.append(c)}
 async function refresh(){grid.innerHTML='';let a=await getAll();empty.hidden=a.length>0;a.forEach(draw)}document.querySelectorAll('[data-add]').forEach(b=>b.onclick=async()=>{let type=b.dataset.add,x={id:crypto.randomUUID(),page,type,time:Date.now()};if(type==='text'){x.title='Un recuerdo';x.body='Escribe aquí tu texto…';await save(x);refresh()}else{let f=document.createElement('input');f.type='file';f.accept=type==='image'?'image/*':type==='video'?'video/*':'audio/*';f.onchange=async()=>{if(!f.files[0])return;x.data=await fileData(f.files[0]);x.title=f.files[0].name;await save(x);refresh()};f.click()}});refresh();
-/* Decoración animada: corazones y pequeñas luces que nacen desde abajo */
+/* Decoración sutil: elementos que aparecen de uno en uno y con calma */
 (()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const layer=document.createElement('div');layer.className='ambient-layer';layer.setAttribute('aria-hidden','true');document.body.prepend(layer);
  const rand=(a,b)=>Math.random()*(b-a)+a;
  function spawn(kind){const el=document.createElement('span');el.className=kind==='heart'?'float-heart':'float-dot';
-  el.style.setProperty('--x',rand(2,98)+'vw');el.style.setProperty('--size',kind==='heart'?rand(13,23)+'px':rand(3,5)+'px');
-  el.style.setProperty('--duration',rand(kind==='heart'?11:9,kind==='heart'?19:16)+'s');el.style.setProperty('--drift',rand(-75,75)+'px');
-  el.style.setProperty('--tilt',rand(-18,18)+'deg');el.style.setProperty('--alpha',rand(.65,.95));
+  el.style.setProperty('--x',rand(3,97)+'vw');el.style.setProperty('--size',kind==='heart'?rand(18,25)+'px':rand(2,3.5)+'px');
+  el.style.setProperty('--duration',rand(kind==='heart'?14:12,kind==='heart'?22:19)+'s');el.style.setProperty('--drift',rand(-38,38)+'px');
+  el.style.setProperty('--tilt',rand(-8,8)+'deg');el.style.setProperty('--alpha',rand(.48,.78));
   if(kind==='heart')el.textContent='♡';
   layer.appendChild(el);el.addEventListener('animationend',()=>el.remove(),{once:true});
  }
- for(let i=0;i<24;i++)setTimeout(()=>spawn(i%2===0?'heart':'dot'),i*210);
- setInterval(()=>spawn(Math.random()<.68?'heart':'dot'),340);
+ for(let i=0;i<3;i++)setTimeout(()=>spawn(i===1?'dot':'heart'),i*1900);
+ setInterval(()=>spawn(Math.random()<.42?'heart':'dot'),1900);
 })();
