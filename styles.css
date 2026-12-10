@@ -83,3 +83,28 @@
 @media(max-width:520px){.dream-trips{padding-left:14px;padding-right:14px}.world-map-card{padding:9px;border-radius:16px}.world-pin text{font-size:11px}.map-key{font-size:11px;gap:10px 16px}.trip-photo-main{height:210px}.trip-photo-pair{height:112px}.trip-copy{padding:20px 18px 23px}.trip-lead{font-size:17px}}
 
 .trip-guide-link{display:inline-block;margin-top:17px;color:#f1c2d2;text-decoration:none;font:500 11px 'DM Sans',sans-serif;letter-spacing:.7px;border-bottom:1px solid #df739877;padding-bottom:5px}.trip-guide-link:hover{color:#fff;border-color:#fff}
+
+/* Mapas geográficos claros y reconocibles */
+.world-map-card{max-width:980px}
+.world-map-stage{position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;border-radius:13px;background:#d9e3e7}
+.world-map-base{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:brightness(.72) sepia(.18) saturate(.72) hue-rotate(135deg) contrast(1.12)}
+.world-map-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.world-map-overlay .world-route{fill:none;stroke:#237fc1;stroke-width:1.15;stroke-dasharray:2.5 2.2;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #fff)}
+.world-map-overlay .world-route.japan{stroke:#d94d86}
+.world-map-overlay .world-pin circle{fill:#287fbd;stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 0 2px #17232c)}
+.world-map-overlay .world-pin.japan-pin circle{fill:#d94d86}
+.world-map-overlay .world-pin.madrid circle{fill:#c28a2e}
+.world-map-overlay .world-pin text{font:700 4.1px 'DM Sans',sans-serif;letter-spacing:.35px;fill:#17232c;stroke:#fff;stroke-width:1.3px;paint-order:stroke;stroke-linejoin:round}
+.world-map-overlay .world-pin.ny text{fill:#174d76}
+.world-map-overlay .world-pin.japan-pin text{fill:#923052}
+.map-key{padding-top:12px}
+.spain-map-stage{position:relative;width:min(100%,760px);aspect-ratio:644/458;margin:18px auto 4px;overflow:hidden;border-radius:14px;background:#e6e9e7}
+.spain-map-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(.86) sepia(.12) saturate(.55) hue-rotate(125deg) contrast(1.08)}
+.spain-map-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spain-route{fill:none;stroke:#b23e72;stroke-width:3.3;stroke-dasharray:7 6;stroke-linecap:round;filter:drop-shadow(0 0 2px white)}
+.spain-pin circle{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 3px #25303a)}
+.spain-pin.bilbao circle{fill:#238acb}
+.spain-pin.ciudad-real circle{fill:#df578e}
+.spain-pin text{font:700 14px 'DM Sans',sans-serif;letter-spacing:.7px;fill:#17232c;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.map-source-note{font-size:10px;color:#bdaab2;margin:7px 0 0;text-align:center}
+@media(max-width:600px){.world-map-stage{aspect-ratio:1.55/1}.world-map-overlay .world-pin text{font-size:4.7px}.spain-pin text{font-size:12px}}
