@@ -16,3 +16,10 @@
 .float-heart::before{content:"♡";display:block}
 .float-heart::after{content:none!important}
 .float-dot{background:#ffc0d5!important;box-shadow:0 0 7px 2px #ff9fbe,0 0 17px 5px #e95795!important}
+
+/* Contador de tiempo juntos */
+.love-counter{max-width:760px;margin:0 auto 54px;padding:34px 24px;text-align:center;border:1px solid rgba(242,213,165,.55);border-radius:20px;background:linear-gradient(145deg,rgba(30,10,20,.92),rgba(9,5,8,.88));box-shadow:0 12px 50px #0008,inset 0 0 35px #d94d8610}
+.counter-kicker{color:#e98bab;letter-spacing:4px;font-size:11px;margin:0 0 12px}.love-counter h2{font:500 clamp(29px,5vw,43px) 'Cormorant Garamond',serif;color:#f2d5a5;margin:0}.love-counter h2 span{color:#ef8eaf}.counter-date{color:#d7c0b9;font:italic 17px 'Cormorant Garamond',serif;margin:10px 0 20px}
+.counter-number{display:flex;align-items:baseline;justify-content:center;gap:12px;color:#ffe8d6}.counter-number strong{font:600 clamp(76px,13vw,120px)/1 'Cormorant Garamond',serif;text-shadow:0 0 22px #df739855}.counter-number span{font:italic 27px 'Cormorant Garamond',serif;color:#f2d5a5}
+.counter-detail{display:flex;justify-content:center;gap:clamp(14px,4vw,36px);flex-wrap:wrap;margin-top:12px;color:#d9c3c4;font-size:13px}.counter-detail b{color:#f18aab;font-size:20px;font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}.counter-note{font:italic 19px 'Cormorant Garamond',serif;color:#efb6c8;margin:22px 0 0}
+@media(max-width:520px){.love-counter{padding:28px 14px}.counter-detail{gap:12px}.counter-detail span{font-size:12px}}
