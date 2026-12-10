@@ -41,3 +41,10 @@
 .map-legend{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;color:#e6cfd5;font-size:13px;margin-top:-8px}.map-legend span{display:flex;align-items:center;gap:8px}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-dot.blue{background:#68b9ff;box-shadow:0 0 10px #68b9ff}.legend-dot.pink{background:#ff83b0;box-shadow:0 0 10px #ff83b0}
 .distance-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 20px}.distance-stat{padding:18px 10px;border:1px solid #f2d5a533;border-radius:14px;background:#ffffff06}.distance-stat span,.distance-stat small{display:block;color:#cbb5bd;font-size:12px}.distance-stat strong{display:block;font:600 clamp(21px,3vw,29px) 'Cormorant Garamond',serif;color:#f3c5d5;margin:8px 0}.distance-stat small{font-size:11px;line-height:1.5}.distance-note{font:italic 20px 'Cormorant Garamond',serif;color:#efb6c8;margin:18px 0}.route-link{display:inline-block;border:1px solid #df7398;border-radius:30px;padding:11px 20px;color:#f4c2d4;text-decoration:none;font-size:12px;letter-spacing:.7px}.route-link:hover{background:#df73981c}
 @media(max-width:600px){.distance-stats{grid-template-columns:1fr}.distance-stat{padding:14px}.map-legend{gap:14px}.map-sea-label{font-size:9px}}
+
+/* Ajustes del mapa: ruta y distancia integradas en el recorrido */
+.route-distance-label rect{fill:#351b2a;stroke:#f2a9c5;stroke-width:1.4;filter:drop-shadow(0 0 8px #ed80aa66)}
+.route-distance-label text{font:700 14px 'DM Sans',sans-serif;letter-spacing:1.1px;fill:#ffe4ef}
+.route-distance-label .route-distance-sub{font-size:8px;letter-spacing:1.2px;fill:#e9b7ca}
+.distance-stats{display:none!important}
+@media(max-width:600px){.spain-map-wrap{max-width:100%;margin-top:8px}.map-label text{font-size:11px}.route-distance-label text{font-size:13px}}
