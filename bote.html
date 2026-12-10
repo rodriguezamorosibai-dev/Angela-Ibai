@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bote · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=bote2"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bote · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=bote3"></head>
 <body data-page="bote">
 <header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav><a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="bote.html" data-page="bote">Bote</a></nav><div class="heart">♡</div></header>
 <main>
@@ -24,7 +24,7 @@
 function updatePaper(){counter.textContent='Papelito '+number;note.querySelector('.note-message').textContent='Aquí irá el texto del papelito '+number+'. ♡';note.setAttribute('aria-label','Abrir el papelito número '+number);}
 lid.addEventListener('click',()=>{if(opened)return;opened=true;lid.classList.add('open');lid.setAttribute('aria-label','Tapa abierta');inside.disabled=false;inside.tabIndex=0;instruction.textContent='Ahora pulsa dentro del bote para sacar un papelito.';});
 inside.addEventListener('click',()=>{if(!opened||found||animating)return;found=true;updatePaper();note.classList.remove('unfolded','returning');void note.offsetWidth;note.classList.add('visible');counter.hidden=false;instruction.textContent='¡Has sacado un papelito! Pulsa sobre él para leerlo.';});
-note.addEventListener('click',()=>{if(!found||animating)return;if(!unfolded){unfolded=true;note.classList.add('unfolded');instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo y sacar otro. ♡';return;}animating=true;note.classList.remove('unfolded');note.classList.add('returning');instruction.textContent='El papel vuelve al bote…';window.setTimeout(()=>{note.classList.remove('visible','returning');found=true;unfolded=false;number++;updatePaper();note.classList.add('visible');animating=false;instruction.textContent='¡Ha salido otro papelito! Pulsa sobre él para abrirlo. ♡';},600);});
+note.addEventListener('click',()=>{if(!found||animating)return;if(!unfolded){unfolded=true;note.classList.add('unfolded');instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo y sacar otro. ♡';return;}animating=true;note.classList.remove('unfolded');note.classList.add('returning');instruction.textContent='El papel vuelve al bote…';window.setTimeout(()=>{note.classList.remove('visible','returning');found=false;unfolded=false;number++;updatePaper();animating=false;instruction.textContent='El papelito está guardado. Pulsa de nuevo dentro del bote para sacar otro. ♡';},600);});
 })();
 </script>
 </body></html>
