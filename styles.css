@@ -125,3 +125,31 @@
 .spain-distance-label .distance-sub{font-size:6.5px;letter-spacing:.35px;fill:#e9b7ca}
 .distance-note{margin-top:19px}
 @media(max-width:600px){.spain-map-stage{padding:5px}.spain-pin text{font-size:12px}.spain-distance-label text{font-size:11px}.spain-distance-label .distance-sub{font-size:6px}}
+
+
+/* Apartado interactivo: el bote de las cosas bonitas */
+.bote-intro{max-width:760px;margin:0 auto 28px;padding:0 22px;text-align:center}
+.bote-intro h2{font:500 clamp(32px,5vw,48px) 'Cormorant Garamond',serif;color:var(--gold);margin:0 0 10px}
+.bote-intro p{font:italic clamp(19px,2.7vw,25px)/1.5 'Cormorant Garamond',serif;color:#e8cbd5;margin:0}
+.bote-stage{min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px 65px;position:relative}
+.bote-instruction{font:italic 17px 'Cormorant Garamond',serif;color:#d9bdc8;text-align:center;min-height:26px;margin:0 0 22px}
+.jar-wrap{position:relative;width:230px;height:285px;margin-top:22px;filter:drop-shadow(0 18px 25px #0008)}
+.jar-body{position:absolute;inset:30px 12px 0;border:2px solid #e8c5d477;border-top:0;border-radius:25px 25px 48px 48px;background:linear-gradient(100deg,#ffffff12,#f8cfe01c 25%,#fff5 48%,#9f557322 72%,#ffffff18);box-shadow:inset 9px 0 18px #fff2,inset -10px 0 20px #0002,0 0 28px #ef9eb522;overflow:visible}
+.jar-body:before{content:"";position:absolute;top:0;left:8px;right:8px;height:18px;border:2px solid #f1d6e0aa;border-top:0;border-radius:0 0 50% 50%;background:#f6dce51c}
+.jar-glint{position:absolute;left:22px;top:53px;width:13px;height:150px;border-radius:50%;background:linear-gradient(#fff0,#fff8,#fff0);filter:blur(2px);pointer-events:none}
+.jar-label{position:absolute;left:50%;top:112px;transform:translateX(-50%);width:145px;padding:10px 5px;text-align:center;border:1px solid #f3d7c877;background:#2a1420b8;color:#f7dce7;font:italic 21px 'Cormorant Garamond',serif;letter-spacing:1px;border-radius:5px;pointer-events:none}
+.jar-lid{position:absolute;z-index:3;top:0;left:25px;width:180px;height:38px;border:2px solid #d6a9b8;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,#f8e7e9,#b77d91 55%,#6e4057);box-shadow:0 5px 9px #0007;cursor:pointer;transform-origin:20% 85%;transition:transform .65s cubic-bezier(.2,.8,.2,1),top .65s}
+.jar-lid:before{content:"";position:absolute;left:12px;right:12px;top:5px;height:5px;border-radius:8px;background:#fff9}
+.jar-lid.open{transform:translate(-45px,-48px) rotate(-35deg)}
+.jar-inside{position:absolute;z-index:2;inset:30px 12px 0;border-radius:25px 25px 48px 48px;background:transparent;border:0;cursor:pointer}
+.jar-inside:focus-visible,.jar-lid:focus-visible,.red-note:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.red-note{position:absolute;z-index:4;left:50%;top:122px;width:105px;height:83px;transform:translate(-50%,35px) rotate(-8deg) scale(.5);opacity:0;pointer-events:none;border:1px solid #8e182d;border-radius:3px;background:linear-gradient(135deg,#d94c58,#a91530 72%,#7d1026);box-shadow:0 5px 12px #0008;color:#ffe4df;cursor:pointer;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);font:500 13px 'Cormorant Garamond',serif}
+.red-note.visible{opacity:1;pointer-events:auto;transform:translate(-50%,0) rotate(-8deg) scale(1)}
+.red-note:before,.red-note:after{content:"";position:absolute;inset:0;border:1px solid #f8b5b566;clip-path:polygon(0 0,50% 50%,100% 0)}
+.red-note:after{clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.red-note.unfolded{width:230px;height:165px;top:82px;transform:translate(-50%,0) rotate(0);background:linear-gradient(145deg,#d94c58,#a91530);padding:22px 18px;z-index:5}
+.red-note.unfolded:before,.red-note.unfolded:after{display:none}
+.note-message{display:none;font:italic 18px/1.5 'Cormorant Garamond',serif;color:#fff0eb;position:relative;z-index:1}
+.red-note.unfolded .note-message{display:block}
+.bote-reset{margin-top:22px;border:1px solid #e6b6c8;border-radius:30px;padding:9px 18px;color:#edc8d6;background:#2b1420aa;font:13px 'DM Sans',sans-serif;cursor:pointer}
+@media(max-width:520px){.bote-stage{min-height:420px}.jar-wrap{transform:scale(.92);transform-origin:top center;margin-bottom:-20px}}
