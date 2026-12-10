@@ -286,3 +286,16 @@ body.letter-open{overflow:hidden}
 .letter-page-controls button:hover{transform:translateX(3px);background:#a64e70}
 .letter-page-controls span{font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;color:#986276}
 @media(max-width:650px){.letter-page-controls{right:25px;bottom:18px}.letter-page-controls button{width:38px;height:38px}.letter-paper{padding-bottom:95px}}
+
+
+/* Cartas: papel ajustado al texto y controles de página más cuidados */
+.letter-modal{align-items:center}
+.letter-paper{height:auto;max-height:94vh;min-height:0;overflow-y:auto;padding-bottom:112px}
+.letter-body{font-size:clamp(20px,2.15vw,25px);line-height:1.72}
+.letter-body p{margin-bottom:25px}
+.letter-page-controls{right:clamp(28px,6vw,78px);bottom:25px;gap:14px;padding:7px 10px 7px 14px;border:1px solid #c995a4;border-radius:999px;background:linear-gradient(135deg,#fff8ebf2,#f2dfd5f2);box-shadow:0 5px 16px #68465322,inset 0 1px 0 #fff}
+.letter-page-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #b8758d;border-radius:50%;background:radial-gradient(circle at 35% 25%,#bd7890,#843b5b 72%);color:#fff8ee;font:38px/.8 'Cormorant Garamond',serif;font-weight:500;cursor:pointer;box-shadow:0 3px 9px #49313a33,inset 0 1px 2px #ffffff55;transition:transform .22s,filter .22s,box-shadow .22s}
+.letter-page-controls button:hover{transform:scale(1.09);filter:brightness(1.12);box-shadow:0 5px 14px #8e3d5b55}
+.letter-page-controls button:disabled{opacity:.35}
+.letter-page-controls span{min-width:42px;text-align:center;font:600 11px 'DM Sans',sans-serif;letter-spacing:1.5px;color:#986276}
+@media(max-width:650px){.letter-paper{height:auto;max-height:96vh;padding:54px 27px 105px}.letter-body{font-size:20px;line-height:1.62}.letter-page-controls{right:20px;bottom:17px;padding:5px 8px 5px 11px;gap:10px}.letter-page-controls button{width:40px;height:40px;font-size:35px}}
