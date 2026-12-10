@@ -7,11 +7,12 @@ async function refresh(){grid.innerHTML='';let a=await getAll();empty.hidden=a.l
  const layer=document.createElement('div');layer.className='ambient-layer';layer.setAttribute('aria-hidden','true');document.body.prepend(layer);
  const rand=(a,b)=>Math.random()*(b-a)+a;
  function spawn(kind){const el=document.createElement('span');el.className=kind==='heart'?'float-heart':'float-dot';
-  el.style.setProperty('--x',rand(2,98)+'vw');el.style.setProperty('--size',kind==='heart'?rand(20,38)+'px':rand(3,5)+'px');
-  el.style.setProperty('--duration',rand(kind==='heart'?12:9,kind==='heart'?21:16)+'s');el.style.setProperty('--drift',rand(-75,75)+'px');
-  el.style.setProperty('--tilt',rand(-28,28)+'deg');el.style.setProperty('--alpha',rand(.55,.9));layer.appendChild(el);
-  el.addEventListener('animationend',()=>el.remove(),{once:true});
+  el.style.setProperty('--x',rand(2,98)+'vw');el.style.setProperty('--size',kind==='heart'?rand(13,23)+'px':rand(3,5)+'px');
+  el.style.setProperty('--duration',rand(kind==='heart'?11:9,kind==='heart'?19:16)+'s');el.style.setProperty('--drift',rand(-75,75)+'px');
+  el.style.setProperty('--tilt',rand(-18,18)+'deg');el.style.setProperty('--alpha',rand(.65,.95));
+  if(kind==='heart'){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M50 91 C40 82 8 58 8 34 C8 16 21 7 35 9 C43 10 48 16 50 22 C53 15 61 9 71 9 C87 9 94 21 92 37 C89 59 62 82 50 91 Z');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','3.2');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.appendChild(path);el.appendChild(svg)}
+  layer.appendChild(el);el.addEventListener('animationend',()=>el.remove(),{once:true});
  }
- for(let i=0;i<18;i++)setTimeout(()=>spawn(i%3===0?'heart':'dot'),i*260);
- setInterval(()=>spawn(Math.random()<.48?'heart':'dot'),420);
+ for(let i=0;i<24;i++)setTimeout(()=>spawn(i%2===0?'heart':'dot'),i*210);
+ setInterval(()=>spawn(Math.random()<.68?'heart':'dot'),340);
 })();
