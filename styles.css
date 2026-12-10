@@ -364,3 +364,25 @@ body.letter-open{overflow:hidden}
  .letter-page-controls{width:88%;bottom:16px}
  .letter-page-controls button{font-size:58px;min-width:60px}
 }
+
+
+/* Ajustes finales: carta más estrecha y partículas siempre detrás del contenido */
+.letter-modal{padding:3vh 5vw}
+.letter-paper{
+ width:min(90vw,920px);
+ min-height:82vh;
+ max-height:94vh;
+ padding:clamp(42px,5vw,68px) clamp(34px,7vw,78px) 118px;
+}
+.letter-body{max-width:760px;font-size:clamp(20px,2vw,24px);line-height:1.62}
+.letter-body p{margin-bottom:19px}
+@media(max-width:650px){
+ .letter-modal{padding:2vh 2vw}
+ .letter-paper{width:96vw;min-height:88vh;max-height:97vh;padding:52px 28px 108px}
+ .letter-body{font-size:20px;line-height:1.55}
+}
+
+/* Los corazones y puntitos quedan por detrás de mapas, cartas y tarjetas */
+.ambient-layer{z-index:0!important;isolation:isolate}
+.topbar,main,footer{position:relative;z-index:1}
+.letter-modal{z-index:1000}
