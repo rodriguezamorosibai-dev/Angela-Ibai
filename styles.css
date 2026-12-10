@@ -48,3 +48,8 @@
 .route-distance-label .route-distance-sub{font-size:8px;letter-spacing:1.2px;fill:#e9b7ca}
 .distance-stats{display:none!important}
 @media(max-width:600px){.spain-map-wrap{max-width:100%;margin-top:8px}.map-label text{font-size:11px}.route-distance-label text{font-size:13px}}
+
+/* Corazones flotantes: un único contorno limpio y luminoso */
+.float-heart{font-family:"Segoe UI Symbol","Apple Symbols",Georgia,serif!important;font-size:var(--size)!important;font-weight:400!important;color:#ff9fc4!important;text-shadow:0 0 3px #fff0f6,0 0 8px #ff8fba,0 0 17px #f45b9a,0 0 28px #dc3e83!important;filter:drop-shadow(0 0 4px #ff8fba)}
+.float-heart::before,.float-heart::after{content:none!important;display:none!important}
+.float-dot{box-shadow:0 0 4px 1px #ff9fbe,0 0 10px 2px #e95795!important}
