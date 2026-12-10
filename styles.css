@@ -315,3 +315,52 @@ body.letter-open{overflow:hidden}
  .letter-page-controls{bottom:18px;width:86%;gap:16px}
  .letter-page-controls button{font-size:46px}
 }
+
+
+/* Acabado de hoja auténtica y navegación caligráfica */
+.letter-paper{
+ width:min(97vw,1380px);
+ min-height:86vh;
+ max-height:96vh;
+ padding:clamp(48px,5.5vw,82px) clamp(42px,8.5vw,120px) 128px;
+ border:1px solid #d6bd9c;
+ border-radius:2px 3px 4px 2px;
+ background:
+   linear-gradient(90deg,rgba(164,125,83,.13),transparent 4.5%,transparent 96%,rgba(164,125,83,.12)),
+   linear-gradient(180deg,#fffaf0 0%,#fff7e8 100%);
+ box-shadow:0 28px 95px #000c,0 2px 5px #0005,inset 0 0 55px rgba(151,111,68,.10),inset 7px 0 12px rgba(150,112,77,.08);
+}
+.letter-paper:before{inset:19px;border:1px solid rgba(174,132,112,.42)}
+.letter-body{max-width:1020px;font-size:clamp(21px,2.1vw,26px);line-height:1.62}
+.letter-body p{margin-bottom:20px}
+.letter-page-controls{
+ left:50%;right:auto;bottom:22px;transform:translateX(-50%);
+ width:min(84%,1040px);display:flex;align-items:center;justify-content:space-between;
+ padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+.letter-page-controls button{
+ display:block;width:auto;height:auto;min-width:76px;padding:0 10px;
+ border:0;border-radius:0;background:transparent;color:#9b4c68;
+ font:italic 68px/.8 'Cormorant Garamond',serif;font-weight:400;
+ text-shadow:0 2px 0 #fff,0 5px 13px #8e3d5b25;
+ box-shadow:none;transition:transform .28s,color .28s,text-shadow .28s;
+}
+.letter-page-controls button:hover{
+ transform:translateY(-5px) scale(1.13) rotate(-5deg);
+ background:transparent;color:#c05d83;box-shadow:none;
+ text-shadow:0 0 15px #df739877,0 3px 8px #8e3d5b33;
+}
+.letter-page-controls button:last-child:hover{transform:translateY(-5px) scale(1.13) rotate(5deg)}
+.letter-page-controls span{
+ position:absolute;left:50%;transform:translateX(-50%);
+ min-width:60px;text-align:center;color:#986276;
+ font:600 11px 'DM Sans',sans-serif;letter-spacing:2px;
+}
+@media(max-width:650px){
+ .letter-paper{width:96vw;min-height:91vh;max-height:97vh;padding:54px 30px 112px}
+ .letter-paper:before{inset:12px}
+ .letter-body{font-size:20px;line-height:1.55}
+ .letter-body p{margin-bottom:17px}
+ .letter-page-controls{width:88%;bottom:16px}
+ .letter-page-controls button{font-size:58px;min-width:60px}
+}
