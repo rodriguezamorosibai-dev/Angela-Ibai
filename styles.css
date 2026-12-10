@@ -299,3 +299,19 @@ body.letter-open{overflow:hidden}
 .letter-page-controls button:disabled{opacity:.35}
 .letter-page-controls span{min-width:42px;text-align:center;font:600 11px 'DM Sans',sans-serif;letter-spacing:1.5px;color:#986276}
 @media(max-width:650px){.letter-paper{height:auto;max-height:96vh;padding:54px 27px 105px}.letter-body{font-size:20px;line-height:1.62}.letter-page-controls{right:20px;bottom:17px;padding:5px 8px 5px 11px;gap:10px}.letter-page-controls button{width:40px;height:40px;font-size:35px}}
+
+
+/* Cartas: hojas más grandes y flechas curvas sin botones circulares */
+.letter-paper{width:min(96vw,1240px);max-height:96vh;padding:clamp(42px,5vw,76px) clamp(38px,8vw,112px) 118px}
+.letter-body{max-width:970px;font-size:clamp(21px,2.25vw,27px);line-height:1.68}
+.letter-body p{margin-bottom:26px}
+.letter-page-controls{left:50%;right:auto;bottom:24px;transform:translateX(-50%);width:min(88%,460px);justify-content:space-between;gap:24px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.letter-page-controls button{width:auto;height:auto;min-width:52px;padding:2px 8px;border:0;border-radius:0;background:transparent;color:#9b4c68;font:52px/.9 'Cormorant Garamond',serif;box-shadow:none;text-shadow:0 2px 0 #fff,0 5px 10px #8e3d5b22;transition:transform .25s,color .25s,text-shadow .25s}
+.letter-page-controls button:hover{transform:translateY(-3px) scale(1.13);background:transparent;color:#c05d83;box-shadow:none;text-shadow:0 0 12px #df739877}
+.letter-page-controls span{position:absolute;left:50%;transform:translateX(-50%);min-width:54px;text-align:center;color:#986276;font-size:11px;letter-spacing:2px}
+@media(max-width:650px){
+ .letter-paper{width:96vw;max-height:97vh;padding:58px 30px 105px}
+ .letter-body{font-size:21px;line-height:1.58}
+ .letter-page-controls{bottom:18px;width:86%;gap:16px}
+ .letter-page-controls button{font-size:46px}
+}
