@@ -108,3 +108,20 @@
 .spain-pin text{font:700 14px 'DM Sans',sans-serif;letter-spacing:.7px;fill:#17232c;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
 .map-source-note{font-size:10px;color:#bdaab2;margin:7px 0 0;text-align:center}
 @media(max-width:600px){.world-map-stage{aspect-ratio:1.55/1}.world-map-overlay .world-pin text{font-size:4.7px}.spain-pin text{font-size:12px}}
+
+/* Mapa de España con el mismo acabado visual que el mapa del mundo */
+.distance-card{max-width:980px;background:radial-gradient(ellipse at 50% 42%,#4a263944,transparent 65%),linear-gradient(145deg,#1b101bef,#0d080e);border-color:#f2d5a555}
+.spain-map-wrap{max-width:900px;margin:18px auto 0}
+.spain-map-stage{width:100%;aspect-ratio:644/458;max-width:850px;margin:0 auto 4px;padding:12px;background:#11101a;border:1px solid #f2d5a544;border-radius:15px;box-shadow:inset 0 0 45px #0008,0 12px 35px #0006}
+.spain-map-base{object-fit:contain;filter:invert(.88) sepia(.22) saturate(.78) hue-rotate(270deg) brightness(.62) contrast(1.2);opacity:.94}
+.spain-map-overlay{overflow:visible}
+.spain-route{stroke:#f0a3c2;stroke-width:3.3;stroke-dasharray:3 3;filter:drop-shadow(0 0 3px #f184aa)}
+.spain-pin circle{stroke:#fff4f8;stroke-width:2.5;filter:drop-shadow(0 0 4px #000)}
+.spain-pin.bilbao circle{fill:#80c8ff}
+.spain-pin.ciudad-real circle{fill:#ff8eb9}
+.spain-pin text{font:700 14px 'DM Sans',sans-serif;letter-spacing:.7px;fill:#f9e8d8;stroke:#150c13;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.spain-distance-label rect{fill:#281522;stroke:#f0a3c2;stroke-width:1.3;filter:drop-shadow(0 0 8px #ed80aa66)}
+.spain-distance-label text{font:700 12px 'DM Sans',sans-serif;letter-spacing:1px;fill:#ffe4ef}
+.spain-distance-label .distance-sub{font-size:6.5px;letter-spacing:.35px;fill:#e9b7ca}
+.distance-note{margin-top:19px}
+@media(max-width:600px){.spain-map-stage{padding:5px}.spain-pin text{font-size:12px}.spain-distance-label text{font-size:11px}.spain-distance-label .distance-sub{font-size:6px}}
