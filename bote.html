@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bote · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=bote1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bote · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=bote2"></head>
 <body data-page="bote">
 <header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav><a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="bote.html" data-page="bote">Bote</a></nav><div class="heart">♡</div></header>
 <main>
@@ -15,16 +15,16 @@
 <button class="jar-inside" id="jarInside" type="button" aria-label="Buscar dentro del bote" tabindex="-1" disabled></button>
 <button class="red-note" id="redNote" type="button" aria-label="Abrir el papel rojo doblado"><span class="note-message">Aquí irá el texto que pondremos más adelante. ♡</span></button>
 </div></div>
-<button class="bote-reset" id="boteReset" type="button" hidden>Volver a cerrar el bote</button>
+<p class="bote-counter" id="boteCounter" hidden>Papelito 1</p>
 </section>
 </main>
 <footer>Hecho con ♥ para guardar todas las cosas bonitas de ti · Ibai &amp; Ángela</footer>
 <script>
-(()=>{const lid=document.getElementById('jarLid'),inside=document.getElementById('jarInside'),note=document.getElementById('redNote'),instruction=document.getElementById('boteInstruction'),reset=document.getElementById('boteReset');let opened=false,found=false,unfolded=false;
-lid.addEventListener('click',()=>{if(opened)return;opened=true;lid.classList.add('open');lid.setAttribute('aria-label','Tapa abierta');inside.disabled=false;inside.tabIndex=0;instruction.textContent='Ahora pulsa dentro del bote para encontrar algo.';});
-inside.addEventListener('click',()=>{if(!opened||found)return;found=true;note.classList.add('visible');instruction.textContent='¡Has encontrado un papelito! Pulsa sobre él para abrirlo.';});
-note.addEventListener('click',()=>{if(!found||unfolded)return;unfolded=true;note.classList.add('unfolded');instruction.textContent='Un mensaje guardado con mucho cariño. ♡';reset.hidden=false;});
-reset.addEventListener('click',()=>{opened=false;found=false;unfolded=false;lid.classList.remove('open');lid.setAttribute('aria-label','Abrir la tapa del bote');inside.disabled=true;inside.tabIndex=-1;note.classList.remove('visible','unfolded');instruction.textContent='Pulsa la tapa para abrir el bote.';reset.hidden=true;});
+(()=>{const lid=document.getElementById('jarLid'),inside=document.getElementById('jarInside'),note=document.getElementById('redNote'),instruction=document.getElementById('boteInstruction'),counter=document.getElementById('boteCounter');let opened=false,found=false,unfolded=false,number=1,animating=false;
+function updatePaper(){counter.textContent='Papelito '+number;note.querySelector('.note-message').textContent='Aquí irá el texto del papelito '+number+'. ♡';note.setAttribute('aria-label','Abrir el papelito número '+number);}
+lid.addEventListener('click',()=>{if(opened)return;opened=true;lid.classList.add('open');lid.setAttribute('aria-label','Tapa abierta');inside.disabled=false;inside.tabIndex=0;instruction.textContent='Ahora pulsa dentro del bote para sacar un papelito.';});
+inside.addEventListener('click',()=>{if(!opened||found||animating)return;found=true;updatePaper();note.classList.remove('unfolded','returning');void note.offsetWidth;note.classList.add('visible');counter.hidden=false;instruction.textContent='¡Has sacado un papelito! Pulsa sobre él para leerlo.';});
+note.addEventListener('click',()=>{if(!found||animating)return;if(!unfolded){unfolded=true;note.classList.add('unfolded');instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo y sacar otro. ♡';return;}animating=true;note.classList.remove('unfolded');note.classList.add('returning');instruction.textContent='El papel vuelve al bote…';window.setTimeout(()=>{note.classList.remove('visible','returning');found=false;unfolded=false;number++;updatePaper();animating=false;instruction.textContent='¡Hay otro esperando! Pulsa dentro del bote para sacarlo.';},600);});
 })();
 </script>
 </body></html>
