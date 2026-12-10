@@ -9,3 +9,10 @@
 @keyframes heart-rise{0%{transform:translate3d(0,0,0) rotate(var(--tilt)) scale(.65);opacity:0}10%{opacity:var(--alpha)}45%{transform:translate3d(var(--drift),-48vh,0) rotate(calc(var(--tilt) + 13deg)) scale(1)}85%{opacity:var(--alpha)}100%{transform:translate3d(calc(var(--drift) * -0.5),-112vh,0) rotate(calc(var(--tilt) - 12deg)) scale(.8);opacity:0}}
 @keyframes dot-rise{0%{transform:translate3d(0,0,0) scale(.5);opacity:0}12%{opacity:var(--alpha)}55%{transform:translate3d(var(--drift),-55vh,0) scale(1.15)}88%{opacity:var(--alpha)}100%{transform:translate3d(calc(var(--drift) * -.55),-110vh,0) scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.float-heart,.float-dot{animation:none!important;display:none!important}}
+
+/* Ajuste visible de partículas flotantes */
+.ambient-layer{z-index:2!important}
+.float-heart{display:block!important;color:#ff8db5;font-size:var(--size);font-weight:400;line-height:1;text-shadow:0 0 5px #ff8db5,0 0 13px #ed5b9b,0 0 26px #c93478}
+.float-heart::before{content:"♡";display:block}
+.float-heart::after{content:none!important}
+.float-dot{background:#ffc0d5!important;box-shadow:0 0 7px 2px #ff9fbe,0 0 17px 5px #e95795!important}
