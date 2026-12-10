@@ -60,3 +60,9 @@
 .google-map-wrap .map-legend{margin:0;padding:15px 12px;gap:12px 22px;background:#1b1019;align-items:center}
 .map-road-distance{color:#ffd4e3;font-weight:600;letter-spacing:.3px}
 @media(max-width:600px){.google-map{height:340px}.google-map-wrap .map-legend{flex-direction:column;gap:10px}}
+
+
+/* Corazones flotantes con silueta SVG uniforme */
+.float-heart{width:var(--size)!important;height:var(--size)!important;display:block!important;color:#ff9fc4!important;font-size:0!important;line-height:0!important;text-shadow:none!important;filter:drop-shadow(0 0 3px #fff0f6) drop-shadow(0 0 7px #ff8fba) drop-shadow(0 0 13px #dc3e83)!important}
+.float-heart svg{display:block!important;width:100%!important;height:100%!important;overflow:visible}
+.float-heart svg path{stroke:currentColor!important;fill:none!important;stroke-width:2.1}
