@@ -246,3 +246,19 @@ body.letter-open{overflow:hidden}
 @keyframes paper-unfold{0%{opacity:0;transform:translateY(45px) scale(.16,.22) rotate(-5deg);transform-origin:50% 15%;filter:brightness(.85)}45%{opacity:1;transform:translateY(8px) scale(.72,.82) rotate(1deg);filter:brightness(1.08)}75%{transform:translateY(0) scale(1.025,1.015) rotate(0)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:none}}
 @media(max-width:650px){.letters-loose{padding:0 18px;margin-top:0}.letters-loose .letters-grid{min-height:610px}.letters-loose .letter-card{width:clamp(160px,54vw,215px);height:230px}.letters-loose .letter-card:nth-child(1){left:0;top:8px}.letters-loose .letter-card:nth-child(2){right:0;top:170px}.letters-loose .letter-card:nth-child(3){left:24%;top:365px}.letters-loose .letter-date{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.letter-modal.animating .opening-envelope,.letter-modal.animating .letter-paper,.opening-envelope-flap{animation:none!important}.letter-modal.animating .opening-envelope{display:none}}
+
+
+/* Los elementos sueltos son sobres cerrados con un corazón, no hojas */
+.letters-loose .letter-card{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;overflow:visible!important}
+.letters-loose .letter-card:before{display:none!important}
+.letters-loose .letter-card:hover{background:transparent!important;box-shadow:none!important}
+.loose-envelope{position:absolute;left:50%;top:50%;width:clamp(205px,25vw,270px);height:clamp(135px,16vw,175px);display:block;transform:translate(-50%,-50%);border:1px solid #d6a4b5;border-radius:5px;background:linear-gradient(145deg,#f3d9df,#d9a8b8 55%,#bd8196);box-shadow:0 15px 28px #0008,inset 0 1px 5px #fff9;overflow:hidden}
+.loose-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#a95e79 50%,transparent 50.8%),linear-gradient(-32deg,transparent 49.5%,#c17d96 50%,transparent 50.8%);opacity:.88}
+.loose-envelope-back{position:absolute;inset:0;background:linear-gradient(145deg,#c989a0,#a95e79);clip-path:polygon(0 100%,50% 43%,100% 100%);z-index:1}
+.loose-envelope-flap{position:absolute;inset:0;background:linear-gradient(160deg,#f8e6e9,#e9bdca);clip-path:polygon(0 0,50% 58%,100% 0);z-index:3;filter:drop-shadow(0 2px 2px #70374a55)}
+.loose-envelope-heart{position:absolute;z-index:4;left:50%;top:56%;transform:translate(-50%,-50%);color:#a52e56;font:32px Georgia,serif;text-shadow:0 1px 3px #fff9,0 0 12px #fff6}
+.letters-loose .letter-card:nth-child(1) .loose-envelope{transform:translate(-50%,-50%) rotate(-1deg)}
+.letters-loose .letter-card:nth-child(2) .loose-envelope{transform:translate(-50%,-50%) rotate(8deg)}
+.letters-loose .letter-card:nth-child(3) .loose-envelope{transform:translate(-50%,-50%) rotate(-5deg)}
+.letters-loose .letter-card:hover .loose-envelope{filter:brightness(1.08);box-shadow:0 19px 36px #0009,0 0 22px #ef9eb533}
+@media(max-width:650px){.loose-envelope{width:clamp(185px,61vw,230px);height:145px}}
