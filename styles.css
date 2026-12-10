@@ -153,3 +153,8 @@
 .red-note.unfolded .note-message{display:block}
 .bote-reset{margin-top:22px;border:1px solid #e6b6c8;border-radius:30px;padding:9px 18px;color:#edc8d6;background:#2b1420aa;font:13px 'DM Sans',sans-serif;cursor:pointer}
 @media(max-width:520px){.bote-stage{min-height:420px}.jar-wrap{transform:scale(.92);transform-origin:top center;margin-bottom:-20px}}
+
+
+/* El papelito vuelve al bote para dejar salir el siguiente */
+.red-note.returning{opacity:0;transform:translate(-50%,145px) rotate(22deg) scale(.12);pointer-events:none}
+.bote-counter{margin:12px 0 0;color:#e9b9ca;font:italic 15px 'Cormorant Garamond',serif;letter-spacing:1px}
