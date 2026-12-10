@@ -158,3 +158,22 @@
 /* El papelito vuelve al bote para dejar salir el siguiente */
 .red-note.returning{opacity:0;transform:translate(-50%,145px) rotate(22deg) scale(.12);pointer-events:none}
 .bote-counter{margin:12px 0 0;color:#e9b9ca;font:italic 15px 'Cormorant Garamond',serif;letter-spacing:1px}
+
+
+/* Fechas importantes: una pequeña línea del tiempo de nuestra historia */
+.milestones{max-width:900px;margin:0 auto 62px;padding:0 24px}
+.milestones-heading{text-align:center;margin:0 auto 30px}
+.milestones-heading h2{font:500 clamp(31px,5vw,46px) 'Cormorant Garamond',serif;color:#f2d5a5;margin:0}
+.milestones-heading h2 span{color:#ef8eaf}
+.milestones-heading>p:last-child{font:italic 19px 'Cormorant Garamond',serif;color:#d9c3c4;margin:8px 0 0}
+.milestone-list{position:relative;display:grid;gap:16px;max-width:760px;margin:0 auto}
+.milestone-list:before{content:"";position:absolute;left:77px;top:24px;bottom:24px;width:1px;background:linear-gradient(transparent,#df7398aa,#f2d5a577,transparent)}
+.milestone{position:relative;display:grid;grid-template-columns:155px 1fr;gap:20px;align-items:center;padding:20px 24px;border:1px solid #f2d5a544;border-radius:16px;background:linear-gradient(120deg,#21111eeF,#100910f2);box-shadow:0 10px 28px #0005}
+.milestone-date{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:78px;border:1px solid #e8a7c477;border-radius:12px;background:#281421;color:#f4d5e0}
+.milestone-date span{font:600 43px/.95 'Cormorant Garamond',serif;color:#f4c4d5}
+.milestone-date small{font:500 9px 'DM Sans',sans-serif;letter-spacing:1.2px;margin-top:7px;color:#e8c4d0}
+.milestone-copy{position:relative;padding-left:4px}
+.milestone-icon{color:#f18aab;font-size:19px;text-shadow:0 0 12px #ec5d91}
+.milestone-copy h3{font:500 25px 'Cormorant Garamond',serif;color:#f2d5a5;margin:3px 0 4px}
+.milestone-copy p{font:14px/1.6 'DM Sans',sans-serif;color:#d7c3ca;margin:0}
+@media(max-width:560px){.milestones{padding:0 16px}.milestone{grid-template-columns:94px 1fr;gap:13px;padding:14px}.milestone-list:before{left:60px}.milestone-date{min-height:70px}.milestone-date span{font-size:36px}.milestone-date small{font-size:8px;letter-spacing:.6px;text-align:center}.milestone-copy h3{font-size:21px}.milestone-copy p{font-size:12px}}
