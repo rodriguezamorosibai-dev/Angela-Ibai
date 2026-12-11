@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administración · Ibai &amp; Ángela</title>
+<link rel="stylesheet" href="styles.css?v=heartcenter20261211">
+<style>
+.admin-wrap{width:min(900px,calc(100% - 28px));margin:30px auto 70px}
+.admin-panel{padding:clamp(20px,4vw,34px);border:1px solid #d6a5bb66;border-radius:18px;background:linear-gradient(145deg,#241521ee,#100b13ee);box-shadow:0 18px 48px #0007;color:#f8e9ed}
+.admin-panel h1,.admin-panel h2{color:#f2d5a5;font-family:'Cormorant Garamond',serif;font-weight:500}
+.admin-panel h1{font-size:clamp(34px,7vw,52px);margin:0 0 8px;text-align:center}
+.admin-lead{text-align:center;color:#e5cbd4;margin:0 0 24px}
+.admin-form{display:grid;gap:13px}
+.admin-form label{display:grid;gap:6px;color:#f2d5a5;font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.admin-form input,.admin-form textarea,.admin-form select{width:100%;box-sizing:border-box;border:1px solid #bd879e88;border-radius:10px;padding:12px 13px;background:#100b13;color:#fff4f7;font:15px 'DM Sans',sans-serif}
+.admin-form textarea{min-height:130px;resize:vertical}
+.admin-form button,.admin-action{border:1px solid #e5b7c8;border-radius:999px;padding:11px 18px;background:#8e3d5b;color:#fff7f9;font:600 12px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer}
+.admin-form button:hover,.admin-action:hover{background:#a64e70}
+.admin-status{min-height:22px;margin:12px 0;color:#f2d5a5;font:14px 'DM Sans',sans-serif}
+.admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.admin-toolbar h2{margin:0;font-size:30px}
+.admin-items{display:grid;gap:12px;margin-top:18px}
+.admin-item{padding:15px;border:1px solid #d6a5bb44;border-radius:12px;background:#ffffff08}
+.admin-item h3{margin:0 0 6px;color:#f2d5a5;font:500 23px 'Cormorant Garamond',serif}
+.admin-item p{margin:0;color:#ead6dc;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-item small{display:block;margin-bottom:7px;color:#d4a9b9;font:10px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.admin-item-actions{display:flex;gap:8px;margin-top:12px}
+.admin-item-actions button{border:1px solid #bd879e;border-radius:999px;padding:7px 13px;background:transparent;color:#ffeaf1;cursor:pointer}
+.admin-item-actions button.delete{border-color:#d77d8d;color:#ffb6c3}
+.admin-hidden{display:none!important}
+.admin-back{display:inline-block;margin:0 0 15px;color:#f1bfd0;text-decoration:none}
+@media(max-width:520px){.admin-toolbar{align-items:flex-start}.admin-item-actions button{padding:8px 12px}}
+</style>
+</head>
+<body data-page="admin">
+<header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav id="siteNavigation"><a href="index.html">Volver al inicio</a><a href="historia.html">Historia</a><a href="galeria.html">Galería</a><a href="cartas.html">Cartas</a><a href="lugares.html">Lugares</a><a href="fechas.html">Fechas</a><a href="suenos.html">Sueños</a><a href="bote.html">Bote</a><a href="admin.html" class="active">Administración</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
+<main class="admin-wrap">
+<a class="admin-back" href="index.html">← Volver a nuestra web</a>
+<section class="admin-panel" id="loginPanel">
+<h1>Un rincón para los dos ♡</h1><p class="admin-lead">Entra para cuidar y actualizar vuestra página.</p>
+<form class="admin-form" id="loginForm">
+<label>Usuario<input id="loginUser" autocomplete="username" placeholder="Angela/Ibai" required></label>
+<label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+<button type="submit">ENTRAR</button>
+</form><p class="admin-status" id="loginStatus" role="status"></p>
+</section>
+<section class="admin-panel admin-hidden" id="editorPanel">
+<div class="admin-toolbar"><div><h1>Administración ♡</h1><p class="admin-lead" style="text-align:left;margin:0">Sesión compartida · Angela/Ibai</p></div><button class="admin-action" id="logoutButton" type="button">CERRAR SESIÓN</button></div>
+<h2 id="formHeading">Añadir contenido</h2>
+<form class="admin-form" id="contentForm">
+<input id="entryId" type="hidden">
+<label>¿En qué página aparecerá?<select id="entryPage" required><option value="inicio">Inicio</option><option value="historia">Historia</option><option value="galeria">Galería</option><option value="cartas">Cartas</option><option value="lugares">Lugares</option><option value="fechas">Fechas</option><option value="suenos">Sueños</option><option value="bote">Bote</option></select></label>
+<label>Título<input id="entryTitle" maxlength="160" placeholder="Un recuerdo, una idea, un plan..."></label>
+<label>Texto<textarea id="entryContent" maxlength="12000" placeholder="Escribe aquí lo que quieras añadir..."></textarea></label>
+<label>Imagen (URL, opcional)<input id="entryImage" type="url" placeholder="https://..."></label>
+<label>Enlace (opcional)<input id="entryLink" type="url" placeholder="https://..."></label>
+<label>Texto del enlace<input id="entryLinkLabel" maxlength="80" placeholder="Ver más"></label>
+<button type="submit" id="saveButton">GUARDAR EN LA WEB</button>
+<button type="button" id="cancelEdit" class="admin-hidden" style="background:transparent">CANCELAR EDICIÓN</button>
+</form>
+<p class="admin-status" id="editorStatus" role="status"></p>
+<div class="admin-toolbar"><h2>Contenido guardado</h2><select id="filterPage" aria-label="Filtrar por página" style="max-width:180px;background:#100b13;color:#fff;border:1px solid #bd879e;border-radius:9px;padding:9px"><option value="">Todas las páginas</option><option value="inicio">Inicio</option><option value="historia">Historia</option><option value="galeria">Galería</option><option value="cartas">Cartas</option><option value="lugares">Lugares</option><option value="fechas">Fechas</option><option value="suenos">Sueños</option><option value="bote">Bote</option></select></div>
+<div class="admin-items" id="entriesList"></div>
+</section>
+</main>
+<footer>Hecho con ♥ para guardar lo nuestro · Ibai &amp; Ángela</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js"></script>
+<script src="app.js?v=heartmenu20261211"></script><script src="admin.js?v=sharedadmin20261211"></script>
+</body></html>
