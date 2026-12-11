@@ -879,3 +879,35 @@ body.destination-open{overflow:hidden}
   .topbar .heart{flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px}
   .topbar .heart::before{font-size:42px}
 }
+
+
+/* Botón del corazón: marco cuadrado y símbolo centrado */
+.topbar .heart{
+  flex:0 0 46px!important;
+  width:46px!important;
+  height:46px!important;
+  min-width:46px!important;
+  padding:0!important;
+  border:1px solid #dca4b9!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,#2b1725,#160c15)!important;
+  box-shadow:0 3px 12px #0006,0 0 10px #e9579522!important;
+  display:grid!important;
+  place-items:center!important;
+  text-align:center!important;
+}
+.topbar .heart::before{
+  content:"♡"!important;
+  display:block!important;
+  width:100%;
+  text-align:center;
+  color:#f39abb;
+  font:42px/1 "Times New Roman",Georgia,serif!important;
+  transform:translateY(-2px);
+  text-shadow:0 0 3px #ffeaf2,0 0 10px #ed80aa88!important;
+}
+.topbar.menu-open .heart::before{content:"♥"!important}
+@media(max-width:850px){
+  .topbar .heart{flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important}
+  .topbar .heart::before{font-size:38px!important}
+}
