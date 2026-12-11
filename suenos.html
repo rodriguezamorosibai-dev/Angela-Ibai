@@ -22,6 +22,7 @@
 </svg></div>
 <div class="map-key"><span><i class="key-dot madrid-dot"></i> Salimos de Madrid</span><span><i class="key-dot ny-dot"></i> Nueva York</span><span><i class="key-dot japan-dot"></i> Japón</span></div>
 </div>
+<div class="dream-routes-below" id="dreamRoutesBelow" aria-label="Rutas de nuestros viajes"><div class="dream-route-chip"><span>↗</span><b>Madrid</b><i>→</i><b>Nueva York</b></div><div class="dream-route-chip japan-chip"><span>↗</span><b>Madrid</b><i>→</i><b>Japón</b></div><div class="dream-route-chip egypt-chip"><span>↗</span><b>Madrid</b><i>→</i><b>Egipto</b></div></div>
 <div class="country-folders" aria-label="Carpetas de destinos"><button class="country-folder" type="button" data-open-destination="japan"><span class="folder-art"><img src="https://images.unsplash.com/photo-1680770600914-c69d380e2405?fm=jpg&ixlib=rb-4.1.0&q=80&w=700" alt="Paisaje de Japón"><i>🇯🇵</i></span><strong>Japón</strong><small>Tokio · Kioto · Osaka</small><span class="folder-open-hint">Abrir carpeta ↗</span></button><button class="country-folder" type="button" data-open-destination="newyork"><span class="folder-art"><img src="https://bostonairportexpress.com/media/static/images/Blog/summer_destination_in_new_york.webp" alt="Vista de Nueva York"><i>🗽</i></span><strong>Nueva York</strong><small>Estados Unidos</small><span class="folder-open-hint">Abrir carpeta ↗</span></button><button class="country-folder egypt-folder" type="button" data-open-destination="egypt"><span class="folder-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/All%20Gizah%20Pyramids.jpg?width=900" alt="Pirámides de Egipto"><i>🇪🇬</i></span><strong>Egipto</strong><small>El Cairo · Guiza · Luxor</small><span class="folder-open-hint">Abrir carpeta ↗</span></button></div><div class="destination-modal" id="destinationModal" hidden><button class="destination-modal-close" id="destinationModalClose" type="button" aria-label="Cerrar destino">×</button><div class="trip-cards destination-panels">
 <article class="trip-card destination-panel" id="destination-japan" hidden>
 <div class="trip-photo-main"><img src="https://images.unsplash.com/photo-1680770600914-c69d380e2405?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDM1fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800" alt="Calle de Tokio en primavera con cerezos en flor" loading="lazy"></div>
@@ -93,6 +94,18 @@
    const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx',endX);circle.setAttribute('cy',end.y);circle.setAttribute('r','3.5');circle.setAttribute('fill',color);circle.setAttribute('stroke','#fff');circle.setAttribute('stroke-width','1.2');pin.appendChild(circle);
    const label=document.createElementNS(ns,'text');label.setAttribute('x',endX);label.setAttribute('y',Math.max(7,end.y-6));label.setAttribute('text-anchor','middle');label.textContent=(place.name||'DESTINO').toLocaleUpperCase('es');pin.appendChild(label);svg.appendChild(pin);
  };
+ const makeRouteRow=place=>{
+   const list=document.getElementById('dreamRoutesBelow');
+   const id=String(place.id);
+   if([...list.querySelectorAll('[data-route-id]')].some(item=>item.dataset.routeId===id))return;
+   const row=document.createElement('div');row.className='dream-route-chip searched-route-chip';row.dataset.routeId=id;
+   row.style.setProperty('--route-accent',place.color||'#91b9a2');
+   const icon=document.createElement('span');icon.textContent='↗';
+   const from=document.createElement('b');from.textContent='Madrid';
+   const arrow=document.createElement('i');arrow.textContent='→';
+   const to=document.createElement('b');to.textContent=place.name+(place.country?', '+place.country:'');
+   row.append(icon,from,arrow,to);list.appendChild(row);
+ };
  const makeFolder=place=>{
    const slug='searched-'+String(place.id).replace(/[^a-zA-Z0-9_-]/g,'-');
    if(document.getElementById('destination-'+slug))return;
@@ -118,7 +131,7 @@
    const photoContent=document.createElement('div');photoContent.className='future-photos-content';photoContent.hidden=true;const para=document.createElement('p');para.textContent='Un rinconcito para todas las fotos que nos haremos aquí. ♡';const empty=document.createElement('div');empty.className='future-photo-empty';const heart=document.createElement('span');heart.textContent='♡';const small=document.createElement('small');small.textContent='Nuestras aventuras todavía están por llegar…';empty.append(heart,small);photoContent.append(para,empty);
    photoToggle.addEventListener('click',()=>{const open=photoToggle.getAttribute('aria-expanded')!=='true';photoToggle.setAttribute('aria-expanded',String(open));photoContent.hidden=!open;plus.textContent=open?'−':'＋'});
    photoBox.append(photoToggle,photoContent);panel.appendChild(photoBox);document.querySelector('.destination-panels').appendChild(panel);
-   addRoute(place);
+   addRoute(place);makeRouteRow(place);
  };
  // Recuperar todas las búsquedas anteriores y volver a dibujar sus carpetas y flechas.
  saved.forEach(makeFolder);
