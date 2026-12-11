@@ -739,3 +739,18 @@ body.destination-open{overflow:hidden}
     margin:20px auto 0!important;
   }
 }
+
+
+/* Índice desplegable: el menú aparece al pulsar el botón */
+.topbar{position:sticky;z-index:1300;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:18px;}
+.menu-toggle{display:flex;flex:0 0 42px;width:42px;height:42px;padding:10px;flex-direction:column;justify-content:center;gap:5px;border:1px solid #dca4b9;border-radius:50%;background:#24121f;color:#fff0f5;cursor:pointer;box-shadow:0 3px 12px #0005}
+.menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:#f2d5a5;transition:transform .2s,opacity .2s}
+.topbar.menu-open .menu-toggle span:first-child{transform:translateY(7px) rotate(45deg)}
+.topbar.menu-open .menu-toggle span:nth-child(2){opacity:0}
+.topbar.menu-open .menu-toggle span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.topbar nav{display:none;position:absolute;top:calc(100% + 1px);left:clamp(12px,4vw,48px);width:min(310px,calc(100vw - 24px));max-height:min(70vh,520px);overflow-y:auto;overflow-x:hidden;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px;border:1px solid #c997aa88;border-radius:0 0 16px 16px;background:rgba(12,6,12,.98);box-shadow:0 16px 38px #000b;backdrop-filter:blur(16px)}
+.topbar.menu-open nav{display:flex}
+.topbar nav a{display:block;padding:13px 5px;border-bottom:1px solid #f2d5a522;font-size:14px;letter-spacing:2px}
+.topbar nav a:last-child{border-bottom:0}
+.topbar .heart{margin-left:auto}
+@media(max-width:850px){.topbar{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;padding:9px 16px}.topbar nav{order:initial;width:min(310px,calc(100vw - 24px));gap:0}.topbar .brand{font-size:30px}.topbar .heart{font-size:29px}}
