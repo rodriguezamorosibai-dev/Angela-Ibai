@@ -577,3 +577,97 @@ button,a{-webkit-tap-highlight-color:transparent}
  .letter-page-controls{width:88%;bottom:12px}
  .letter-page-controls button{width:44px!important;height:44px!important;min-width:44px!important;font-size:40px!important}
 }
+
+
+/* Carta 2: texto contenido en el papel y navegación alineada abajo */
+#letterModal .letter-paper{
+  position:relative;
+  width:min(90vw,920px);
+  min-height:82vh;
+  max-height:94vh;
+  padding:48px clamp(28px,6vw,66px) 104px;
+  overflow-x:hidden;
+}
+#letterModal #letterBody{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0 auto;
+  padding:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:auto;
+  box-sizing:border-box;
+}
+#letterModal #letterBody p{
+  max-width:100%;
+  margin:0 0 18px;
+  line-height:1.55;
+}
+#letterModal .letter-page-controls{
+  position:absolute;
+  left:50%;
+  right:auto;
+  bottom:12px;
+  transform:translateX(-50%);
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:min(86%,330px);
+  min-height:46px;
+  padding:0 8px;
+  gap:12px;
+  border:1px solid #d5b5bc;
+  border-radius:999px;
+  background:#f7e9e5;
+  box-shadow:0 3px 12px #50313b25;
+}
+#letterModal .letter-page-controls button{
+  position:relative;
+  flex:0 0 40px;
+  display:grid!important;
+  place-items:center;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  padding:0!important;
+  margin:0;
+  border:1px solid #a96980!important;
+  border-radius:50%!important;
+  background:#8e3d5b!important;
+  color:#fffaf2!important;
+  font:500 30px/1 'DM Sans',sans-serif!important;
+  text-shadow:none!important;
+  box-shadow:0 2px 6px #50313b30!important;
+}
+#letterModal .letter-page-controls button:hover{
+  transform:translateY(-1px)!important;
+  background:#a64e70!important;
+}
+#letterModal .letter-page-controls span{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:70px;
+  min-width:0;
+  text-align:center;
+  color:#87445e;
+  font:600 11px 'DM Sans',sans-serif;
+  letter-spacing:1px;
+  pointer-events:none;
+}
+#letterModal .letter-page-controls button[hidden]{display:none!important}
+@media(max-width:650px){
+  #letterModal .letter-paper{
+    width:96vw;
+    min-height:0;
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+    padding:48px 23px 94px;
+  }
+  #letterModal #letterBody{font-size:18px;line-height:1.5}
+  #letterModal #letterBody p{margin-bottom:15px}
+  #letterModal .letter-page-controls{bottom:10px;width:min(88%,300px);min-height:44px}
+  #letterModal .letter-page-controls button{width:38px!important;height:38px!important;min-width:38px!important;font-size:27px!important}
+}
