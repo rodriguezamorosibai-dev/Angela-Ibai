@@ -754,3 +754,37 @@ body.destination-open{overflow:hidden}
 .topbar nav a:last-child{border-bottom:0}
 .topbar .heart{margin-left:auto}
 @media(max-width:850px){.topbar{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;padding:9px 16px}.topbar nav{order:initial;width:min(310px,calc(100vw - 24px));gap:0}.topbar .brand{font-size:30px}.topbar .heart{font-size:29px}}
+
+/* El corazón rosa/dorado es ahora el botón del índice */
+.topbar .heart{
+  appearance:none;
+  -webkit-appearance:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  margin-left:auto;
+  padding:0 0 3px;
+  border:1px solid #dca4b9;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#482238,#24121f 72%);
+  color:#ff9fc4;
+  font:36px/1 Georgia,serif;
+  cursor:pointer;
+  text-shadow:0 0 4px #fff0f6,0 0 10px #ff8fba,0 0 18px #dc3e83;
+  box-shadow:0 3px 14px #0007,0 0 13px #e9579530;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.topbar .heart:hover,.topbar .heart:focus-visible{
+  transform:scale(1.08);
+  box-shadow:0 0 0 3px #df739833,0 0 22px #ed80aa88;
+  outline:none;
+}
+.topbar.menu-open .heart{background:radial-gradient(circle at 50% 35%,#673047,#2b1422 72%);color:#ffd4e3}
+.topbar nav{display:none!important;position:absolute;top:calc(100% + 1px);left:clamp(12px,4vw,48px);width:min(310px,calc(100vw - 24px));max-height:min(70vh,520px);overflow-y:auto;overflow-x:hidden;flex-direction:column;align-items:stretch;gap:0;padding:10px 18px;border:1px solid #c997aa88;border-radius:0 0 16px 16px;background:rgba(12,6,12,.98);box-shadow:0 16px 38px #000b;backdrop-filter:blur(16px)}
+.topbar.menu-open nav{display:flex!important}
+.topbar nav a{display:block;width:100%;padding:13px 5px;border-bottom:1px solid #f2d5a522;font-size:14px;letter-spacing:2px}
+.topbar nav a:last-child{border-bottom:0}
+@media(max-width:850px){.topbar{flex-wrap:nowrap;align-items:center;gap:14px;padding:9px 16px}.topbar nav{order:initial;width:min(310px,calc(100vw - 24px));gap:0}.topbar .brand{font-size:30px}.topbar .heart{flex:0 0 42px;width:42px;height:42px;font-size:33px}}
