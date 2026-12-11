@@ -1016,3 +1016,17 @@ body.destination-open{overflow:hidden}
   .topbar nav,.topbar nav#siteNavigation{order:initial!important;width:min(320px,calc(100vw - 28px))!important}
 }
 @media(prefers-reduced-motion:reduce){.topbar.menu-open nav{animation:none!important}}
+
+
+/* Viajes soñados: cada carpeta tiene su propia paleta */
+.country-folders .country-folder:nth-child(1){--folder-accent:#d77eaa;--folder-glow:#d77eaa44}
+.country-folders .country-folder:nth-child(2){--folder-accent:#82a9d8;--folder-glow:#82a9d844}
+.country-folders .country-folder:nth-child(3){--folder-accent:#d6a35f;--folder-glow:#d6a35f44}
+.country-folders .country-folder:nth-child(n+4){--folder-accent:#91b9a2;--folder-glow:#91b9a244}
+.country-folder{border-color:color-mix(in srgb,var(--folder-accent,#d77eaa) 55%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--folder-accent,#d77eaa) 13%,#160d16),#0e0910 78%);box-shadow:0 8px 24px #0005,inset 0 1px 0 color-mix(in srgb,var(--folder-accent,#d77eaa) 28%,transparent);transition:transform .22s,border-color .22s,box-shadow .22s}
+.country-folder:hover,.country-folder.selected{border-color:var(--folder-accent,#d77eaa);box-shadow:0 10px 28px #0007,0 0 20px var(--folder-glow,#d77eaa44);transform:translateY(-3px)}
+.country-folder strong{color:var(--folder-accent,#f2d5a5)}
+.country-folder .folder-art{outline:1px solid color-mix(in srgb,var(--folder-accent,#d77eaa) 65%,transparent);outline-offset:-1px}
+.searched-folder-art{display:grid!important;place-items:center;color:#fff4ec;font-size:54px!important;text-shadow:0 3px 12px #0009;background:linear-gradient(145deg,var(--folder-accent,#d77eaa),#211321)!important}
+.searched-destination-panel .trip-overline,.searched-destination-panel .trip-copy h3{color:var(--folder-accent,#d77eaa)}
+.egypt-folder{--folder-accent:#d6a35f!important;--folder-glow:#d6a35f55!important}
