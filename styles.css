@@ -1037,3 +1037,14 @@ body.destination-open{overflow:hidden}
 .world-pin.egypt-pin text{fill:#f4d6a5}
 .search-dream-route{stroke-width:2.8;filter:drop-shadow(0 0 2px #0008)}
 .searched-destination-folder .searched-folder-art{border:1px solid #ffffff55}
+
+/* Resumen de rutas visible justo debajo del mapa */
+.dream-routes-below{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:14px auto 24px;max-width:900px}
+.dream-route-chip{--route-accent:#82a9d8;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 15px;border:1px solid color-mix(in srgb,var(--route-accent) 60%,transparent);border-radius:999px;background:linear-gradient(135deg,color-mix(in srgb,var(--route-accent) 16%,#160d16),#0e0910);color:#f8e9d4;box-shadow:0 4px 14px #0005;font-size:13px;letter-spacing:.3px}
+.dream-route-chip>span{color:var(--route-accent);font-size:19px;font-weight:700}
+.dream-route-chip>i{color:var(--route-accent);font-style:normal;font-size:18px}
+.dream-route-chip>b:last-child{color:var(--route-accent)}
+.japan-chip{--route-accent:#d77eaa}
+.egypt-chip{--route-accent:#d6a35f}
+.searched-route-chip{border-color:var(--route-accent);background:linear-gradient(135deg,color-mix(in srgb,var(--route-accent) 18%,#160d16),#0e0910)}
+@media(max-width:600px){.dream-routes-below{gap:8px;margin:12px auto 20px;padding:0 8px}.dream-route-chip{font-size:12px;padding:9px 12px;gap:7px}}
