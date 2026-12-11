@@ -19,7 +19,7 @@
 </svg></div>
 <div class="map-key"><span><i class="key-dot madrid-dot"></i> Salimos de Madrid</span><span><i class="key-dot ny-dot"></i> Nueva York</span><span><i class="key-dot japan-dot"></i> Japón</span></div>
 </div>
-<div class="country-folders" aria-label="Carpetas de destinos"><button class="country-folder" type="button" data-open-destination="japan"><span class="folder-art">📁<i>🇯🇵</i></span><strong>Japón</strong><small>Tokio · Kioto · Osaka</small><span class="folder-open-hint">Abrir carpeta ↗</span></button><button class="country-folder" type="button" data-open-destination="newyork"><span class="folder-art">📁<i>🗽</i></span><strong>Nueva York</strong><small>Estados Unidos</small><span class="folder-open-hint">Abrir carpeta ↗</span></button></div><div class="trip-cards destination-panels">
+<div class="country-folders" aria-label="Carpetas de destinos"><button class="country-folder" type="button" data-open-destination="japan"><span class="folder-art"><img src="https://images.unsplash.com/photo-1680770600914-c69d380e2405?fm=jpg&ixlib=rb-4.1.0&q=80&w=700" alt="Paisaje de Japón"><i>🇯🇵</i></span><strong>Japón</strong><small>Tokio · Kioto · Osaka</small><span class="folder-open-hint">Abrir carpeta ↗</span></button><button class="country-folder" type="button" data-open-destination="newyork"><span class="folder-art"><img src="https://bostonairportexpress.com/media/static/images/Blog/summer_destination_in_new_york.webp" alt="Vista de Nueva York"><i>🗽</i></span><strong>Nueva York</strong><small>Estados Unidos</small><span class="folder-open-hint">Abrir carpeta ↗</span></button></div><div class="destination-modal" id="destinationModal" hidden><button class="destination-modal-close" id="destinationModalClose" type="button" aria-label="Cerrar destino">×</button><div class="trip-cards destination-panels">
 <article class="trip-card destination-panel" id="destination-japan" hidden>
 <div class="trip-photo-main"><img src="https://images.unsplash.com/photo-1680770600914-c69d380e2405?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDM1fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800" alt="Calle de Tokio en primavera con cerezos en flor" loading="lazy"></div>
 <div class="trip-photo-pair"><img src="https://v0-travel-booking-ui-peach.vercel.app/images/tokyo.jpg" alt="Tokio al anochecer con la Tokyo Tower" loading="lazy"><img src="https://placebee.fra1.digitaloceanspaces.com/featured/7-day-japan-itinerary-2026-tokyo-to-kyoto-featured.jpg" alt="Cruce de Shibuya iluminado" loading="lazy"></div>
@@ -36,7 +36,7 @@
 <ul class="place-list"><li><b>Central Park:</b> pasear, alquilar una bici y cruzar Bow Bridge.</li><li><b>Brooklyn Bridge y DUMBO:</b> cruzar el puente andando y hacer la foto clásica con Manhattan de fondo.</li><li><b>Times Square:</b> verlo de noche, rodeados de pantallas y luces.</li><li><b>Estatua de la Libertad:</b> acercarnos en ferry y visitar Ellis Island.</li><li><b>Empire State o Top of the Rock:</b> subir para contemplar la ciudad desde las alturas.</li><li><b>High Line y Chelsea Market:</b> pasear por el parque elevado y parar a probar algo rico.</li><li><b>Broadway:</b> terminar una noche viendo un musical.</li></ul>
 <p class="trip-note">Plan soñado: cruzar Brooklyn Bridge al atardecer y ver Manhattan encenderse poco a poco. ♡</p>
 </div><div class="future-photos"><button class="future-photos-toggle" type="button" aria-expanded="false"><span>📁</span> Nuestras futuras fotos <b>＋</b></button><div class="future-photos-content" hidden><p>Un rinconcito para todas las fotos que nos haremos aquí. ♡</p><div class="future-photo-empty"><span>♡</span><small>Nuestras aventuras todavía están por llegar…</small></div></div></div></article>
-</div>
+</div></div>
 <p class="dream-footer-note">No sabemos cuándo será, pero sí con quién queremos vivirlo. <span>♡</span></p>
 </section>
 
@@ -45,9 +45,15 @@
 (()=> {
  const folders=[...document.querySelectorAll('[data-open-destination]')];
  const panels=[...document.querySelectorAll('.destination-panel')];
+ const destinationModal=document.getElementById('destinationModal');
+ const closeDestination=()=>{destinationModal.hidden=true;panels.forEach(item=>item.hidden=true);folders.forEach(item=>{item.classList.remove('selected');item.setAttribute('aria-pressed','false')});document.body.classList.remove('destination-open')};
+ document.getElementById('destinationModalClose').addEventListener('click',closeDestination);
+ destinationModal.addEventListener('click',event=>{if(event.target===destinationModal)closeDestination()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!destinationModal.hidden)closeDestination()});
  folders.forEach(button=>button.addEventListener('click',()=>{
    const panel=document.getElementById('destination-'+button.dataset.openDestination);
    panels.forEach(item=>{item.hidden=item!==panel});
+   destinationModal.hidden=false;document.body.classList.add('destination-open');
    folders.forEach(item=>{item.classList.toggle('selected',item===button);item.setAttribute('aria-pressed',String(item===button))});
    panel.scrollIntoView({behavior:'smooth',block:'start'});
  }));
