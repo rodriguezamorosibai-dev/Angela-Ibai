@@ -15,3 +15,5 @@ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.page===page)a.classL
  for(let i=0;i<3;i++)setTimeout(()=>spawn(i===1?'dot':'heart'),i*1900);
  setInterval(()=>spawn(Math.random()<.42?'heart':'dot'),1900);
 })();
+/* Menú desplegable del índice */
+(()=>{const header=document.querySelector('.topbar'),toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('siteNavigation');if(!header||!toggle||!nav)return;const close=()=>{header.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú')};toggle.addEventListener('click',()=>{const open=!header.classList.contains('menu-open');header.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!header.contains(e.target))close()})})();
