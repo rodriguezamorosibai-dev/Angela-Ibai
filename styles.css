@@ -510,3 +510,14 @@ button,a{-webkit-tap-highlight-color:transparent}
   .world-route{animation:none!important}
   *{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Ajustes solicitados: flechas claras y contador por meses, semanas y días */
+.letter-page-controls{left:50%;right:auto;bottom:22px;transform:translateX(-50%);width:min(88%,390px);max-width:390px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.letter-page-controls button{display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;border:1px solid #bd7890;border-radius:50%;background:linear-gradient(145deg,#fff8ef,#f0d9df);color:#93435f;font:500 30px/1 'DM Sans',sans-serif;text-shadow:none;box-shadow:0 4px 12px #70405225;transition:transform .2s,background .2s,box-shadow .2s}
+.letter-page-controls button:hover{transform:translateY(-2px);background:#f8e8e9;color:#b24f76;box-shadow:0 6px 16px #70405235}
+.letter-page-controls span{position:absolute;left:50%;transform:translateX(-50%);min-width:60px;text-align:center;color:#986276;font:600 11px 'DM Sans',sans-serif;letter-spacing:2px}
+@media(max-width:650px){.letter-page-controls{bottom:12px;width:88%;max-width:340px}.letter-page-controls button{width:42px;height:42px;min-width:42px;font-size:26px}}
+.counter-calendar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px;margin:26px auto 0}
+.counter-calendar span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px;border:1px solid #f2d5a544;border-radius:13px;background:#ffffff08;color:#e8cbd3;font:italic 16px 'Cormorant Garamond',serif}
+.counter-calendar b{color:#f18aab;font:600 clamp(32px,6vw,48px)/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.counter-calendar{gap:7px}.counter-calendar span{padding:12px 4px;font-size:14px}.counter-calendar b{font-size:35px}}
