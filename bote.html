@@ -27,4 +27,4 @@ inside.addEventListener('click',()=>{if(!opened||found||animating)return;found=t
 note.addEventListener('click',()=>{if(!found||animating)return;if(!unfolded){unfolded=true;note.classList.add('unfolded');instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo y sacar otro. ♡';return;}animating=true;note.classList.remove('unfolded');note.classList.add('returning');instruction.textContent='El papel vuelve al bote…';window.setTimeout(()=>{note.classList.remove('visible','returning');found=false;unfolded=false;number++;updatePaper();animating=false;instruction.textContent='El papelito está guardado. Pulsa de nuevo dentro del bote para sacar otro. ♡';},600);});
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js"></script><script src="public-content.js?v=sharedadmin20261211"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="public-content.js?v=sharedadmin20261211"></script></body></html>
