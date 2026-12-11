@@ -833,3 +833,49 @@ body.destination-open{overflow:hidden}
   .topbar .heart{flex:0 0 44px;width:44px;height:44px}
   .topbar .heart::before{font-size:39px}
 }
+
+
+/* Corazón del índice: trazo fino, proporcionado y elegante */
+.topbar .heart{
+  flex:0 0 46px!important;
+  width:46px!important;
+  height:46px!important;
+  min-width:46px;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  font-size:0!important;
+  text-shadow:none!important;
+  display:grid!important;
+  place-items:center!important;
+  line-height:1!important;
+}
+.topbar .heart::before{
+  content:"♡"!important;
+  display:block;
+  color:#f39abb;
+  font:46px/1 "Times New Roman",Georgia,serif;
+  font-weight:400;
+  text-shadow:0 0 2px #ffeaf2,0 0 9px #ed80aa88;
+  transform:translateY(-2px);
+  transition:color .2s ease,transform .2s ease,text-shadow .2s ease;
+}
+.topbar .heart:hover::before,
+.topbar .heart:focus-visible::before{
+  color:#ffc0d5;
+  transform:translateY(-3px) scale(1.08);
+  text-shadow:0 0 5px #fff0f6,0 0 15px #f17eaa;
+}
+.topbar.menu-open .heart::before{
+  content:"♥"!important;
+  color:#f39abb;
+  text-shadow:0 0 4px #ffeaf2,0 0 13px #ed80aa;
+}
+.topbar .heart:focus-visible{outline:2px solid #e9a6bd;outline-offset:1px;border-radius:8px}
+@media(max-width:850px){
+  .topbar .heart{flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px}
+  .topbar .heart::before{font-size:42px}
+}
