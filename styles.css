@@ -1030,3 +1030,10 @@ body.destination-open{overflow:hidden}
 .searched-folder-art{display:grid!important;place-items:center;color:#fff4ec;font-size:54px!important;text-shadow:0 3px 12px #0009;background:linear-gradient(145deg,var(--folder-accent,#d77eaa),#211321)!important}
 .searched-destination-panel .trip-overline,.searched-destination-panel .trip-copy h3{color:var(--folder-accent,#d77eaa)}
 .egypt-folder{--folder-accent:#d6a35f!important;--folder-glow:#d6a35f55!important}
+
+/* Rutas soñadas: flechas visibles y destinos guardados */
+.world-route.egypt-route{stroke:#d6a35f;marker-end:url(#routeArrow)}
+.world-pin.egypt-pin circle{fill:#d6a35f;stroke:#fff2d8;stroke-width:1.2}
+.world-pin.egypt-pin text{fill:#f4d6a5}
+.search-dream-route{stroke-width:2.8;filter:drop-shadow(0 0 2px #0008)}
+.searched-destination-folder .searched-folder-art{border:1px solid #ffffff55}
