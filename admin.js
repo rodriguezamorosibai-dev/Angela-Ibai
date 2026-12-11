@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const loginPanel=$('loginPanel'),editorPanel=$('editorPanel'),loginForm=$('loginForm'),contentForm=$('contentForm');
   if(!client){$('loginStatus').textContent='No se ha podido cargar el acceso. Recarga la página.';return;}
-  const username='Admin';
+  const username='Angela/Ibai';
   const email='rodriguezamorosibai@gmail.com';
   let entries=[];
   const pageNames={inicio:'Inicio',historia:'Historia',galeria:'Galería',cartas:'Cartas',lugares:'Lugares',fechas:'Fechas',suenos:'Sueños',bote:'Bote'};
