@@ -788,3 +788,48 @@ body.destination-open{overflow:hidden}
 .topbar nav a{display:block;width:100%;padding:13px 5px;border-bottom:1px solid #f2d5a522;font-size:14px;letter-spacing:2px}
 .topbar nav a:last-child{border-bottom:0}
 @media(max-width:850px){.topbar{flex-wrap:nowrap;align-items:center;gap:14px;padding:9px 16px}.topbar nav{order:initial;width:min(310px,calc(100vw - 24px));gap:0}.topbar .brand{font-size:30px}.topbar .heart{flex:0 0 42px;width:42px;height:42px;font-size:33px}}
+
+
+/* Corazón del menú: silueta limpia, sin el círculo que lo hacía verse extraño */
+.topbar .heart{
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:transparent;
+  font-size:0;
+  text-shadow:none;
+  box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.topbar .heart::before{
+  content:"♥";
+  display:block;
+  color:#f08caf;
+  font:42px/1 Georgia,"Times New Roman",serif;
+  text-shadow:0 2px 2px #160813,0 0 7px #f08caf88,0 0 16px #e9579566;
+  transform:translateY(-1px);
+  transition:transform .2s ease,color .2s ease,text-shadow .2s ease;
+}
+.topbar .heart:hover::before,
+.topbar .heart:focus-visible::before{
+  color:#ffb4cf;
+  transform:translateY(-2px) scale(1.12);
+  text-shadow:0 0 8px #ffb4cf,0 0 22px #ed80aa;
+}
+.topbar .heart:focus-visible{outline:2px solid #e9a6bd;outline-offset:2px;border-radius:10px}
+.topbar.menu-open .heart::before{
+  color:#ffd2e1;
+  text-shadow:0 0 8px #ffd2e1,0 0 20px #ed80aa;
+  transform:scale(1.08);
+}
+@media(max-width:850px){
+  .topbar .heart{flex:0 0 44px;width:44px;height:44px}
+  .topbar .heart::before{font-size:39px}
+}
