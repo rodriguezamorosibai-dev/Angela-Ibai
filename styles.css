@@ -521,3 +521,59 @@ button,a{-webkit-tap-highlight-color:transparent}
 .counter-calendar span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px;border:1px solid #f2d5a544;border-radius:13px;background:#ffffff08;color:#e8cbd3;font:italic 16px 'Cormorant Garamond',serif}
 .counter-calendar b{color:#f18aab;font:600 clamp(32px,6vw,48px)/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.counter-calendar{gap:7px}.counter-calendar span{padding:12px 4px;font-size:14px}.counter-calendar b{font-size:35px}}
+
+/* Sueños: destinos en carpetas desplegables y buscador de rutas */
+.world-map-card{position:relative;padding-top:74px}
+.dream-search{position:absolute;z-index:4;right:clamp(12px,2.4vw,25px);top:14px;width:min(330px,calc(100% - 24px));text-align:left}
+.dream-search label{display:block;color:#f2d5a5;font:600 10px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 6px}
+.dream-search-row{display:flex;gap:6px}
+.dream-search input{min-width:0;flex:1;height:35px;border:1px solid #d6a5bb88;border-radius:20px;padding:0 13px;background:#100b13ed;color:#fff0f5;font:12px 'DM Sans',sans-serif;outline:none}
+.dream-search input:focus{border-color:#f2d5a5;box-shadow:0 0 0 2px #f2d5a522}
+.dream-search input::placeholder{color:#c4aeb9}
+.dream-search button{width:36px;height:35px;border:1px solid #f2d5a5;border-radius:50%;background:#7f3858;color:#fff5e9;font:25px/1 'Cormorant Garamond',serif;cursor:pointer}
+.dream-search button:disabled{opacity:.55}
+.dream-search p{margin:4px 2px 0;color:#d7b8c5;font:italic 11px 'Cormorant Garamond',serif}
+.world-map-overlay .search-dream-route{stroke:#f2bd72;stroke-width:1.8;stroke-dasharray:2.5 2;filter:drop-shadow(0 0 2px #f2bd72)}
+.world-map-overlay .search-dream-pin text{font:700 4.5px 'DM Sans',sans-serif;fill:#f2bd72;stroke:#20121c;stroke-width:1.4px;paint-order:stroke}
+.country-folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:780px;margin:0 auto 26px}
+.country-folder{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:180px;padding:18px;border:1px solid #dba9bb66;border-radius:17px;background:linear-gradient(145deg,#24121f,#100a11);color:#f8e9d4;cursor:pointer;box-shadow:0 12px 30px #0006;transition:transform .22s,border-color .22s,box-shadow .22s}
+.country-folder:hover,.country-folder.selected{transform:translateY(-4px);border-color:#f2d5a5;box-shadow:0 15px 35px #0008,0 0 20px #df739822}
+.folder-art{position:relative;display:grid;place-items:center;width:108px;height:78px;border-radius:9px;color:#e8b968;font-size:70px;line-height:1;filter:drop-shadow(0 6px 7px #0007)}
+.folder-art i{position:absolute;right:9px;bottom:7px;font-style:normal;font-size:25px;filter:drop-shadow(0 1px 2px #000)}
+.country-folder strong{font:500 27px 'Cormorant Garamond',serif;color:#f2d5a5}
+.country-folder small{font:11px 'DM Sans',sans-serif;color:#d5bbc6;letter-spacing:.5px}
+.folder-open-hint{margin-top:5px;color:#ed9fbb;font:italic 13px 'Cormorant Garamond',serif}
+.destination-panels{display:block;max-width:900px;margin:0 auto}
+.destination-panel[hidden]{display:none!important}
+.destination-panel{scroll-margin-top:110px}
+.future-photos{margin:0 22px 24px;border:1px solid #f2d5a544;border-radius:13px;background:#ffffff06;overflow:hidden}
+.future-photos-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:15px 17px;border:0;background:transparent;color:#f2d5a5;text-align:left;font:500 18px 'Cormorant Garamond',serif;cursor:pointer}
+.future-photos-toggle span{font-size:21px}
+.future-photos-toggle b{margin-left:auto;color:#ee9fba;font:20px 'DM Sans',sans-serif}
+.future-photos-content{padding:0 17px 18px;color:#d9c3c4;font:italic 16px 'Cormorant Garamond',serif}
+.future-photos-content p{margin:0 0 12px}
+.future-photo-empty{min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px dashed #d89ab466;border-radius:10px;background:#0b071080;color:#e8a4bb}
+.future-photo-empty span{font:30px Georgia,serif}
+.future-photo-empty small{font:italic 14px 'Cormorant Garamond',serif;color:#d9c3c4}
+.letter-paper{position:relative}
+.letter-page-controls{z-index:20;pointer-events:auto}
+.letter-page-controls button{font:500 48px/1 'Cormorant Garamond',serif!important;width:54px!important;height:54px!important;min-width:54px!important;border:1px solid #bd7890!important;border-radius:50%!important;background:linear-gradient(145deg,#fff8ef,#f0d9df)!important;color:#93435f!important;box-shadow:0 4px 13px #70405235!important;text-shadow:none!important;display:grid!important;place-items:center!important}
+.letter-page-controls button:hover{transform:scale(1.08)!important;background:#f8e8e9!important}
+.letter-page-controls button[hidden]{display:none!important}
+@media(max-width:640px){
+ .world-map-card{padding-top:112px}
+ .dream-search{top:12px;left:12px;right:12px;width:auto}
+ .dream-search input{height:34px}
+ .dream-search p{font-size:10px}
+ .country-folders{gap:10px;margin-bottom:18px}
+ .country-folder{min-height:158px;padding:12px 7px}
+ .folder-art{width:82px;height:65px;font-size:59px}
+ .folder-art i{font-size:21px;right:5px;bottom:5px}
+ .country-folder strong{font-size:23px}
+ .country-folder small{font-size:9px;text-align:center}
+ .folder-open-hint{font-size:12px}
+ .future-photos{margin:0 12px 16px}
+ .future-photos-toggle{font-size:16px;padding:13px}
+ .letter-page-controls{width:88%;bottom:12px}
+ .letter-page-controls button{width:44px!important;height:44px!important;min-width:44px!important;font-size:40px!important}
+}
