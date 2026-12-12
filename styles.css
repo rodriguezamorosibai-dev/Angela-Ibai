@@ -1146,3 +1146,7 @@ body.destination-open{overflow:hidden}
 
 /* Egipto: mismo patrón de guiones que las rutas del mapa (Nueva York y Japón) */
 .world-map-overlay .world-route.egypt-route{stroke-dasharray:2.5 2.2!important;stroke-linecap:round!important;animation:route-dash 24s linear infinite!important;stroke:#d6a35f!important;stroke-width:1.15!important;marker-end:none!important;filter:drop-shadow(0 0 1.5px #fff)!important}
+
+
+/* Punto de Egipto en la leyenda inferior del mapa */
+.egypt-dot{background:#d6a35f;box-shadow:0 0 10px #d6a35f}
