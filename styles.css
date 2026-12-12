@@ -1150,3 +1150,7 @@ body.destination-open{overflow:hidden}
 
 /* Punto de Egipto en la leyenda inferior del mapa */
 .egypt-dot{background:#d6a35f;box-shadow:0 0 10px #d6a35f}
+
+
+/* Cierre destacado de la última carta */
+.letter-grand-finale{margin:2rem 0 1.25rem!important;text-align:center;font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,2.7rem)!important;font-weight:800;letter-spacing:.045em;line-height:1.2;color:#b64b70;text-shadow:0 2px 12px rgba(182,75,112,.18)}
