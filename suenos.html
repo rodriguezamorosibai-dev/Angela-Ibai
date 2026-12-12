@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sueños · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=egypt-dash-match-20261212b"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sueños · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=map-legend-egypt-20261212"></head>
 <body data-page="suenos">
 <header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav id="siteNavigation"><a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="bote.html" data-page="bote">Bote</a><a href="admin.html">Admin</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
 <main>
@@ -20,9 +20,8 @@
 <g class="world-pin japan-pin"><circle cx="319.7" cy="54.3" r="3.1"/><text x="319.7" y="45" text-anchor="middle">JAPÓN</text></g>
 <g class="world-pin egypt-pin"><circle cx="211.2" cy="60" r="3.1"/><text x="211.2" y="72" text-anchor="middle">EGIPTO</text></g>
 </svg></div>
-<div class="map-key"><span><i class="key-dot madrid-dot"></i> Salimos de Madrid</span><span><i class="key-dot ny-dot"></i> Nueva York</span><span><i class="key-dot japan-dot"></i> Japón</span></div>
+<div class="map-key"><span><i class="key-dot madrid-dot"></i> Salimos de Madrid</span><span><i class="key-dot ny-dot"></i> Nueva York</span><span><i class="key-dot japan-dot"></i> Japón</span><span><i class="key-dot egypt-dot"></i> Egipto</span></div>
 </div>
-<div class="dream-routes-below" id="dreamRoutesBelow" aria-label="Rutas de nuestros viajes"><div class="dream-route-chip"><span>↗</span><b>Madrid</b><i>→</i><b>Nueva York</b></div><div class="dream-route-chip japan-chip"><span>↗</span><b>Madrid</b><i>→</i><b>Japón</b></div><div class="dream-route-chip egypt-chip"><span>↗</span><b>Madrid</b><i>→</i><b>Egipto</b></div></div>
 <div class="country-folders" aria-label="Carpetas de destinos"><button class="country-folder" type="button" data-open-destination="japan"><span class="folder-art"><img src="https://images.unsplash.com/photo-1680770600914-c69d380e2405?fm=jpg&ixlib=rb-4.1.0&q=80&w=700" alt="Paisaje de Japón"><i>🇯🇵</i></span><strong>Japón</strong><small>Tokio · Kioto · Osaka</small><span class="folder-open-hint">Abrir carpeta ↗</span></button><button class="country-folder" type="button" data-open-destination="newyork"><span class="folder-art"><img src="https://bostonairportexpress.com/media/static/images/Blog/summer_destination_in_new_york.webp" alt="Vista de Nueva York"><i>🗽</i></span><strong>Nueva York</strong><small>Estados Unidos</small><span class="folder-open-hint">Abrir carpeta ↗</span></button><button class="country-folder egypt-folder" type="button" data-open-destination="egypt"><span class="folder-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/All%20Gizah%20Pyramids.jpg?width=900" alt="Pirámides de Egipto"><i>🇪🇬</i></span><strong>Egipto</strong><small>El Cairo · Guiza · Luxor</small><span class="folder-open-hint">Abrir carpeta ↗</span></button></div><div class="destination-modal" id="destinationModal" hidden><button class="destination-modal-close" id="destinationModalClose" type="button" aria-label="Cerrar destino">×</button><div class="trip-cards destination-panels">
 <article class="trip-card destination-panel" id="destination-japan" hidden>
 <div class="trip-photo-main"><img src="https://images.unsplash.com/photo-1680770600914-c69d380e2405?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDM1fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=80&w=1800" alt="Calle de Tokio en primavera con cerezos en flor" loading="lazy"></div>
@@ -131,7 +130,7 @@
    const photoContent=document.createElement('div');photoContent.className='future-photos-content';photoContent.hidden=true;const para=document.createElement('p');para.textContent='Un rinconcito para todas las fotos que nos haremos aquí. ♡';const empty=document.createElement('div');empty.className='future-photo-empty';const heart=document.createElement('span');heart.textContent='♡';const small=document.createElement('small');small.textContent='Nuestras aventuras todavía están por llegar…';empty.append(heart,small);photoContent.append(para,empty);
    photoToggle.addEventListener('click',()=>{const open=photoToggle.getAttribute('aria-expanded')!=='true';photoToggle.setAttribute('aria-expanded',String(open));photoContent.hidden=!open;plus.textContent=open?'−':'＋'});
    photoBox.append(photoToggle,photoContent);panel.appendChild(photoBox);document.querySelector('.destination-panels').appendChild(panel);
-   addRoute(place);makeRouteRow(place);
+   addRoute(place);
  };
  // Recuperar todas las búsquedas anteriores y volver a dibujar sus carpetas y flechas.
  saved.forEach(makeFolder);
