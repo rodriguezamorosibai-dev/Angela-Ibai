@@ -1130,3 +1130,7 @@ body.destination-open{overflow:hidden}
     to{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
   }
 }
+
+
+/* Ruta Madrid–Egipto: misma línea que Japón, sin punta de flecha */
+.world-route.egypt-route{marker-end:none!important;stroke:#d6a35f;stroke-width:2.8;fill:none}
