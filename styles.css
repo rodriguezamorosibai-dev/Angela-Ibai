@@ -1048,3 +1048,56 @@ body.destination-open{overflow:hidden}
 .egypt-chip{--route-accent:#d6a35f}
 .searched-route-chip{border-color:var(--route-accent);background:linear-gradient(135deg,color-mix(in srgb,var(--route-accent) 18%,#160d16),#0e0910)}
 @media(max-width:600px){.dream-routes-below{gap:8px;margin:12px auto 20px;padding:0 8px}.dream-route-chip{font-size:12px;padding:9px 12px;gap:7px}}
+
+
+/* Menú de escritorio: desplegable amplio, ordenado y centrado bajo el corazón */
+@media (min-width: 851px){
+  .topbar{
+    min-height:82px!important;
+    padding:12px clamp(28px,5vw,80px)!important;
+    grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)!important;
+    column-gap:24px!important;
+  }
+  .topbar .brand{
+    font-size:36px!important;
+    line-height:1!important;
+  }
+  .topbar .heart{
+    width:48px!important;
+    height:48px!important;
+    min-width:48px!important;
+  }
+  .topbar .heart::before{font-size:35px!important}
+  .topbar nav,
+  .topbar nav#siteNavigation{
+    left:50%!important;
+    right:auto!important;
+    width:min(660px,calc(100vw - 64px))!important;
+    max-height:min(72vh,560px)!important;
+    padding:14px!important;
+    display:none!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:4px!important;
+    border-radius:18px!important;
+  }
+  .topbar.menu-open nav,
+  .topbar.menu-open nav#siteNavigation{
+    display:grid!important;
+  }
+  .topbar nav a{
+    min-height:48px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:12px 10px!important;
+    border:1px solid transparent!important;
+    border-radius:10px!important;
+    font-size:15px!important;
+    letter-spacing:1.5px!important;
+  }
+  .topbar nav a:hover,
+  .topbar nav a.active{
+    border-color:#df739855!important;
+    background:#df739812!important;
+  }
+}
