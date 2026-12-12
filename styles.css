@@ -1138,3 +1138,7 @@ body.destination-open{overflow:hidden}
 
 /* Ruta Madrid–Egipto: línea discontinua como la de Japón, sin punta */
 .world-route.egypt-route{stroke-dasharray:7 8!important;stroke-linecap:round!important;marker-end:none!important}
+
+
+/* Egipto usa exactamente el trazo discontinuo animado de las demás rutas */
+.world-map-overlay .world-route.egypt-route{fill:none!important;stroke:#d6a35f!important;stroke-width:3!important;stroke-linecap:round!important;stroke-dasharray:7 8!important;animation:route-dash 24s linear infinite!important;marker-end:none!important}
