@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nuestra casa soñada · Ibai & Ángela</title>
-<link rel="stylesheet" href="styles.css?v=heartdropdown20261211">
+<link rel="stylesheet" href="styles.css?v=casa-villa-realista-20261213">
 <style>
 body[data-page="casa"]{background:#09090b url('assets/fondo.svg') center/cover fixed}
 .casa-wrap{width:min(1440px,calc(100% - 30px));margin:28px auto 76px}
@@ -23,11 +23,11 @@ body[data-page="casa"]{background:#09090b url('assets/fondo.svg') center/cover f
 <a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="casa.html" data-page="casa">Casa</a><a href="bote.html" data-page="bote">Bote</a><a href="admin.html">Admin</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
 <main class="casa-wrap">
 <section class="casa-intro"><p class="kicker">NUESTRO RINCÓN EN EL MUNDO · GRANADA</p><h1>La vida que <span>soñamos</span></h1><p>De Madrid al mundo, y del mundo a nuestro hogar. Una villa blanca frente al Mediterráneo, donde cada ventana guarda una vista, cada rincón una historia y siempre nos espera el mejor plan: estar juntos. 🤍</p></section>
-<section class="casa-stage"><div class="casa-hud"><span class="casa-chip" id="casaStatus">VILLA MEDITERRÁNEA · VISTA 360°</span><span class="casa-chip">COSTA TROPICAL · GRANADA, ESPAÑA</span></div><div id="casa3d" aria-label="Villa mediterránea 3D interactiva"></div>
+<section class="casa-stage"><div class="casa-hud"><span class="casa-chip" id="casaStatus">VILLA CONTEMPORÁNEA · EXTERIOR 3D</span><span class="casa-chip">COSTA TROPICAL · GRANADA, ESPAÑA</span></div><div id="casa3d" aria-label="Villa mediterránea 3D interactiva"></div>
 <div class="casa-controls">
-<button class="active" data-view="all">Villa completa</button><button data-view="lower">Planta baja</button><button data-view="upper">Primera planta</button><button data-view="rooms">Interior abierto</button><button class="primary" id="walkBtn">Entrar en planta baja</button><button class="primary" id="walkUpperBtn">Entrar en planta alta</button><button class="primary" id="gardenBtn">Explorar jardín</button><button id="resetBtn">Vista inicial</button>
+<button class="active" data-view="all">Vista exterior</button><button id="poolViewBtn">Piscina y jardín</button><button id="garageViewBtn">Garaje y coches</button><button data-view="lower">Planta baja</button><button data-view="upper">Primera planta</button><button data-view="rooms">Interior abierto</button><button id="resetBtn">Vista inicial</button>
 </div></section>
-<p class="casa-help" id="casaHelp">Gira la casa arrastrando · acerca con la rueda · elige una planta para descubrir la distribución. Entra para caminar: W A S D o flechas, ratón para mirar y ESC para volver. En móvil, arrastra para girar y usa los controles de planta.</p>
+<p class="casa-help" id="casaHelp">Arrastra para contemplar la villa desde cualquier ángulo y acerca con la rueda. Usa las vistas para descubrir la fachada, el garaje, la piscina y la distribución interior.</p>
 <div class="casa-specs"><div class="casa-spec"><b>2 plantas</b><span>ESPACIO PARA CRECER</span></div><div class="casa-spec"><b>3 dormitorios</b><span>NOSOTROS · PEQUES · VESTIDOR</span></div><div class="casa-spec"><b>2 baños</b><span>CONFORT PARA TODOS</span></div><div class="casa-spec"><b>Mar privado</b><span>PISCINA · BALCÓN · SOL</span></div></div>
 <div class="casa-details">
 <article class="casa-detail"><h3>Arriba · Nuestro refugio</h3><p>Suite principal con baño, dormitorio para los niños, vestidor independiente, segundo baño y una cocina enorme abierta al salón-comedor. El balcón recorre la fachada y mira directamente al Mediterráneo.</p></article>
@@ -42,13 +42,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
 const host=document.getElementById('casa3d'),status=document.getElementById('casaStatus'),help=document.getElementById('casaHelp');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xc8dce1);scene.fog=new THREE.Fog(0xc8dce1,65,145);
-const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,220);camera.position.set(33,25,38);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9b99b);scene.fog=new THREE.Fog(0xe9b99b,78,165);
+const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,220);camera.position.set(34,24,-39);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xeaf6ff,0x89796b,2.1));const sun=new THREE.DirectionalLight(0xffe6c2,3.2);sun.position.set(-25,38,22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;scene.add(sun);
-const fill=new THREE.DirectionalLight(0xc9e7ff,1.15);fill.position.set(20,15,-25);scene.add(fill);
-const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,4,0);orbit.enableDamping=true;orbit.dampingFactor=.055;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=10;orbit.maxDistance=100;
-const walker=new PointerLockControls(camera,renderer.domElement);let walking=false,floorLevel=0,mode='all';const keys={};
+scene.add(new THREE.HemisphereLight(0xffeadb,0x5d574b,2.0));const sun=new THREE.DirectionalLight(0xffc58e,3.6);sun.position.set(-25,28,-34);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffe4cf,1.35);fill.position.set(20,15,-25);scene.add(fill);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,3.8,-1);orbit.enableDamping=true;orbit.dampingFactor=.055;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=10;orbit.maxDistance=100;
+let mode='all';
 const ground=new THREE.Group(),lower=new THREE.Group(),upper=new THREE.Group(),roof=new THREE.Group(),garden=new THREE.Group(),interior=new THREE.Group();scene.add(ground,lower,upper,roof,garden,interior);
 const M=(c,r=.78,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:metal});
 const plaster=M(0xf5f2eb),bright=M(0xfffdf8),stone=M(0xd8d0c3),sand=M(0xc9b99f),wood=M(0x9a7051),oak=M(0xb78d68),black=M(0x25292b),bronze=M(0x92745a,.35,.65),leaf=M(0x53785c),leaf2=M(0x78936c),water=new THREE.MeshPhysicalMaterial({color:0x55b9d1,roughness:.12,metalness:.12,transparent:true,opacity:.88}),glass=new THREE.MeshPhysicalMaterial({color:0x9bcbd2,roughness:.1,metalness:.05,transparent:true,opacity:.36,side:THREE.DoubleSide}),linen=M(0xe8dfd4),pink=M(0xd9b7b9),navy=M(0x30475a),steel=M(0x68747a,.35,.7);
@@ -126,29 +126,32 @@ table(garden,0,25,4,2);for(let x of [-2.5,2.5])chair(garden,x,25);for(let x=-15;
 // Olive trees, outdoor shower, pergola and discreet path lights
 for(let x of [-16,16]){cyl(garden,x,1.4,8,.18,2.8,wood);sphere(garden,x,3,8,1.6,leaf)}
 for(let x=-5;x<=5;x+=2.5){box(garden,x,3.1,25,.12,5,.12,oak);box(garden,x,5.6,25,.12,.12,5,oak)}for(let x of [-15,15]){cyl(garden,x,1.3,18,.1,2.6,bronze);sphere(garden,x,2.7,18,.24,bright)}
+// Acceso frontal, piscina, terraza y detalles arquitectónicos cálidos
+const concrete=M(0xc9c4bb,.92),darkGlass=M(0x26343a,.22,.35),warmLight=new THREE.MeshStandardMaterial({color:0xffd7a1,emissive:0xffa94d,emissiveIntensity:1.7});
+box(garden,-7,-.02,-17,13,.18,15,concrete,false);box(garden,0,.02,-25,19,.18,9,stone,false);box(garden,0,.12,-25,13,.22,4.7,water,false);
+for(let x of [-6.65,6.65])box(garden,x,.22,-25,.18,.22,5.1,bright,false);
+for(let z of [-27.5,-22.5])box(garden,0,.22,z,13.4,.22,.18,bright,false);
+for(let x of [-11,-8,8,11]){box(garden,x,.02,-17,2.1,.12,7,leaf,false);plant(garden,x,-17,.95)}
+for(let x of [-12.2,12.2]){box(garden,x,2.35,-9.2,.22,4.7,.28,plaster);box(garden,x,4.8,-9.2,.32,.18,.38,bronze)}
+for(let x of [-5.7,-.3,5.1,10.5])box(upper,x,6.4,-9.36,.055,3.5,.12,bronze);
+for(let x of [-5.5,-.5,4.8,10])box(lower,x,2.1,-9.36,.055,3.5,.12,bronze);
+box(upper,0,5.22,-13.05,19,.08,.08,bronze);
+for(let x=-9;x<=9;x+=1.5)box(upper,x,4.98,-13.05,.045,.58,.045,darkGlass,false);
+box(upper,0,5.28,-13.05,19,.06,.12,bronze);
+box(lower,-7.3,3.95,-9.45,9.7,.22,.5,oak);box(lower,-12.1,2,-9.45,.22,4,.5,plaster);box(lower,-2.5,2,-9.45,.22,4,.5,plaster);
+for(let x of [-11,-8,-5,-3.5])box(lower,x,3.72,-9.72,.7,.045,.12,warmLight,false);
+for(let x of [-11,11]){cyl(garden,x,.48,-12,.12,.95,black);sphere(garden,x,.98,-12,.12,warmLight)}
+for(let x=-12;x<=12;x+=3){box(garden,x,.45,-31,2.3,.8,1.3,leaf,false);sphere(garden,x,1.1,-31,.8,leaf2)}
+for(let x of [-17,17]){cyl(garden,x,3,-24,.22,6,wood);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const fr=sphere(garden,x+Math.cos(a)*1.25,5.7+Math.sin(a*.7)*.25,-24+Math.sin(a)*1.25,1.15,leaf);fr.scale.set(1.3,.22,.42);fr.rotation.y=-a}}
 // Add subtle architectural trim and window frames
 for(const g of [lower,upper])g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-const avatar=group(scene,0,0,0),skin=M(0xe5b995),shirt=M(0x314d68),pants=M(0x26303b),shoe=M(0xf1eee8);
-mesh(avatar,new THREE.CapsuleGeometry(.34,.72,5,10),shirt,0,1.18,0);sphere(avatar,0,2.02,0,.27,skin);
-const hair=sphere(avatar,0,2.19,-.045,.28,M(0x382820));hair.scale.set(1,.55,1);
-const armL=group(avatar,-.42,1.48,0),armR=group(avatar,.42,1.48,0),legL=group(avatar,-.18,.72,0),legR=group(avatar,.18,.72,0);
-for(const a of [armL,armR]){mesh(a,new THREE.CapsuleGeometry(.105,.5,4,8),shirt,0,-.28,0);sphere(a,0,-.58,0,.11,skin)}
-for(const l of [legL,legR]){mesh(l,new THREE.CapsuleGeometry(.13,.5,4,8),pants,0,-.27,0);box(l,0,-.58,.1,.25,.13,.42,shoe)}
-avatar.visible=false;let yaw=0,walkZone='inside';
-function moveAvatar(dt){let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),n=Math.hypot(f,s)||1;f/=n;s/=n;const speed=walkZone==='garden'?8:5;avatar.position.x+=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed*dt;avatar.position.z+=(Math.cos(yaw)*f-Math.sin(yaw)*s)*speed*dt;
-if(walkZone==='garden'){avatar.position.x=THREE.MathUtils.clamp(avatar.position.x,-29,29);avatar.position.z=THREE.MathUtils.clamp(avatar.position.z,-39,39);avatar.position.y=0}else{avatar.position.x=THREE.MathUtils.clamp(avatar.position.x,-11,11);avatar.position.z=THREE.MathUtils.clamp(avatar.position.z,-8,8);avatar.position.y=floorLevel?4.5:0}
-avatar.rotation.y=yaw;const moving=!!(f||s),swing=moving?Math.sin(performance.now()*.012)*.55:0;legL.rotation.x=swing;legR.rotation.x=-swing;armL.rotation.x=-swing*.65;armR.rotation.x=swing*.65;
-const target=new THREE.Vector3(avatar.position.x,avatar.position.y+1.25,avatar.position.z),dist=walkZone==='garden'?7:5.5,desired=new THREE.Vector3(avatar.position.x-Math.sin(yaw)*dist,avatar.position.y+3,avatar.position.z-Math.cos(yaw)*dist);camera.position.lerp(desired,.16);camera.lookAt(target)}
-document.addEventListener('mousemove',e=>{if(walking&&document.pointerLockElement===renderer.domElement)yaw-=e.movementX*.0022});
-function setMode(v){mode=v;lower.visible=v!=='upper';upper.visible=v!=='lower';roof.visible=v==='all';garden.visible=true;status.textContent=({all:'VILLA COMPLETA · VISTA 360°',lower:'PLANTA BAJA · ZONA DE DÍA Y SERVICIOS',upper:'PRIMERA PLANTA · DORMITORIOS Y COCINA',rooms:'INTERIOR ABIERTO · DISTRIBUCIÓN'})[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));}
-function stopWalk(){walking=false;avatar.visible=false;walker.unlock();orbit.enabled=true;walkZone='inside';document.getElementById('walkBtn').textContent='Entrar en planta baja';document.getElementById('walkUpperBtn').textContent='Entrar en planta alta';help.textContent='Gira la casa arrastrando · acerca con la rueda. Entra con tu personaje: W A S D o flechas, ratón para mirar y ESC para salir.'}
-function startWalk(level){if(walking){stopWalk();return}walkZone='inside';floorLevel=level;setMode(level?'upper':'lower');walking=true;avatar.visible=true;avatar.position.set(-7,level?4.5:0,2);yaw=0;orbit.enabled=false;camera.position.set(-7,level?7.5:3,7);camera.lookAt(-7,level?5.7:1.2,2);walker.lock();status.textContent=level?'RECORRIDO INTERIOR · PLANTA ALTA':'RECORRIDO INTERIOR · PLANTA BAJA';help.textContent='Te mueves con tu personaje en tercera persona · W A S D o flechas · ratón para mirar · ESC para salir.'}
-function exploreGarden(){if(walking)stopWalk();walkZone='garden';floorLevel=0;setMode('all');walking=true;avatar.visible=true;avatar.position.set(0,0,31);yaw=0;orbit.enabled=false;camera.position.set(0,3,38);camera.lookAt(0,1,31);walker.lock();status.textContent='EXPLORANDO EL JARDÍN · TERCERA PERSONA';help.textContent='Explora el jardín y los alrededores con tu personaje · W A S D o flechas · ratón para mirar · ESC para salir.'}
-document.getElementById('walkBtn').addEventListener('click',()=>startWalk(0));document.getElementById('walkUpperBtn').addEventListener('click',()=>startWalk(1));document.getElementById('gardenBtn').addEventListener('click',exploreGarden);walker.addEventListener('unlock',()=>{if(walking)stopWalk()});
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(walking)stopWalk();setMode(b.dataset.view);camera.position.set(34,b.dataset.view==='upper'?25:23,38);orbit.target.set(0,b.dataset.view==='upper'?6:4,0);orbit.update()}));
-document.getElementById('resetBtn').addEventListener('click',()=>{if(walking)stopWalk();setMode('all');camera.position.set(33,25,38);orbit.target.set(0,4,0);orbit.update()});
-window.addEventListener('keydown',e=>keys[e.code]=true);window.addEventListener('keyup',e=>keys[e.code]=false);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(walking&&walker.isLocked)moveAvatar(dt);else if(!walking)orbit.update();renderer.render(scene,camera)}animate();
+function setMode(v){mode=v;lower.visible=v!=='upper';upper.visible=v!=='lower';roof.visible=v==='all';garden.visible=true;status.textContent=({all:'VILLA COMPLETA · FACHADA Y JARDÍN',lower:'PLANTA BAJA · ZONA DE DÍA Y SERVICIOS',upper:'PRIMERA PLANTA · DORMITORIOS Y COCINA',rooms:'INTERIOR ABIERTO · DISTRIBUCIÓN'})[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));}
+document.getElementById('poolViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(29,19,-28);orbit.target.set(0,1,-18);orbit.update()});
+document.getElementById('garageViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(-18,10,-23);orbit.target.set(-7,1.8,-1);orbit.update()});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.view);camera.position.set(34,b.dataset.view==='upper'?25:23,-39);orbit.target.set(0,b.dataset.view==='upper'?6:4,-1);orbit.update()}));
+document.getElementById('resetBtn').addEventListener('click',()=>{setMode('all');camera.position.set(34,24,-39);orbit.target.set(0,3.8,-1);orbit.update()});
+
+function animate(){requestAnimationFrame(animate);orbit.update();renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 </script>
 </body></html>
