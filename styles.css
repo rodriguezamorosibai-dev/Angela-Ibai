@@ -1158,3 +1158,37 @@ body.destination-open{overflow:hidden}
 
 /* Firma incluida al final del texto de la tercera carta */
 .letter-inline-signature{margin:1rem 0 0!important;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem!important;font-style:italic;color:#b64b70;letter-spacing:.08em}
+
+
+/* Índice desplegable en una sola columna, enlaces uno debajo de otro */
+.topbar nav#siteNavigation,
+.topbar nav{
+  display:none!important;
+  grid-template-columns:1fr!important;
+  grid-auto-flow:row!important;
+  width:min(320px,calc(100vw - 28px))!important;
+  max-height:min(75vh,620px)!important;
+  overflow-y:auto!important;
+  gap:0!important;
+  padding:10px 18px!important;
+}
+.topbar.menu-open nav#siteNavigation,
+.topbar.menu-open nav{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+.topbar nav#siteNavigation a,
+.topbar nav a{
+  display:flex!important;
+  width:100%!important;
+  min-height:44px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-bottom:1px solid #f2d5a522!important;
+  border-radius:0!important;
+  text-align:center!important;
+}
+.topbar nav#siteNavigation a:last-child,
+.topbar nav a:last-child{border-bottom:0!important}
