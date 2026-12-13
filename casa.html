@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nuestra casa soñada · Ibai & Ángela</title>
-<link rel="stylesheet" href="styles.css?v=casa-referencia-fachada-mustang-20261213">
+<link rel="stylesheet" href="styles.css?v=casa-detalle-villa-20261213">
 <style>
 body[data-page="casa"]{background:#09090b url('assets/fondo.svg') center/cover fixed}
 .casa-wrap{width:min(1440px,calc(100% - 30px));margin:28px auto 76px}
@@ -43,11 +43,11 @@ import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples
 import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
 const host=document.getElementById('casa3d'),status=document.getElementById('casaStatus'),help=document.getElementById('casaHelp');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9b99b);scene.fog=new THREE.Fog(0xe9b99b,78,165);
-const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,220);camera.position.set(32,21,-49);
+const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,220);camera.position.set(29,17,-48);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffeadb,0x5d574b,2.0));const sun=new THREE.DirectionalLight(0xffc58e,3.6);sun.position.set(-25,28,-34);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;scene.add(sun);
 const fill=new THREE.DirectionalLight(0xffe4cf,1.35);fill.position.set(20,15,-25);scene.add(fill);
-const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,3.8,-12);orbit.enableDamping=true;orbit.dampingFactor=.055;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=10;orbit.maxDistance=100;
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,4.2,-17);orbit.enableDamping=true;orbit.dampingFactor=.055;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=10;orbit.maxDistance=100;
 let mode='all';
 const ground=new THREE.Group(),lower=new THREE.Group(),upper=new THREE.Group(),roof=new THREE.Group(),garden=new THREE.Group(),interior=new THREE.Group();scene.add(ground,lower,upper,roof,garden,interior);
 const M=(c,r=.78,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:metal});
@@ -175,6 +175,14 @@ for(const z of [-31.2,-24.4])box(garden,0,.18,z,16.3,.2,.2,bright,false);
 box(garden,-19,-.12,-21,14,.12,25,M(0x52834b),false);
 box(garden,19,-.12,-21,14,.12,25,M(0x52834b),false);
 for(let x=-25;x<=25;x+=4){plant(garden,x,-17,.95);plant(garden,x,-35,.8)}
+// Detalles de acabado para dar escala y profundidad a la fachada
+const timber=M(0x76513a,.72),timberLight=M(0x9b704f,.68),doorMat=M(0x3a2922,.62),metalTrim=M(0x8c8173,.32,.72);
+box(facade,-1.1,1.95,-10.43,1.65,3.45,.16,doorMat);
+box(facade,-.48,1.95,-10.54,.055,.9,.045,bronze);
+for(let x of [-11.4,-10.95,-10.5,10.9,11.35,11.8])box(facade,x,6.65,-11.22,.11,4.35,.12,timberLight);
+for(let x=-10;x<=10;x+=.62)box(facade,x,4.08,-10.92,.045,.12,1.35,timber,false);
+for(let i=0;i<3;i++)box(garden,-1.1,.12+i*.045,-13.1-i*.72,4.8,.16,.85-i*.08,poolStone,false);
+for(let x=-16;x<=16;x+=4)box(garden,x,.085,-20,.035,.012,8,metalTrim,false);
 // Mustang rojo con franjas blancas en la entrada
 const drivewayCar=car(garden,13.2,0,0xd20b25,false);
 drivewayCar.position.set(13.2,.12,-15.8);
