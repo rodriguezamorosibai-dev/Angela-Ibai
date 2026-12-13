@@ -30,7 +30,7 @@ body[data-page="lista"]{background:radial-gradient(ellipse at 50% 35%,#25334a 0%
 .add-task input{min-width:0;flex:1;background:#fffaf0;border:1px solid #c8b99e;border-radius:4px;padding:10px 12px;color:#443a2f;font:16px 'Cormorant Garamond',serif;outline:none}
 .add-task button{border:1px solid #6c7890;background:#314967;color:#fff4df;border-radius:4px;padding:0 15px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
 .page-note{position:absolute;bottom:23px;left:0;right:0;text-align:center;font:italic 14px 'Cormorant Garamond',serif;color:#9a8668}
-.book-cover{position:absolute;z-index:3;inset:0 auto 0 0;width:50%;border-radius:8px 15px 15px 8px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.2,.72,.15,1);cursor:pointer;background:linear-gradient(135deg,#203f68,#102746 48%,#0b1c34);border:1px solid #b08a4d;box-shadow:inset 0 0 0 7px #183456,inset 0 0 0 9px #b08a4d,inset 12px 0 22px #ffffff12,7px 5px 15px #0007;display:flex;align-items:center;justify-content:center;text-align:center;color:#f1d59a}
+.book-cover{position:absolute;z-index:3;inset:0 auto 0 0;width:100%;border-radius:8px 15px 15px 8px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.2,.72,.15,1);cursor:pointer;background:linear-gradient(135deg,#203f68,#102746 48%,#0b1c34);border:1px solid #b08a4d;box-shadow:inset 0 0 0 7px #183456,inset 0 0 0 9px #b08a4d,inset 12px 0 22px #ffffff12,7px 5px 15px #0007;display:flex;align-items:center;justify-content:center;text-align:center;color:#f1d59a}
 .book-cover:before{content:"";position:absolute;inset:20px;border:1px solid #c9a96f;border-radius:5px;box-shadow:inset 0 0 0 4px #ffffff08}
 .book-cover:after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,#ffffff05 0 1px,transparent 1px 5px);pointer-events:none}
 .cover-spine{position:absolute;left:13px;top:0;bottom:0;width:20px;border-left:1px solid #d5b77d66;border-right:1px solid #d5b77d44;background:linear-gradient(90deg,#07172b88,#ffffff0a,#07172b55)}
@@ -39,7 +39,7 @@ body[data-page="lista"]{background:radial-gradient(ellipse at 50% 35%,#25334a 0%
 .cover-ornament{font:34px 'Cormorant Garamond',serif;color:#e3c58a;line-height:1}
 .cover-title{font:600 clamp(36px,5.5vw,57px)/.95 'Cormorant Garamond',serif;letter-spacing:1px;text-shadow:0 2px 3px #0008;color:#f4dfb2}
 .cover-bottom{font:italic 17px 'Cormorant Garamond',serif;color:#d7c39d;margin-top:10px}
-.book.open .book-cover{transform:rotateY(-164deg);pointer-events:none}
+.book.open .book-cover{transform:rotateY(-164deg) translateX(-50%);pointer-events:none}
 .open-hint{margin:12px 0 0;color:#d7c8b1;font:italic 17px 'Cormorant Garamond',serif;transition:opacity .4s}
 .book.open+.open-hint{opacity:0}
 @media(max-width:650px){.lista-wrap{margin-top:22px}.book-stage{height:650px}.book{height:620px}.book-inside{inset:5px 4px 5px 9px}.book-page{padding:36px 13px 28px 23px}.book-page:nth-child(2){padding-left:17px;padding-right:15px}.task-list{gap:10px}.task-item{grid-template-columns:23px 1fr 18px;gap:6px;font-size:16px}.task-toggle{width:21px;height:21px}.add-task{flex-wrap:wrap}.add-task input{flex-basis:100%}.add-task button{min-height:38px;margin-left:auto}.book-cover:before{inset:13px}.cover-content{padding-left:34px}.cover-title{font-size:38px}}
