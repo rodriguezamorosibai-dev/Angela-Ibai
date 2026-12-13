@@ -24,8 +24,8 @@ body[data-page="casa"]{background:#080507 url('assets/fondo.svg') center/cover f
 <section class="casa-intro"><p class="kicker">UN HOGAR, MIL RECUERDOS POR CREAR</p><h1>Nuestra <span>casa</span> soñada</h1><p>De Granada al mundo, pero siempre con un lugar al que volver. Una casa llena de luz, risas, abrazos y pequeños momentos; el hogar donde crecerán nuestros sueños y nuestra familia. 🤍</p></section>
 <section class="casa-stage"><div class="casa-hud"><span class="casa-chip" id="casaStatus">MAQUETA 3D · VISTA EXTERIOR</span><span class="casa-chip">COSTA TROPICAL · GRANADA</span></div><div id="casa3d" aria-label="Maqueta 3D interactiva de la casa soñada"></div>
 <div class="casa-controls"><button class="active" data-view="all">Ver casa completa</button><button data-view="lower">Planta baja</button><button data-view="upper">Primera planta</button><button id="walkBtn">Recorrer planta baja</button><button id="walkUpperBtn">Recorrer planta alta</button><button id="resetBtn">Vista inicial</button></div></section>
-<p class="casa-help" id="casaHelp">Arrastra para girar la maqueta · rueda para acercar o alejar. Pulsa «Entrar y recorrer» para caminar por dentro. En modo recorrido: ratón para mirar, W A S D o flechas para moverte y ESC para salir.</p>
-<div class="casa-specs"><div class="casa-spec"><b>2 plantas</b><span>ESPACIO PARA TODOS</span></div><div class="casa-spec"><b>3 habitaciones</b><span>DORMITORIO · PEQUES · VESTIDOR</span></div><div class="casa-spec"><b>2 baños</b><span>UNO EN CADA PLANTA</span></div><div class="casa-spec"><b>Mar y piscina</b><span>VISTAS PARA SOÑAR</span></div></div>
+<p class="casa-help" id="casaHelp">Arrastra para girar la maqueta · rueda para acercar o alejar. Pulsa uno de los botones «Recorrer planta» para caminar por dentro. En modo recorrido: ratón para mirar, W A S D o flechas para moverte y ESC para salir.</p>
+<div class="casa-specs"><div class="casa-spec"><b>2 plantas</b><span>ESPACIO PARA TODOS</span></div><div class="casa-spec"><b>3 habitaciones</b><span>DORMITORIO · PEQUES · VESTIDOR</span></div><div class="casa-spec"><b>2 baños</b><span>DOS EN LA PLANTA ALTA</span></div><div class="casa-spec"><b>Mar y piscina</b><span>VISTAS PARA SOÑAR</span></div></div>
 </main><script src="app.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -70,9 +70,9 @@ car(lower,-8,1.5,0x173b67);car(lower,-8,5.7,0x9b2734);label(lower,-8,2.2,7.7,'DO
 // Gimnasio / trastero grande
 box(lower,7,.08,-5,7,.16,6,tile);box(lower,6,1,-6,2.5,1.1,.5,dark);box(lower,8,1,-6,2.5,1.1,.5,dark);for(let x of [5,7,9]){cyl(lower,x,.5,-3,.12,.12,1.1,dark);sphere(lower,x,.5,-3.5,.28,dark);sphere(lower,x,.5,-2.5,.28,dark)}label(lower,7,2.2,-7.7,'GYM · TRASTERO');
 // Baño planta baja
-box(lower,9,.08,5.5,3.5,.16,4,tile);box(lower,9, .55,5.5,1.4,.9,1.4,white);cyl(lower,9,.9,5.5,.45,.45,.12,white);box(lower,10.2,.6,6.6,1,.9,.7,white);label(lower,9,2,7.6,'BAÑO');
+
 // Salón comedor y cocina abierta grande
-sofa(lower,6,3.5);box(lower,6,.45,1.4,2,.18,1.1,wood);box(lower,8,.5,-.5,3,.12,1.2,wood);for(let x of [7,8,9])box(lower,x,.95,-.5,.08,.85,.08,white);box(lower,2,.65,-5,5,.12,2.2,wood);for(let x of [0,2,4])box(lower,x,.4,-3.4,.6,.8,.6,white);label(lower,1,2,-7.7,'COCINA GRANDE');
+sofa(lower,6,3.5);box(lower,6,.45,1.4,2,.18,1.1,wood);box(lower,8,.5,-.5,3,.12,1.2,wood);for(let x of [7,8,9])box(lower,x,.95,-.5,.08,.85,.08,white);
 // Escalera exterior/interior como peldaños visibles
 for(let i=0;i<12;i++)box(lower,-2+i*.34,.18+i*.23,5.8,1.1,.18,.8,wood);
 // Terraza y piscina
@@ -87,7 +87,7 @@ bed(upper,-7,4.5,0xe9d8df);bed(upper,7,4.5,0xd7e3ed);box(upper,-7,3.9,-5,4,.12,1
 box(upper,0,3.55,-5,4,.16,3,wood);label(upper,0,5.3,-7.7,'VESTIDOR');for(let x of [-1.3,0,1.3])box(upper,x,4.4,-5.8,.9,1.5,.35,white);
 // Baños arriba (uno suite, otro familiar)
 for(let [x,z] of [[-1,6],[9,-5]]){box(upper,x,3.55,z,3.5,.16,3.5,tile);box(upper,x-.6,4,z,1.1,.8,1.1,white);box(upper,x+.7,4,z+.6,1.2,.8,.7,white);cyl(upper,x+.7,4.45,z+.6,.3,.3,.08,white)}
-label(upper,-1,5.2,7.7,'BAÑO SUITE');label(upper,9,5.2,-7.7,'BAÑO 2');
+label(upper,-1,5.2,7.7,'BAÑO SUITE');label(upper,9,5.2,-7.7,'BAÑO 2');box(upper,4,3.55,-2.8,6,.16,4.2,tile);box(upper,3,4.05,-4.2,4.8,.85,.85,white);box(upper,5.8,4.05,-4.2,1.2,.85,.85,white);box(upper,4.5,4.15,-1.7,3.6,.18,1.3,wood);for(let x of [3.2,4.5,5.8])box(upper,x,4.65,-1.7,.08,.8,.08,white);label(upper,4,5.4,-7.7,'COCINA GRANDE');
 // Balcón con vistas al mar
 box(upper,0,3.55,-10.7,13,.18,3,tile,false);for(let x=-6;x<=6;x+=2){box(upper,x,4.15,-12, .08,1.1,.08,white);box(upper,x,4.65,-12,.08,.08,.08,white)}box(upper,0,4.65,-12,13,.08,.08,white);label(upper,0,5.7,-11,'BALCÓN · VISTAS AL MAR');
 // Ventanales y grandes puertas de cristal
@@ -104,6 +104,6 @@ function startWalk(level){if(walking){stopWalk();return}floorLevel=level;setView
 walker.addEventListener('unlock',()=>{if(walking)stopWalk()});
 document.getElementById('resetBtn').addEventListener('click',()=>{if(walking)stopWalk();setView('all');camera.position.set(26,22,29);orbit.target.set(0,3.8,0);orbit.update()});
 window.addEventListener('keydown',e=>keys[e.code]=true);window.addEventListener('keyup',e=>keys[e.code]=false);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(walking&&walker.isLocked){const speed=7*dt;if(keys.KeyW||keys.ArrowUp)walker.moveForward(speed);if(keys.KeyS||keys.ArrowDown)walker.moveForward(-speed);if(keys.KeyA||keys.ArrowLeft)walker.moveRight(-speed);if(keys.KeyD||keys.ArrowRight)walker.moveRight(speed);camera.position.y=1.65;}orbit.update();renderer.render(scene,camera)}animate();
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(walking&&walker.isLocked){const speed=7*dt;if(keys.KeyW||keys.ArrowUp)walker.moveForward(speed);if(keys.KeyS||keys.ArrowDown)walker.moveForward(-speed);if(keys.KeyA||keys.ArrowLeft)walker.moveRight(-speed);if(keys.KeyD||keys.ArrowRight)walker.moveRight(speed);camera.position.y=floorLevel?5.0:1.65;}orbit.update();renderer.render(scene,camera)}animate();
 const resize=new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)});resize.observe(host);
 </script></body></html>
