@@ -201,7 +201,7 @@ box(garden,13.2,.015,-15.8,6.1,.08,3.5,poolStone,false);
 for(const g of [lower,upper])g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
 function setMode(v){mode=v;lower.visible=v!=='upper';upper.visible=v!=='lower';roof.visible=v==='all';facade.visible=v==='all';garden.visible=true;status.textContent=({all:'VILLA COMPLETA · FACHADA Y JARDÍN',lower:'PLANTA BAJA · ZONA DE DÍA Y SERVICIOS',upper:'PRIMERA PLANTA · DORMITORIOS Y COCINA',rooms:'INTERIOR ABIERTO · DISTRIBUCIÓN'})[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));}
 document.getElementById('poolViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(29,19,-28);orbit.target.set(0,1,-18);orbit.update()});
-document.getElementById('garageViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(24,9,-35);orbit.target.set(10,1.2,-17);orbit.update()});
+document.getElementById('garageViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(-20,10,-34);orbit.target.set(-7,1.8,-9);orbit.update()});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.view);camera.position.set(34,b.dataset.view==='upper'?25:23,-39);orbit.target.set(0,b.dataset.view==='upper'?6:4,-1);orbit.update()}));
 document.getElementById('resetBtn').addEventListener('click',()=>{setMode('all');camera.position.set(32,21,-49);orbit.target.set(0,3.8,-12);orbit.update()});
 
