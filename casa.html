@@ -74,9 +74,9 @@ for(let i=0;i<9;i++){const x=-32+i*8;const trunk=cyl(garden,x,1.3,-29,.2,2.6,woo
 // Exterior villa: plintos, terrazas, muros y cubierta plana
 floor(lower,0,0,0,25,19,stone);floor(upper,4.35,0,0,25,19,bright);
 box(lower,0,.12,0,25,.22,19,stone,false);box(upper,0,4.48,0,25,.22,19,bright,false);
-const ext=group(lower);wall(ext,0,.1,-9.3,25,4.05);wall(ext,0,.1,9.3,25,4.05);wall(ext,-12.4,.1,0,.22,4.05,18.6);wall(ext,12.4,.1,0,.22,4.05,18.6);
+const ext=group(lower);wall(ext,-9,.1,-9.3,7,4.05);wall(ext,9,.1,-9.3,7,4.05);wall(ext,0,.1,9.3,25,4.05);wall(ext,-12.4,.1,0,.22,4.05,18.6);wall(ext,12.4,.1,0,.22,4.05,18.6);
 // First floor open-front glass wall with slender white piers
-wall(upper,0,4.48,-9.3,25,4.0);wall(upper,0,4.48,9.3,25,4.0);wall(upper,-12.4,4.48,0,.22,4,18.6);wall(upper,12.4,4.48,0,.22,4,18.6);
+wall(upper,-9,4.48,-9.3,7,4.0);wall(upper,9,4.48,-9.3,7,4.0);wall(upper,0,4.48,9.3,25,4.0);wall(upper,-12.4,4.48,0,.22,4,18.6);wall(upper,12.4,4.48,0,.22,4,18.6);
 for(let x of [-11,-6,0,6,11])box(upper,x,6.45,-9.27,.16,3.8,.22,bright);
 for(let x of [-11,-6,0,6,11])box(lower,x,2.1,-9.27,.16,4,.22,bright);
 glassWall(lower,-3,2.15,-9.22,5.2,2.65,'x');glassWall(lower,5.1,2.15,-9.22,5.4,2.65,'x');
