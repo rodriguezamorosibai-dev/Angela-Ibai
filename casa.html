@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nuestra casa soñada · Ibai & Ángela</title>
-<link rel="stylesheet" href="styles.css?v=casa-villa-realista-20261213">
+<link rel="stylesheet" href="styles.css?v=casa-referencia-fachada-mustang-20261213">
 <style>
 body[data-page="casa"]{background:#09090b url('assets/fondo.svg') center/cover fixed}
 .casa-wrap{width:min(1440px,calc(100% - 30px));margin:28px auto 76px}
@@ -43,11 +43,11 @@ import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples
 import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
 const host=document.getElementById('casa3d'),status=document.getElementById('casaStatus'),help=document.getElementById('casaHelp');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9b99b);scene.fog=new THREE.Fog(0xe9b99b,78,165);
-const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,220);camera.position.set(34,24,-39);
+const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,220);camera.position.set(32,21,-49);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffeadb,0x5d574b,2.0));const sun=new THREE.DirectionalLight(0xffc58e,3.6);sun.position.set(-25,28,-34);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=42;sun.shadow.camera.bottom=-42;scene.add(sun);
 const fill=new THREE.DirectionalLight(0xffe4cf,1.35);fill.position.set(20,15,-25);scene.add(fill);
-const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,3.8,-1);orbit.enableDamping=true;orbit.dampingFactor=.055;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=10;orbit.maxDistance=100;
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,3.8,-12);orbit.enableDamping=true;orbit.dampingFactor=.055;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=10;orbit.maxDistance=100;
 let mode='all';
 const ground=new THREE.Group(),lower=new THREE.Group(),upper=new THREE.Group(),roof=new THREE.Group(),garden=new THREE.Group(),interior=new THREE.Group();scene.add(ground,lower,upper,roof,garden,interior);
 const M=(c,r=.78,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:metal});
@@ -67,13 +67,20 @@ function table(g,x,z,w=2,d=1.1){box(g,x,.78,z,w,.12,d,oak);for(let a of [-1,1])f
 function chair(g,x,z,material=linen){box(g,x,.48,z,.65,.12,.65,oak);box(g,x,.85,z+.25,.65,.75,.12,material);for(let dx of [-.24,.24])for(let dz of [-.24,.24])box(g,x+dx,.23,z+dz,.07,.45,.07,oak)}
 function plant(g,x,z,size=1){cyl(g,x,.32,z,.3,.55,oak);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;sphere(g,x+Math.cos(a)*size*.35,.8+Math.sin(i)*.1,z+Math.sin(a)*size*.35,size*.42,i%2?leaf:leaf2)}sphere(g,x,1.1,z,size*.38,leaf)}
 function label(g,x,y,z,text){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#5e5147';ctx.font='600 34px Arial';ctx.textAlign='center';ctx.fillText(text,256,78);const t=new THREE.CanvasTexture(c);const o=mesh(g,new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide}),x,y,z,false);return o}
-function car(g,x,z,color,classic=false){const c=group(g,x,0,z);box(c,0,.68,0,3.9,.7,1.85,M(color,.28,.35));box(c,0,1.2,-.08,2.05,.72,1.55,glass);box(c,0,.38,0,3.5,.18,1.72,black);for(const xx of [-1.25,1.25])for(const zz of [-.91,.91]){const w=cyl(c,xx,.37,zz,.39,.23,black,28);w.rotation.z=Math.PI/2;cyl(c,xx,.37,zz*1.01,.2,.235,bronze,24).rotation.z=Math.PI/2}for(const xx of [-1.7,1.7])box(c,xx,.76,-.94,.34,.22,.07,bright);if(classic){box(c,0,1.58,-.05,1.7,.1,1.35,black);box(c,0,1.32,-.05,2.15,.12,1.75,oak)}return c}
+function car(g,x,z,color,classic=false){const c=group(g,x,0,z);const paint=M(color,.22,.62),rubber=M(0x101215,.92),rim=M(0xb9c0c5,.24,.82),tint=M(0x101c25,.12,.48),lamp=new THREE.MeshStandardMaterial({color:0xf4f2e8,emissive:0xd9eaff,emissiveIntensity:1.25});
+box(c,0,.66,0,4.35,.48,1.94,paint);box(c,-1.38,.91,0,1.45,.16,1.82,paint);box(c,1.55,.88,0,1.15,.22,1.86,paint);box(c,.05,1.22,0,1.95,.65,1.48,tint);
+const wind=box(c,-.91,1.22,0,.07,.53,1.42,tint);wind.rotation.z=-.38;const backGlass=box(c,1.02,1.2,0,.07,.48,1.4,tint);backGlass.rotation.z=.42;
+for(const side of [-.77,.77]){box(c,.05,1.22,side,1.3,.42,.035,tint);box(c,-.65,1.18,side,.48,.42,.045,paint);box(c,.73,1.18,side,.42,.42,.045,paint)}
+for(const xx of [-1.35,1.35])for(const zz of [-.98,.98]){const tire=cyl(c,xx,.42,zz,.43,.25,rubber,40);tire.rotation.z=Math.PI/2;const rw=cyl(c,xx,.42,zz*1.012,.285,.265,rim,32);rw.rotation.z=Math.PI/2;const hub=cyl(c,xx,.42,zz*1.025,.105,.27,black,24);hub.rotation.z=Math.PI/2;for(let k=0;k<5;k++){const a=k*Math.PI*2/5;const sp=box(c,xx,.42+Math.sin(a)*.17,zz*1.04+Math.cos(a)*.17,.055,.34,.035,bright);sp.rotation.x=a}}
+box(c,0,.37,0,3.7,.13,2.02,black);for(const zz of [-.23,.23]){box(c,-.15,1.005,zz,3.75,.035,.115,bright);box(c,-.1,1.605,zz,1.95,.035,.115,bright)}
+box(c,-2.19,.67,0,.08,.42,.98,black);box(c,-2.24,.69,0,.035,.08,.78,steel);for(const zz of [-.69,.69]){box(c,-2.2,.91,zz,.08,.18,.38,lamp);box(c,-2.22,.91,zz,.035,.12,.23,bright);box(c,2.18,.78,zz,.07,.17,.35,M(0xa51f28))}box(c,-2.25,.38,0,.1,.13,1.5,black);box(c,1.9,1.16,0,.16,.08,1.7,black);
+if(classic){box(c,0,1.58,-.05,1.7,.1,1.35,black);box(c,0,1.32,-.05,2.15,.12,1.75,oak)}return c}
 // Costa, parcela y jardín
 box(ground,0,-.55,0,66,.6,64,M(0x5d874b),false);box(ground,0,-.235,0,58,.035,56,M(0x6f9a58),false);box(ground,0,-.22,-42,90,.25,28,M(0xd9c49f),false);box(ground,0,-.15,-56,100,.35,18,M(0x58a9bd),false);
 for(let i=0;i<9;i++){const x=-32+i*8;const trunk=cyl(garden,x,1.3,-29,.2,2.6,wood);const crown=sphere(garden,x,3,-29,1.35,leaf);crown.scale.set(.85,1.25,.85)}
 // Exterior villa: plintos, terrazas, muros y cubierta plana
-floor(lower,0,0,0,25,19,stone);floor(upper,4.35,0,0,25,19,oak);
-box(lower,0,.12,0,25,.22,19,stone,false);box(upper,0,4.48,0,25,.22,19,oak,false);
+floor(lower,0,0,0,25,19,stone);floor(upper,4.35,0,0,25,19,bright);
+box(lower,0,.12,0,25,.22,19,stone,false);box(upper,0,4.48,0,25,.22,19,bright,false);
 const ext=group(lower);wall(ext,-9,.1,-9.3,7,4.05);wall(ext,9,.1,-9.3,7,4.05);wall(ext,0,.1,9.3,25,4.05);wall(ext,-12.4,.1,0,.22,4.05,18.6);wall(ext,12.4,.1,0,.22,4.05,18.6);
 // First floor open-front glass wall with slender white piers
 wall(upper,-9,4.48,-9.3,7,4.0);wall(upper,9,4.48,-9.3,7,4.0);wall(upper,0,4.48,9.3,25,4.0);wall(upper,-12.4,4.48,0,.22,4,18.6);wall(upper,12.4,4.48,0,.22,4,18.6);
@@ -91,7 +98,7 @@ wall(lower,-2,0,0,.16,3.8,18);wall(lower,2.2,0,2.8,.16,3.8,12);wall(lower,-7,0,-
 wall(lower,7,0,-2.4,10.5,3.8,.16);wall(lower,7,0,5.6,10.5,3.8,.16);wall(lower,7,0,1.6,.16,3.8,4);
 label(lower,-7,3.4,7.8,'GARAJE DOBLE');label(lower,7,3.4,7.8,'GYM PRIVADO');
 // Garage and two dream cars
-car(lower,-9,1.8,0x183e63,false);car(lower,-5,1.8,0x8c2635,true);box(lower,-7,.08,7.8,9,.12,.12,bronze);label(lower,-9,2.7,3.5,'MUSTANG');label(lower,-5,2.7,3.5,'AUDI CLÁSICO');
+car(lower,-9,1.8,0xc80f25,false);car(lower,-5,1.8,0x8c2635,true);box(lower,-7,.08,7.8,9,.12,.12,bronze);label(lower,-9,2.7,3.5,'MUSTANG');label(lower,-5,2.7,3.5,'AUDI CLÁSICO');
 for(let x of [-11,-3])box(lower,x,2.4,-7.8,.1,3.5,.1,bronze);
 // Laundry room at back left
 box(lower,-7,.32,-6.8,8,.12,4,bright);for(let x of [-9,-6.8]){box(lower,x,.85,-7.4,1.05,1.05,1,bright);box(lower,x,1.4,-7.4,.75,.05,.75,steel);cyl(lower,x,1.43,-7.4,.28,.05,glass,32);box(lower,x,1.45,-6.88,.18,.12,.05,black)}box(lower,-7,1.25,-5.3,6,.12,.65,oak);box(lower,-7,2.15,-8.3,6,.12,.5,oak);label(lower,-7,3.05,-8.6,'LAVADO · PLANCHA');
@@ -143,13 +150,44 @@ for(let x of [-11,-8,-5,-3.5])box(lower,x,3.72,-9.72,.7,.045,.12,warmLight,false
 for(let x of [-11,11]){cyl(garden,x,.48,-12,.12,.95,black);sphere(garden,x,.98,-12,.12,warmLight)}
 for(let x=-12;x<=12;x+=3){box(garden,x,.45,-31,2.3,.8,1.3,leaf,false);sphere(garden,x,1.1,-31,.8,leaf2)}
 for(let x of [-17,17]){cyl(garden,x,3,-24,.22,6,wood);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const fr=sphere(garden,x+Math.cos(a)*1.25,5.7+Math.sin(a*.7)*.25,-24+Math.sin(a)*1.25,1.15,leaf);fr.scale.set(1.3,.22,.42);fr.rotation.y=-a}}
+
+// Fachada cúbica blanca inspirada en la fotografía: volúmenes desplazados y ventanal horizontal
+const facade=group(scene),facadeWhite=M(0xf4f3ef,.68),facadeEdge=M(0xe4e3df,.72),windowDark=M(0x18232a,.12,.38),poolStone=M(0xd8d4ca,.88);
+box(facade,0,6.65,-9.65,26,5.05,1.0,facadeWhite);
+box(facade,-5.7,7.15,-10.65,13.2,5.8,1.0,facadeWhite);
+box(facade,7.8,6.35,-10.55,8.4,4.2,1.0,facadeWhite);
+box(facade,-.2,7.65,-11.19,8.6,1.15,.08,windowDark,false);
+box(facade,-.2,7.65,-11.24,8.15,.055,.035,bronze,false);
+box(facade,-10.7,7.5,-10.25,1.25,1.35,.08,windowDark,false);
+box(facade,10.3,7.15,-10.25,.85,1.5,.08,windowDark,false);
+// Grandes puertas correderas de cristal a nivel de jardín
+for(const x of [-10.2,-6.8,-3.4,0,3.4,6.8,10.2])box(facade,x,2.05,-10.18,.075,3.65,.09,bronze,false);
+box(facade,0,3.88,-10.18,23,.09,.12,facadeWhite,false);
+box(facade,0,.24,-10.18,23,.12,.14,facadeWhite,false);
+box(facade,-12.1,2.1,-10.15,.22,4.1,.3,facadeWhite,false);
+box(facade,12.1,2.1,-10.15,.22,4.1,.3,facadeWhite,false);
+box(facade,-.1,4.28,-10.35,26.8,.34,2.0,facadeEdge);
+// Terraza de piedra, piscina delante de la casa y césped lateral
+box(garden,0,-.015,-28.5,35,.18,12,poolStone,false);
+box(garden,0,.06,-27.8,16,.22,6.8,water,false);
+for(const x of [-8.15,8.15])box(garden,x,.18,-27.8,.2,.2,7.05,bright,false);
+for(const z of [-31.2,-24.4])box(garden,0,.18,z,16.3,.2,.2,bright,false);
+box(garden,-19,-.12,-21,14,.12,25,M(0x52834b),false);
+box(garden,19,-.12,-21,14,.12,25,M(0x52834b),false);
+for(let x=-25;x<=25;x+=4){plant(garden,x,-17,.95);plant(garden,x,-35,.8)}
+// Mustang rojo con franjas blancas en la entrada
+const drivewayCar=car(garden,13.2,0,0xd20b25,false);
+drivewayCar.position.set(13.2,.12,-15.8);
+drivewayCar.rotation.y=-Math.PI/2;
+box(garden,13.2,.015,-15.8,6.1,.08,3.5,poolStone,false);
+
 // Add subtle architectural trim and window frames
 for(const g of [lower,upper])g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
 function setMode(v){mode=v;lower.visible=v!=='upper';upper.visible=v!=='lower';roof.visible=v==='all';garden.visible=true;status.textContent=({all:'VILLA COMPLETA · FACHADA Y JARDÍN',lower:'PLANTA BAJA · ZONA DE DÍA Y SERVICIOS',upper:'PRIMERA PLANTA · DORMITORIOS Y COCINA',rooms:'INTERIOR ABIERTO · DISTRIBUCIÓN'})[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));}
 document.getElementById('poolViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(29,19,-28);orbit.target.set(0,1,-18);orbit.update()});
-document.getElementById('garageViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(-18,10,-23);orbit.target.set(-7,1.8,-1);orbit.update()});
+document.getElementById('garageViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(24,9,-35);orbit.target.set(10,1.2,-17);orbit.update()});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.view);camera.position.set(34,b.dataset.view==='upper'?25:23,-39);orbit.target.set(0,b.dataset.view==='upper'?6:4,-1);orbit.update()}));
-document.getElementById('resetBtn').addEventListener('click',()=>{setMode('all');camera.position.set(34,24,-39);orbit.target.set(0,3.8,-1);orbit.update()});
+document.getElementById('resetBtn').addEventListener('click',()=>{setMode('all');camera.position.set(32,21,-49);orbit.target.set(0,3.8,-12);orbit.update()});
 
 function animate(){requestAnimationFrame(animate);orbit.update();renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
