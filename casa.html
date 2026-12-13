@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=heartdropdown20261211">
+<style>
+body[data-page="casa"]{background:#080507 url('assets/fondo.svg') center/cover fixed}
+.casa-wrap{width:min(1280px,calc(100% - 28px));margin:28px auto 70px}
+.casa-intro{text-align:center;margin:0 auto 22px;max-width:820px}.casa-intro .kicker{color:#e6b9ca;letter-spacing:3px;font-size:10px}.casa-intro h1{font:500 clamp(42px,7vw,68px) 'Cormorant Garamond',serif;color:#f2d5a5;margin:8px 0}.casa-intro h1 span{color:#df9ab5}.casa-intro p{color:#ead9df;line-height:1.75;margin:8px auto;max-width:720px}
+.casa-stage{position:relative;background:linear-gradient(145deg,#17232b,#0d1017 65%,#21151c);border:1px solid #d6a5bb66;border-radius:22px;overflow:hidden;box-shadow:0 22px 65px #0009}
+#casa3d{display:block;width:100%;height:min(68vh,700px);min-height:420px;touch-action:none;outline:none}
+.casa-hud{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.casa-hud>*{pointer-events:auto}
+.casa-chip{background:#100c13d9;border:1px solid #f2d5a566;border-radius:999px;padding:9px 13px;color:#f8e9d4;font-size:11px;backdrop-filter:blur(8px)}
+.casa-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:15px;background:#100b12;border-top:1px solid #d6a5bb44}
+.casa-controls button{border:1px solid #d6a5bb88;background:#281a27;color:#f8e9d4;border-radius:999px;padding:10px 16px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.casa-controls button:hover,.casa-controls button.active{background:#d6a5bb;color:#1b1018}
+.casa-help{color:#d9c5ce;text-align:center;font-size:12px;line-height:1.6;margin:13px auto 0;max-width:780px}
+.casa-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.casa-spec{padding:16px;border:1px solid #d6a5bb55;border-radius:15px;background:#160f18d9;text-align:center}.casa-spec b{display:block;color:#f2d5a5;font:500 24px 'Cormorant Garamond',serif}.casa-spec span{font-size:10px;letter-spacing:1px;color:#e5cbd4}
+@media(max-width:700px){#casa3d{height:60vh;min-height:390px}.casa-hud{inset:9px 8px auto}.casa-chip{font-size:9px;padding:7px 9px}.casa-specs{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body data-page="casa">
+<header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav id="siteNavigation">
+<a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="casa.html" data-page="casa">Casa</a><a href="bote.html" data-page="bote">Bote</a><a href="admin.html">Admin</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
+<main class="casa-wrap">
+<section class="casa-intro"><p class="kicker">UN HOGAR, MIL RECUERDOS POR CREAR</p><h1>Nuestra <span>casa</span> soñada</h1><p>De Granada al mundo, pero siempre con un lugar al que volver. Una casa llena de luz, risas, abrazos y pequeños momentos; el hogar donde crecerán nuestros sueños y nuestra familia. 🤍</p></section>
+<section class="casa-stage"><div class="casa-hud"><span class="casa-chip" id="casaStatus">MAQUETA 3D · VISTA EXTERIOR</span><span class="casa-chip">COSTA TROPICAL · GRANADA</span></div><div id="casa3d" aria-label="Maqueta 3D interactiva de la casa soñada"></div>
+<div class="casa-controls"><button class="active" data-view="all">Ver casa completa</button><button data-view="lower">Planta baja</button><button data-view="upper">Primera planta</button><button id="walkBtn">Entrar y recorrer</button><button id="resetBtn">Vista inicial</button></div></section>
+<p class="casa-help" id="casaHelp">Arrastra para girar la maqueta · rueda para acercar o alejar. Pulsa «Entrar y recorrer» para caminar por dentro. En modo recorrido: ratón para mirar, W A S D o flechas para moverte y ESC para salir.</p>
+<div class="casa-specs"><div class="casa-spec"><b>2 plantas</b><span>ESPACIO PARA TODOS</span></div><div class="casa-spec"><b>3 habitaciones</b><span>DORMITORIO · PEQUES · VESTIDOR</span></div><div class="casa-spec"><b>2 baños</b><span>UNO EN CADA PLANTA</span></div><div class="casa-spec"><b>Mar y piscina</b><span>VISTAS PARA SOÑAR</span></div></div>
+</main><script src="app.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
+const host=document.getElementById('casa3d'),status=document.getElementById('casaStatus'),help=document.getElementById('casaHelp');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ebbc8);scene.fog=new THREE.Fog(0x9ebbc8,38,85);
+const camera=new THREE.PerspectiveCamera(48,host.clientWidth/host.clientHeight,.1,180);camera.position.set(26,22,29);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xeaf5ff,0x89756c,2.1));const sun=new THREE.DirectionalLight(0xffedcf,2.6);sun.position.set(-15,28,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,3.8,0);orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=9;orbit.maxDistance=60;
+const walker=new PointerLockControls(camera,renderer.domElement);let walking=false,floorLevel=0;const keys={};const lower=new THREE.Group(),upper=new THREE.Group(),outside=new THREE.Group();scene.add(lower,upper,outside);
+const mat=(color,rough=.8)=>new THREE.MeshStandardMaterial({color,roughness:rough});const white=mat(0xf5f2eb),wall=mat(0xfffdf8),wood=mat(0xb98d69),tile=mat(0xd8d1c7),glass=new THREE.MeshPhysicalMaterial({color:0x9ed8e8,roughness:.12,metalness:.05,transparent:true,opacity:.38}),dark=mat(0x252a30),green=mat(0x587a5b),blue=mat(0x4aa9c5,.25),gold=mat(0xc59b61);
+function box(g,x,y,z,w,h,d,m,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;g.add(o);return o}
+function sphere(g,x,y,z,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);o.position.set(x,y,z);g.add(o);return o}
+function cyl(g,x,y,z,r1,r2,h,m){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),m);o.position.set(x,y,z);g.add(o);return o}
+function wallX(g,x,y,z,w,h=3.1,d=.18){box(g,x,y+h/2,z,w,h,d,wall)}
+function wallZ(g,x,y,z,d,h=3.1,w=.18){box(g,x,y+h/2,z,w,h,d,wall)}
+function floor(g,y){box(g,0,y-.12,0,23,.24,17,white,false)}
+function windowX(g,x,y,z,w=2.3){box(g,x,y,z,w,1.35,.09,glass,false);box(g,x,y,z-.07,w,.07,.12,white);box(g,x,y,z+.07,w,.07,.12,white);box(g,x,y,z,.06,1.4,.12,white)}
+function windowZ(g,x,y,z,w=2.3){box(g,x,y,z,.09,1.35,w,glass,false);box(g,x-.07,y,z,.12,.07,w,white);box(g,x+.07,y,z,.12,.07,w,white);box(g,x,y,z,.12,1.4,.06,white)}
+function bed(g,x,z,color=0xe7d8d1){box(g,x,.55,z,2.2,.35,2.8,wood);box(g,x,.82,z,2.08,.22,2.62,mat(color));box(g,x,.98,z-1,2.12,.28,.7,mat(0xffffff));box(g,x-.62,.99,z-1,.55,.18,.45,white);box(g,x+.62,.99,z-1,.55,.18,.45,white)}
+function sofa(g,x,z){box(g,x,.55,z,3,.55,1.15,mat(0xd8c9bc));box(g,x,.95,z+.45,3,.9,.28,mat(0xd8c9bc));for(let a=-1;a<=1;a++)box(g,x+a*.95,.94,z-.05,.8,.18,.8,mat(0xeee4db))}
+function label(g,x,y,z,text){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#fffaf1';ctx.font='bold 38px sans-serif';ctx.textAlign='center';ctx.fillText(text,256,78);const tex=new THREE.CanvasTexture(c);const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide});const o=new THREE.Mesh(new THREE.PlaneGeometry(4,1),m);o.position.set(x,y,z);g.add(o)}
+// Solar, jardin y costa
+box(outside,0,-.55,0,42,.35,34,mat(0xd7d1c3),false);box(outside,-1,-.28,-21,55,.18,12,mat(0xdbc69e),false);box(outside,-1,-.2,-28,55,.25,8,blue,false);
+for(let i=0;i<10;i++){const x=-24+i*5.5;const trunk=cyl(outside,x,1,-24,.18,.25,2,wood);const crown=sphere(outside,x,2.6,-24,1.25,green);crown.scale.set(1,1.25,1)}
+// Casa planta baja: garaje, gimnasio, lavandería, recibidor, salón-comedor, baño
+floor(lower,0);label(lower,-8,2.1,7.8,'GARAJE');label(lower,7,2.1,7.8,'SALÓN · COMEDOR');
+wallX(lower,0,0,-8.5,23);wallX(lower,0,0,8.5,23);wallZ(lower,-11.5,0,0,17);wallZ(lower,11.5,0,0,17);
+// Particiones y puertas abiertas
+wallZ(lower,-4.5,0,3.5,10);wallX(lower,-8,0,1.2,6);wallZ(lower,4.2,0,-4,8);wallX(lower,7.8,0,2,7);
+wallX(lower,-8,0,-3.2,6);wallZ(lower,-1.2,0,-5.7,5);wallZ(lower,8.5,0,5.5,5);
+box(lower,0,.08,0,1,.12,1,wood,false);
+// Lavandería
+box(lower,-8,.08,-6,5,.16,4,tile);for(let x of [-9,-7]){box(lower,x,.55,-7,.8,.9,.8,white);box(lower,x,.98,-7,.65,.08,.65,dark);cyl(lower,x,.995,-7,.22,.22,.03,glass)}
+box(lower,-8,1.2,-4.7,4,.18,.6,wood);label(lower,-8,2.2,-7.7,'LAVANDERÍA');
+// Garaje y coches
+box(lower,-7,.08,4.8,8,.16,6,tile);function car(g,x,z,body){box(g,x,.75,z,3.7,.72,1.75,mat(body,.35));box(g,x,.1,z-.68,.85,.55,.25,dark);box(g,x,.1,z+.68,.85,.55,.25,dark);box(g,x,.2,z,3.25,.25,1.5,mat(0x242a30));const cab=box(g,x,.0,z,2,.65,1.42,glass);cab.position.y=1.35;for(let dx of [-1.25,1.25])for(let dz of [-.78,.78]){const w=cyl(g,x+dx,.35,z+dz,.36,.36,.22,dark);w.rotation.z=Math.PI/2}}
+car(lower,-8,1.5,0x173b67);car(lower,-8,5.7,0x9b2734);label(lower,-8,2.2,7.7,'DOS COCHES');
+// Gimnasio / trastero grande
+box(lower,7,.08,-5,7,.16,6,tile);box(lower,6,1,-6,2.5,1.1,.5,dark);box(lower,8,1,-6,2.5,1.1,.5,dark);for(let x of [5,7,9]){cyl(lower,x,.5,-3,.12,.12,1.1,dark);sphere(lower,x,.5,-3.5,.28,dark);sphere(lower,x,.5,-2.5,.28,dark)}label(lower,7,2.2,-7.7,'GYM · TRASTERO');
+// Baño planta baja
+box(lower,9,.08,5.5,3.5,.16,4,tile);box(lower,9, .55,5.5,1.4,.9,1.4,white);cyl(lower,9,.9,5.5,.45,.45,.12,white);box(lower,10.2,.6,6.6,1,.9,.7,white);label(lower,9,2,7.6,'BAÑO');
+// Salón comedor y cocina abierta grande
+sofa(lower,6,3.5);box(lower,6,.45,1.4,2,.18,1.1,wood);box(lower,8,.5,-.5,3,.12,1.2,wood);for(let x of [7,8,9])box(lower,x,.95,-.5,.08,.85,.08,white);box(lower,2,.65,-5,5,.12,2.2,wood);for(let x of [0,2,4])box(lower,x,.4,-3.4,.6,.8,.6,white);label(lower,1,2,-7.7,'COCINA GRANDE');
+// Escalera exterior/interior como peldaños visibles
+for(let i=0;i<12;i++)box(lower,-2+i*.34,.18+i*.23,5.8,1.1,.18,.8,wood);
+// Terraza y piscina
+box(outside,0,-.02,13,22,.15,9,tile,false);box(outside,0,.02,15,12,.18,5,blue,false);for(let x of [-8,-5,5,8]){box(outside,x,.45,12,1.1,.2,2,mat(0xf1e8dc));box(outside,x,.7,11.3,1.1,.12,.5,mat(0xf1e8dc))}
+for(let x of [-9,9]){cyl(outside,x,1,15,.13,.13,2,white);cyl(outside,x,2,15,1.4,1.4,.12,white)}
+// Planta alta: suite, cuarto peques, vestidor, cocina secundaria de apoyo y dos baños
+floor(upper,3.35);box(upper,0,3.45,0,23,.15,17,white,false);
+wallX(upper,0,3.35,-8.5,23);wallX(upper,0,3.35,8.5,23);wallZ(upper,-11.5,3.35,0,17);wallZ(upper,11.5,3.35,0,17);
+wallZ(upper,-3.6,3.35,3.5,10);wallX(upper,-7.4,3.35,1.2,8);wallZ(upper,4,3.35,-4,8);wallX(upper,7.8,3.35,2,7);wallZ(upper,8.5,3.35,5.5,5);
+label(upper,-7,5.5,7.8,'NUESTRA HABITACIÓN');label(upper,7,5.5,7.8,'HABITACIÓN PEQUES');
+bed(upper,-7,4.5,0xe9d8df);bed(upper,7,4.5,0xd7e3ed);box(upper,-7,3.9,-5,4,.12,1.2,wood);for(let x of [-9,-7,-5])box(upper,x,4.6,-5,.9,1.3,.7,white);
+box(upper,0,3.55,-5,4,.16,3,wood);label(upper,0,5.3,-7.7,'VESTIDOR');for(let x of [-1.3,0,1.3])box(upper,x,4.4,-5.8,.9,1.5,.35,white);
+// Baños arriba (uno suite, otro familiar)
+for(let [x,z] of [[-1,6],[9,-5]]){box(upper,x,3.55,z,3.5,.16,3.5,tile);box(upper,x-.6,4,z,1.1,.8,1.1,white);box(upper,x+.7,4,z+.6,1.2,.8,.7,white);cyl(upper,x+.7,4.45,z+.6,.3,.3,.08,white)}
+label(upper,-1,5.2,7.7,'BAÑO SUITE');label(upper,9,5.2,-7.7,'BAÑO 2');
+// Balcón con vistas al mar
+box(upper,0,3.55,-10.7,13,.18,3,tile,false);for(let x=-6;x<=6;x+=2){box(upper,x,4.15,-12, .08,1.1,.08,white);box(upper,x,4.65,-12,.08,.08,.08,white)}box(upper,0,4.65,-12,13,.08,.08,white);label(upper,0,5.7,-11,'BALCÓN · VISTAS AL MAR');
+// Ventanales y grandes puertas de cristal
+windowX(upper,-7,5.4,-8.35,3.2);windowX(upper,7,5.4,-8.35,3.2);windowZ(upper,11.35,5.1,-3,3);
+for(const g of [lower,upper]){g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}})}
+// Muros exteriores con huecos amplios de ventanas
+windowX(lower,0,1.8,-8.4,4);windowX(lower,11.4,1.8,0,3);windowZ(lower,-11.4,1.8,-2,3);
+windowX(upper,0,5.1,-8.4,5);windowZ(upper,11.4,5.1,0,4);
+const floorGroups=[lower,upper];let viewMode='all';
+function setView(v){viewMode=v;lower.visible=v!=='upper';upper.visible=v!=='lower';outside.visible=true;status.textContent=v==='lower'?'PLANTA BAJA · VISTA 3D':v==='upper'?'PRIMERA PLANTA · VISTA 3D':'MAQUETA 3D · CASA COMPLETA';document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(walking)stopWalk();setView(b.dataset.view);camera.position.set(26, v==='upper'?25:22,29);orbit.target.set(0,v==='upper'?5.2:3.8,0);orbit.update()}));
+function stopWalk(){walking=false;walker.unlock();orbit.enabled=true;document.getElementById('walkBtn').textContent='Entrar y recorrer';status.textContent='MAQUETA 3D · VISTA EXTERIOR';help.textContent='Arrastra para girar la maqueta · rueda para acercar o alejar. Pulsa «Entrar y recorrer» para caminar por dentro. En modo recorrido: ratón para mirar, W A S D o flechas para moverte y ESC para salir.'}
+document.getElementById('walkBtn').addEventListener('click',()=>{if(walking){stopWalk();return}setView(floorLevel?'upper':'lower');walking=true;orbit.enabled=false;camera.position.set(0,1.65,5);walker.lock();document.getElementById('walkBtn').textContent='Salir del recorrido';status.textContent='RECORRIDO INTERIOR · ESC PARA SALIR';help.textContent='Recorrido interior: W A S D o flechas para caminar · ratón para mirar · ESC para volver a la maqueta.'});
+walker.addEventListener('unlock',()=>{if(walking)stopWalk()});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(walking)stopWalk();setView('all');camera.position.set(26,22,29);orbit.target.set(0,3.8,0);orbit.update()});
+window.addEventListener('keydown',e=>keys[e.code]=true);window.addEventListener('keyup',e=>keys[e.code]=false);
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(walking&&walker.isLocked){const speed=7*dt;if(keys.KeyW||keys.ArrowUp)walker.moveForward(speed);if(keys.KeyS||keys.ArrowDown)walker.moveForward(-speed);if(keys.KeyA||keys.ArrowLeft)walker.moveRight(-speed);if(keys.KeyD||keys.ArrowRight)walker.moveRight(speed);camera.position.y=1.65;}orbit.update();renderer.render(scene,camera)}animate();
+const resize=new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)});resize.observe(host);
+</script></body></html>
