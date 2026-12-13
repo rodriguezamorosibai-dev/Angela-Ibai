@@ -1192,3 +1192,38 @@ body.destination-open{overflow:hidden}
 }
 .topbar nav#siteNavigation a:last-child,
 .topbar nav a:last-child{border-bottom:0!important}
+
+
+/* Menú desplegable vertical: una lista sencilla, no una cuadrícula */
+@media (min-width:851px){
+  .topbar.menu-open nav#siteNavigation{
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    grid-template-columns:none!important;
+    width:250px!important;
+    max-height:75vh!important;
+    overflow-y:auto!important;
+    gap:0!important;
+    padding:10px 18px!important;
+    right:clamp(28px,5vw,80px)!important;
+    left:auto!important;
+    border-radius:16px!important;
+  }
+}
+.topbar.menu-open nav#siteNavigation a{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-height:44px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:11px 8px!important;
+  border:0!important;
+  border-bottom:1px solid #f2d5a522!important;
+  border-radius:0!important;
+  text-align:center!important;
+}
+.topbar.menu-open nav#siteNavigation a:last-child{border-bottom:0!important}
