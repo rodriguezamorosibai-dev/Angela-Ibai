@@ -20,11 +20,63 @@
 </main>
 <footer>Hecho con ♥ para guardar todas las cosas bonitas de ti · Ibai &amp; Ángela</footer>
 <script>
-(()=>{const lid=document.getElementById('jarLid'),inside=document.getElementById('jarInside'),note=document.getElementById('redNote'),instruction=document.getElementById('boteInstruction'),counter=document.getElementById('boteCounter');let opened=false,found=false,unfolded=false,number=1,animating=false;
-function updatePaper(){counter.textContent='Papelito '+number;note.querySelector('.note-message').textContent='Aquí irá el texto del papelito '+number+'. ♡';note.setAttribute('aria-label','Abrir el papelito número '+number);}
-lid.addEventListener('click',()=>{if(opened)return;opened=true;lid.classList.add('open');lid.setAttribute('aria-label','Tapa abierta');inside.disabled=false;inside.tabIndex=0;instruction.textContent='Ahora pulsa dentro del bote para sacar un papelito.';});
-inside.addEventListener('click',()=>{if(!opened||found||animating)return;found=true;updatePaper();note.classList.remove('unfolded','returning');void note.offsetWidth;note.classList.add('visible');counter.hidden=false;instruction.textContent='¡Has sacado un papelito! Pulsa sobre él para leerlo.';});
-note.addEventListener('click',()=>{if(!found||animating)return;if(!unfolded){unfolded=true;note.classList.add('unfolded');instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo y sacar otro. ♡';return;}animating=true;note.classList.remove('unfolded');note.classList.add('returning');instruction.textContent='El papel vuelve al bote…';window.setTimeout(()=>{note.classList.remove('visible','returning');found=false;unfolded=false;number++;updatePaper();animating=false;instruction.textContent='El papelito está guardado. Pulsa de nuevo dentro del bote para sacar otro. ♡';},600);});
+(()=> {
+ const lid=document.getElementById('jarLid');
+ const jar=document.querySelector('.jar-body');
+ const inside=document.getElementById('jarInside');
+ const note=document.getElementById('redNote');
+ const instruction=document.getElementById('boteInstruction');
+ const counter=document.getElementById('boteCounter');
+ let opened=false,found=false,unfolded=false,number=1,animating=false;
+ function updatePaper(){
+  counter.textContent='Papelito '+number;
+  note.querySelector('.note-message').textContent='Aquí irá el texto del papelito '+number+'. ♡';
+  note.setAttribute('aria-label','Abrir el papelito número '+number);
+ }
+ function pullPaper(){
+  if(!opened||found||animating)return;
+  found=true;
+  updatePaper();
+  note.classList.remove('unfolded','returning');
+  void note.offsetWidth;
+  note.classList.add('visible');
+  counter.hidden=false;
+  instruction.textContent='¡Has sacado un papelito! Pulsa sobre él para leerlo.';
+ }
+ lid.addEventListener('click',()=>{
+  opened=!opened;
+  lid.classList.toggle('open',opened);
+  lid.setAttribute('aria-label',opened?'Cerrar la tapa del bote':'Abrir la tapa del bote');
+  inside.disabled=!opened;
+  inside.tabIndex=opened?0:-1;
+  instruction.textContent=opened
+   ? (found?'El bote está abierto. Puedes leer el papelito.':'Pulsa en cualquier parte del bote para sacar un papelito.')
+   : 'La tapa está cerrada. Pulsa la tapa para volver a abrir el bote.';
+ });
+ jar.addEventListener('click',event=>{
+  if(note.contains(event.target))return;
+  pullPaper();
+ });
+ note.addEventListener('click',()=>{
+  if(!found||animating)return;
+  if(!unfolded){
+   unfolded=true;
+   note.classList.add('unfolded');
+   instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo. Después pulsa el bote para sacar otro. ♡';
+   return;
+  }
+  animating=true;
+  note.classList.remove('unfolded');
+  note.classList.add('returning');
+  instruction.textContent='El papel vuelve al bote…';
+  window.setTimeout(()=>{
+   note.classList.remove('visible','returning');
+   found=false;unfolded=false;number++;updatePaper();animating=false;
+   instruction.textContent=opened
+    ? 'El papelito está guardado. Pulsa en el bote para sacar otro. ♡'
+    : 'El papelito está guardado y la tapa cerrada. Abre la tapa para sacar otro. ♡';
+  },600);
+ });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="public-content.js?v=sharedadmin20261211"></script><script src="app.js?v=botemenuhotfix20261214"></script>
