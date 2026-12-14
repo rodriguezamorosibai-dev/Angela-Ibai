@@ -30,7 +30,8 @@
       if (error || !data?.length) return;
       data.filter(item => item.title !== '__page_editor_state_v1__' && item.extra?.kind !== 'editor-block' && item.section !== 'editor-block').forEach(item => {
         const card = document.createElement('article');
-        card.className = 'shared-content-card';\n        card.dataset.sharedId = item.id;
+        card.className = 'shared-content-card';
+        card.dataset.sharedId = item.id;
         const imgUrl = safeUrl(item.image_url || '');
         if (imgUrl) { const img = document.createElement('img'); img.src = imgUrl; img.alt = item.title || 'Recuerdo'; img.loading = 'lazy'; card.appendChild(img); }
         const copy = document.createElement('div'); copy.className = 'shared-content-copy';
