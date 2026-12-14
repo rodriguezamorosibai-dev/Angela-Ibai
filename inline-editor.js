@@ -30,7 +30,7 @@
   document.body.appendChild(modal);
   const $=id=>document.getElementById(id);
   const status=m=>{if($("pedStatus"))$("pedStatus").textContent=m;};
-  let active=false,dirty=false,stateRowId=null,state={texts:{},hidden:[]},blocks=[],editingBlock=null,currentType="text";
+  let active=false,dirty=false,stateRowId=null,state={texts:{},hidden:[]},blocks=[],legacyRows=[],editingBlock=null,currentType="text";
 
   function elementPath(el){
     const parts=[];let node=el;
@@ -79,7 +79,7 @@
     const stateRow=rows.find(r=>r.title==="__page_editor_state_v1__");
     stateRowId=stateRow?.id||null;
     if(stateRow?.content){try{state=JSON.parse(stateRow.content)||state;}catch{}}
-    blocks=rows.filter(r=>r.extra?.kind==="editor-block");
+    blocks=rows.filter(r=>r.extra?.kind==="editor-block"||r.section==="editor-block");\n    legacyRows=rows.filter(r=>r.title!=="__page_editor_state_v1__"&&r.extra?.kind!=="editor-block"&&r.section!=="editor-block");
     applyTextState();
   }
   function setEditableMode(on){
@@ -118,8 +118,8 @@
     main.querySelectorAll(".ped-block").forEach(card=>{
       if(card.querySelector(".ped-block-tools"))return;
       const tools=document.createElement("div");tools.className="ped-block-tools";
-      const edit=document.createElement("button");edit.type="button";edit.textContent="✎";edit.title="Editar este elemento";edit.addEventListener("click",()=>openModal(card.dataset.blockId));
-      const del=document.createElement("button");del.type="button";del.textContent="×";del.title="Borrar este elemento";del.addEventListener("click",()=>deleteBlock(card.dataset.blockId));
+      const id=card.dataset.blockId||card.dataset.sharedId;\n      const edit=document.createElement("button");edit.type="button";edit.textContent="✎";edit.title="Editar este elemento";edit.addEventListener("click",()=>openModal(id));
+      const del=document.createElement("button");del.type="button";del.textContent="×";del.title="Borrar este elemento";del.addEventListener("click",()=>deleteBlock(id));
       tools.append(edit,del);card.appendChild(tools);
     });
     main.querySelectorAll("article,li,figure").forEach(el=>{
@@ -154,10 +154,10 @@
     else currentType=typeOrId;
     $("pedModalTitle").textContent=existing?"Editar elemento":"Añadir "+({heading:"título",text:"texto",image:"foto",audio:"audio",video:"vídeo",link:"enlace",file:"archivo",divider:"separador",embed:"contenido"}[currentType]||"contenido");
     $("pedTitle").value=existing?.title||"";$("pedContent").value=existing?.content||"";
-    $("pedUrl").value=existing?.extra?.link_url||existing?.extra?.embed_url||"";
+    $("pedUrl").value=existing?.extra?.link_url||existing?.extra?.embed_url||existing?.image_url||existing?.extra?.media_url||"";
     $("pedFile").value="";
     $("pedContentWrap").hidden=["divider","image","audio","video","file","embed"].includes(currentType);
-    $("pedUrlWrap").hidden=!["link","embed"].includes(currentType);
+    $("pedUrlWrap").hidden=!["link","embed","image","audio","video"].includes(currentType);\n    $("pedUrl").placeholder=currentType==="image"?"URL de la imagen":(["audio","video"].includes(currentType)?"URL del archivo multimedia":"https://...");
     $("pedFileWrap").hidden=!["image","audio","video","file"].includes(currentType);
     $("pedHint").textContent=currentType==="audio"?"Sube un MP3, M4A, WAV u otro audio compatible.":currentType==="video"?"Sube un vídeo; el navegador reproducirá los formatos compatibles.":currentType==="image"?"Sube una imagen desde el móvil u ordenador.":currentType==="file"?"Puedes adjuntar documentos u otros archivos de hasta 50 MB.":"Puedes volver a editar este elemento cuando quieras.";
     modal.classList.add("open");$("pedTitle").focus();
@@ -179,19 +179,19 @@
         else{payload.extra.media_url=uploaded;payload.extra.file_name=file.name;payload.extra.mime_type=file.type;}
       }catch(err){status("No se pudo subir el archivo: "+err.message);return;}
     }
-    if(["image","audio","video","file"].includes(currentType)&&!file&&!editingBlock?.image_url&&!editingBlock?.extra?.media_url){status("Selecciona un archivo antes de guardar.");return;}
-    payload.position=editingBlock?.position??blocks.length;
+    if(["image","audio","video","file"].includes(currentType)&&!file&&!url&&!editingBlock?.image_url&&!editingBlock?.extra?.media_url){status("Selecciona un archivo antes de guardar.");return;}
+    payload.position=editingBlock?.position??(blocks.length+legacyRows.length);
     status("Guardando elemento…");
     const result=editingBlock?await client.from("site_content").update(payload).eq("id",editingBlock.id).select().single():await client.from("site_content").insert(payload).select().single();
     if(result.error){status("No se pudo guardar: "+result.error.message);return;}
-    if(editingBlock)blocks=blocks.map(b=>b.id===editingBlock.id?result.data:b);else blocks.push(result.data);
+    if(editingBlock){blocks=blocks.filter(b=>b.id!==editingBlock.id);legacyRows=legacyRows.filter(b=>b.id!==editingBlock.id);blocks.push(result.data);}else blocks.push(result.data);
     closeModal();renderBlocks();status("Elemento guardado. ♡");
   });
   async function deleteBlock(id){
     if(!confirm("¿Quieres borrar este elemento de la página?"))return;
     const {error}=await client.from("site_content").delete().eq("id",id);
     if(error){status("No se pudo borrar: "+error.message);return;}
-    blocks=blocks.filter(b=>b.id!==id);renderBlocks();status("Elemento borrado.");
+    blocks=blocks.filter(b=>b.id!==id);legacyRows=legacyRows.filter(b=>b.id!==id);const card=main.querySelector('[data-block-id="'+id+'"],[data-shared-id="'+id+'"]');card?.remove();renderBlocks();status("Elemento borrado.");
   }
   dock.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>openModal(btn.dataset.add)));
   $("pedSavePage").addEventListener("click",saveTexts);
