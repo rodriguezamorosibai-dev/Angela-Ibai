@@ -79,7 +79,8 @@
     const stateRow=rows.find(r=>r.title==="__page_editor_state_v1__");
     stateRowId=stateRow?.id||null;
     if(stateRow?.content){try{state=JSON.parse(stateRow.content)||state;}catch{}}
-    blocks=rows.filter(r=>r.extra?.kind==="editor-block"||r.section==="editor-block");\n    legacyRows=rows.filter(r=>r.title!=="__page_editor_state_v1__"&&r.extra?.kind!=="editor-block"&&r.section!=="editor-block");
+    blocks=rows.filter(r=>r.extra?.kind==="editor-block"||r.section==="editor-block");
+    legacyRows=rows.filter(r=>r.title!=="__page_editor_state_v1__"&&r.extra?.kind!=="editor-block"&&r.section!=="editor-block");
     applyTextState();
   }
   function setEditableMode(on){
@@ -118,7 +119,8 @@
     main.querySelectorAll(".ped-block").forEach(card=>{
       if(card.querySelector(".ped-block-tools"))return;
       const tools=document.createElement("div");tools.className="ped-block-tools";
-      const id=card.dataset.blockId||card.dataset.sharedId;\n      const edit=document.createElement("button");edit.type="button";edit.textContent="✎";edit.title="Editar este elemento";edit.addEventListener("click",()=>openModal(id));
+      const id=card.dataset.blockId||card.dataset.sharedId;
+      const edit=document.createElement("button");edit.type="button";edit.textContent="✎";edit.title="Editar este elemento";edit.addEventListener("click",()=>openModal(id));
       const del=document.createElement("button");del.type="button";del.textContent="×";del.title="Borrar este elemento";del.addEventListener("click",()=>deleteBlock(id));
       tools.append(edit,del);card.appendChild(tools);
     });
@@ -157,7 +159,8 @@
     $("pedUrl").value=existing?.extra?.link_url||existing?.extra?.embed_url||existing?.image_url||existing?.extra?.media_url||"";
     $("pedFile").value="";
     $("pedContentWrap").hidden=["divider","image","audio","video","file","embed"].includes(currentType);
-    $("pedUrlWrap").hidden=!["link","embed","image","audio","video"].includes(currentType);\n    $("pedUrl").placeholder=currentType==="image"?"URL de la imagen":(["audio","video"].includes(currentType)?"URL del archivo multimedia":"https://...");
+    $("pedUrlWrap").hidden=!["link","embed","image","audio","video"].includes(currentType);
+    $("pedUrl").placeholder=currentType==="image"?"URL de la imagen":(["audio","video"].includes(currentType)?"URL del archivo multimedia":"https://...");
     $("pedFileWrap").hidden=!["image","audio","video","file"].includes(currentType);
     $("pedHint").textContent=currentType==="audio"?"Sube un MP3, M4A, WAV u otro audio compatible.":currentType==="video"?"Sube un vídeo; el navegador reproducirá los formatos compatibles.":currentType==="image"?"Sube una imagen desde el móvil u ordenador.":currentType==="file"?"Puedes adjuntar documentos u otros archivos de hasta 50 MB.":"Puedes volver a editar este elemento cuando quieras.";
     modal.classList.add("open");$("pedTitle").focus();
