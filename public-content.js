@@ -30,12 +30,14 @@
       if (error || !data?.length) return;
       data.filter(item => item.title !== '__page_editor_state_v1__' && item.extra?.kind !== 'editor-block' && item.section !== 'editor-block').forEach(item => {
         const card = document.createElement('article');
-        card.className = 'shared-content-card';
+        card.className = 'shared-content-card';\n        card.dataset.sharedId = item.id;
         const imgUrl = safeUrl(item.image_url || '');
         if (imgUrl) { const img = document.createElement('img'); img.src = imgUrl; img.alt = item.title || 'Recuerdo'; img.loading = 'lazy'; card.appendChild(img); }
         const copy = document.createElement('div'); copy.className = 'shared-content-copy';
         if (item.title) { const h = document.createElement('h2'); h.textContent = item.title; copy.appendChild(h); }
-        if (item.content) { const p = document.createElement('p'); p.textContent = item.content; copy.appendChild(p); }\n        if (item.extra?.media_url && item.extra?.mime_type?.startsWith('audio/')) { const audio=document.createElement('audio'); audio.controls=true; audio.src=item.extra.media_url; copy.appendChild(audio); }\n        if (item.extra?.media_url && item.extra?.mime_type?.startsWith('video/')) { const video=document.createElement('video'); video.controls=true; video.playsInline=true; video.src=item.extra.media_url; copy.appendChild(video); }
+        if (item.content) { const p = document.createElement('p'); p.textContent = item.content; copy.appendChild(p); }
+        if (item.extra?.media_url && item.extra?.mime_type?.startsWith('audio/')) { const audio=document.createElement('audio'); audio.controls=true; audio.src=item.extra.media_url; copy.appendChild(audio); }
+        if (item.extra?.media_url && item.extra?.mime_type?.startsWith('video/')) { const video=document.createElement('video'); video.controls=true; video.playsInline=true; video.src=item.extra.media_url; copy.appendChild(video); }
         const link = safeUrl(item.extra?.link_url || '');
         if (link) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.extra?.link_label || 'Ver más'; copy.appendChild(a); }
         card.appendChild(copy); mount.appendChild(card);
