@@ -43,7 +43,7 @@ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.page===page)a.classL
  else init();
 })();
 
-/* Acceso flotante al editor privado desde cualquier apartado */
+/* Acceso directo al editor desde cualquier apartado */
 (()=> {
   if (document.body.dataset.page === 'admin' || document.getElementById('siteEditorShortcut')) return;
   const style = document.createElement('style');
@@ -57,7 +57,7 @@ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.page===page)a.classL
   const link=document.createElement('a');
   link.id='siteEditorShortcut';
   link.href='admin.html';
-  link.setAttribute('aria-label','Abrir el editor privado de nuestra web');
+  link.setAttribute('aria-label','Abrir el editor de nuestra web');
   link.innerHTML='<span aria-hidden="true">✎</span> Editar nuestra web';
   document.body.appendChild(link);
 })();
