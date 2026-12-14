@@ -8,7 +8,7 @@
   let entries=[];
   const pageNames={inicio:'Inicio',historia:'Historia',galeria:'Galería',cartas:'Cartas',lugares:'Lugares',fechas:'Fechas',suenos:'Sueños',casa:'Casa',lista:'Lista',bote:'Bote'};
   function status(message){$('editorStatus').textContent=message;}
-  function resetForm(){contentForm.reset();$('entryId').value='';$('formHeading').textContent='Añadir contenido';$('saveButton').textContent='GUARDAR EN LA WEB';$('cancelEdit').classList.add('admin-hidden');}
+  function resetForm(){contentForm.reset();$('entryId').value='';$('formHeading').textContent='Añadir contenido';$('saveButton').textContent='GUARDAR EN LA WEB';$('cancelEdit').classList.add('editor-hidden');}
   async function loadEntries(){
     status('Cargando contenido…');
     const {data,error}=await client.from('site_content').select('*').order('page').order('position').order('created_at');
@@ -20,11 +20,11 @@
     const visible=entries.filter(item=>!filter||item.page===filter);
     if(!visible.length){const p=document.createElement('p');p.textContent='No hay contenido guardado en esta página todavía.';list.appendChild(p);return;}
     visible.forEach(item=>{
-      const card=document.createElement('article');card.className='admin-item';
+      const card=document.createElement('article');card.className='editor-item';
       const small=document.createElement('small');small.textContent=pageNames[item.page]||item.page;card.appendChild(small);
       if(item.title){const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);}
       if(item.content){const p=document.createElement('p');p.textContent=item.content;card.appendChild(p);}
-      const actions=document.createElement('div');actions.className='admin-item-actions';
+      const actions=document.createElement('div');actions.className='editor-item-actions';
       const edit=document.createElement('button');edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>editEntry(item));
       const del=document.createElement('button');del.type='button';del.textContent='Borrar';del.className='delete';del.addEventListener('click',()=>deleteEntry(item));
       actions.append(edit,del);card.appendChild(actions);list.appendChild(card);
@@ -33,7 +33,7 @@
   function editEntry(item){
     $('entryId').value=item.id;$('entryPage').value=item.page;$('entryTitle').value=item.title||'';$('entryContent').value=item.content||'';
     $('entryImage').value=item.image_url||'';$('entryImageFile').value='';$('entryLink').value=item.extra?.link_url||'';$('entryLinkLabel').value=item.extra?.link_label||'';
-    $('formHeading').textContent='Editar contenido';$('saveButton').textContent='GUARDAR CAMBIOS';$('cancelEdit').classList.remove('admin-hidden');
+    $('formHeading').textContent='Editar contenido';$('saveButton').textContent='GUARDAR CAMBIOS';$('cancelEdit').classList.remove('editor-hidden');
     contentForm.scrollIntoView({behavior:'smooth',block:'start'});
   }
   $('cancelEdit').addEventListener('click',resetForm);
