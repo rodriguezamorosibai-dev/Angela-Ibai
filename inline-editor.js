@@ -39,8 +39,9 @@
     );
   }
   function applyState(){
+    main.querySelectorAll("article,li,figure,.shared-content-card,img").forEach(el=>keyFor(el));
     allEditable().forEach(el=>{const key=keyFor(el);if(Object.hasOwn(state.texts,key))el.textContent=state.texts[key];});
-    main.querySelectorAll("[data-page-edit-key]").forEach(el=>{if(state.hidden.includes(el.dataset.pageEditKey))el.hidden=true;});
+    main.querySelectorAll("[data-page-edit-key]").forEach(el=>{if(state.hidden.includes(el.dataset.pageEditKey))el.hidden=true;const imageValue=state.texts["image:"+el.dataset.pageEditKey];if(el.tagName==="IMG"&&imageValue)el.src=imageValue;});
     const addTarget=document.getElementById("sharedContent")||main;
     state.added.forEach((item,index)=>{if(addTarget.querySelector('[data-page-added="'+index+'"]'))return;const card=document.createElement("article");card.className="shared-content-card page-added-card";card.dataset.pageAdded=String(index);const copy=document.createElement("div");copy.className="shared-content-copy";if(item.title){const h=document.createElement("h2");h.textContent=item.title;copy.appendChild(h);}if(item.text){const p=document.createElement("p");p.textContent=item.text;copy.appendChild(p);}card.appendChild(copy);addTarget.appendChild(card);});
   }
@@ -55,7 +56,7 @@
   function addControls(){
     if(!active)return;
     main.querySelectorAll("article,li,figure,.shared-content-card").forEach(el=>{
-      if(el.dataset.pageDeleteAdded || el.closest(".page-added-card"))return;
+      if(el.dataset.pageDeleteAdded)return;
       el.dataset.pageDeleteAdded="1";
       if(getComputedStyle(el).position==="static")el.style.position="relative";
       const del=document.createElement("button");del.type="button";del.className="page-edit-delete";del.textContent="×";del.title="Borrar este elemento";
