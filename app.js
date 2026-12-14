@@ -15,8 +15,34 @@ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.page===page)a.classL
  for(let i=0;i<3;i++)setTimeout(()=>spawn(i===1?'dot':'heart'),i*1900);
  setInterval(()=>spawn(Math.random()<.42?'heart':'dot'),1900);
 })();
-/* El corazón es el botón del índice desplegable */
-(()=>{const header=document.querySelector('.topbar'),toggle=header?.querySelector('.heart'),nav=document.getElementById('siteNavigation');if(!header||!toggle||!nav)return;const close=()=>{header.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir índice')};toggle.addEventListener('click',()=>{const open=!header.classList.contains('menu-open');header.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar índice':'Abrir índice')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!header.contains(e.target))close()})})();
+/* Índice desplegable: inicialización segura en todas las páginas */
+(()=>{
+ const init=()=>{
+  const header=document.querySelector('.topbar');
+  const toggle=header?.querySelector('.heart');
+  const nav=document.getElementById('siteNavigation');
+  if(!header||!toggle||!nav||toggle.dataset.menuReady==='true')return;
+  toggle.dataset.menuReady='true';
+  const close=()=>{
+   header.classList.remove('menu-open');
+   toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-label','Abrir índice');
+  };
+  toggle.addEventListener('click',event=>{
+   event.preventDefault();
+   event.stopPropagation();
+   const open=!header.classList.contains('menu-open');
+   header.classList.toggle('menu-open',open);
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Cerrar índice':'Abrir índice');
+  });
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')close()});
+  document.addEventListener('pointerdown',event=>{if(!header.contains(event.target))close()});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+})();
 
 
 /* Acceso flotante al editor privado desde cualquier apartado */
