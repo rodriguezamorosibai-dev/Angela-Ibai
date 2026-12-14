@@ -42,22 +42,3 @@ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.page===page)a.classL
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
  else init();
 })();
-
-/* Acceso directo al editor desde cualquier apartado */
-(()=> {
-  if (document.body.dataset.page === 'editor' || document.getElementById('siteEditorShortcut')) return;
-  const style = document.createElement('style');
-  style.textContent = `
-    #siteEditorShortcut{position:fixed;right:22px;bottom:22px;z-index:10000;display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border:1px solid #e8b3c8;border-radius:999px;background:linear-gradient(145deg,#8e3d5b,#4b2038);color:#fff7fa;text-decoration:none;font:600 13px 'DM Sans',sans-serif;letter-spacing:.5px;box-shadow:0 8px 26px #0008,0 0 18px #e9579540;transition:transform .2s,box-shadow .2s}
-    #siteEditorShortcut:hover,#siteEditorShortcut:focus-visible{transform:translateY(-3px);box-shadow:0 12px 30px #0009,0 0 22px #ed80aa88;outline:2px solid #f3c1d3;outline-offset:3px}
-    #siteEditorShortcut span{font-size:17px;line-height:1}
-    @media(max-width:600px){#siteEditorShortcut{right:13px;bottom:14px;padding:11px 15px;font-size:12px}}
-  `;
-  document.head.appendChild(style);
-  const link=document.createElement('a');
-  link.id='siteEditorShortcut';
-  link.href='editar.html';
-  link.setAttribute('aria-label','Abrir el editor de nuestra web');
-  link.innerHTML='<span aria-hidden="true">✎</span> Editar nuestra web';
-  document.body.appendChild(link);
-})();
