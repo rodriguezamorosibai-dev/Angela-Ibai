@@ -28,7 +28,7 @@
   client.from('site_content').select('id,page,title,content,image_url,extra,position,created_at').eq('page',page).neq('title','__page_editor_state_v1__').order('position',{ascending:true}).order('created_at',{ascending:true})
     .then(({data,error}) => {
       if (error || !data?.length) return;
-      data.filter(item => item.title !== '__page_editor_state_v1__' && item.extra?.kind !== 'editor-block' && item.section !== 'editor-block').forEach(item => {
+      data.filter(item => item.title !== '__page_editor_state_v1__' && item.extra?.kind !== 'editor-block' && item.section !== 'editor-block' && item.extra?.kind !== 'page-special' && item.section !== 'page-special').forEach(item => {
         const card = document.createElement('article');
         card.className = 'shared-content-card';
         card.dataset.sharedId = item.id;
