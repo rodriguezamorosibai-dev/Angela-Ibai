@@ -46,10 +46,10 @@
   }
   function renderSpecial(){
     const mount=specialMount();if(!mount)return;
-    mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".book-page:nth-child(2) [data-special-id]").forEach(n=>n.remove());
+    mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".list-content [data-special-id]").forEach(n=>n.remove());
     special.sort((a,b)=>(a.position||0)-(b.position||0)).forEach(item=>{
       let el;
-      if(page==="lista"&&item.extra?.special_type==="list-page"){const right=main.querySelector(".book-page:nth-child(2)");if(!right)return;el=document.createElement("div");el.className="list-content list-page-content";const h=document.createElement("h2");h.textContent=item.title||"Más planes";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);right.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
+      if(page==="lista"&&item.extra?.special_type==="list-page"){el=document.createElement("div");el.className="list-added-text";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".list-content")?.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
       else if(page==="fechas"){
         el=document.createElement("article");el.className="milestone";
         const date=document.createElement("div");date.className="milestone-date";
@@ -76,7 +76,7 @@
   function specialTools(){
     const holder=$("pedSpecialTools");if(!holder)return;
     holder.innerHTML="";
-    const cfg={lista:[["list-item","＋ Añadir a la lista"],["list-page","＋ Texto en otra hoja"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[];
+    const cfg={lista:[["list-item","＋ Añadir a la lista"],["list-page","＋ Añadir texto bajo la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[];
     cfg.forEach(([kind,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>addSpecial(kind));holder.appendChild(b);});
   }
   async function addSpecial(kind){
