@@ -25,7 +25,7 @@
   `;
   document.head.appendChild(style);
   const safeUrl = value => { try { const u = new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
-  client.from('site_content').select('id,page,title,content,image_url,extra,position,created_at').eq('page',page).order('position',{ascending:true}).order('created_at',{ascending:true})
+  client.from('site_content').select('id,page,title,content,image_url,extra,position,created_at').eq('page',page).neq('title','__page_editor_state_v1__').order('position',{ascending:true}).order('created_at',{ascending:true})
     .then(({data,error}) => {
       if (error || !data?.length) return;
       data.forEach(item => {
