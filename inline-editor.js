@@ -44,12 +44,21 @@
     if(page==="lugares")return main.querySelector(".distance-card");
     return main;
   }
+  function addListComposer(){
+    if(page!=="lista"||main.querySelector(".list-edit-entry"))return;
+    const ul=main.querySelector(".list-content ul");if(!ul)return;
+    const li=document.createElement("li");li.className="list-edit-entry";
+    const input=document.createElement("input");input.type="text";input.maxLength=240;input.placeholder="Añadir otra cosa pendiente…";input.setAttribute("aria-label","Nueva cosa pendiente");
+    const button=document.createElement("button");button.type="button";button.textContent="Añadir";
+    const submit=async()=>{const content=input.value.trim();if(!content){input.focus();return;}button.disabled=true;status("Guardando elemento…");const payload={page,section:"page-special",title:null,content,position:special.length,extra:{kind:"page-special",special_type:"list-item"}};const r=await db.from("site_content").insert(payload).select().single();button.disabled=false;if(r.error){status("No se pudo guardar: "+r.error.message);return;}special.push(r.data);renderSpecial();input.value="";input.focus();status("Elemento añadido a la lista. ♡");};
+    button.addEventListener("click",submit);input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit();}});li.append(input,button);ul.appendChild(li);
+  }
   function renderSpecial(){
     const mount=specialMount();if(!mount)return;
     mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".list-content [data-special-id],.book-writing-entry").forEach(n=>n.remove());
     special.sort((a,b)=>(a.position||0)-(b.position||0)).forEach(item=>{
       let el;
-      if(page==="lista"&&item.extra?.special_type==="book-text"){el=document.createElement("article");el.className="book-writing-entry";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);el.dataset.specialId=item.id;main.querySelector(".book-writing-content")?.appendChild(el);return;}else if(page==="lista"&&item.extra?.special_type==="list-page"){el=document.createElement("div");el.className="list-added-text";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".list-content")?.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
+      else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
       else if(page==="fechas"){
         el=document.createElement("article");el.className="milestone";
         const date=document.createElement("div");date.className="milestone-date";
@@ -75,11 +84,11 @@
       el.dataset.specialId=item.id;if(!(page==="lista"&&item.extra?.special_type==="list-page"))mount.appendChild(el);
     });
   }
-  const bookWriteButton=$("bookWriteButton");if(bookWriteButton)bookWriteButton.addEventListener("click",()=>addSpecial("book-text"));
+  
   function specialTools(){
     const holder=$("pedSpecialTools");if(!holder)return;
     holder.innerHTML="";
-    const cfg={lista:[["list-item","＋ Añadir a la lista"],["book-text","＋ Escribir en el libro"],["list-page","＋ Añadir texto bajo la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[["note",page==="historia"?"＋ Añadir recuerdo":"＋ Añadir texto"]];
+    const cfg={lista:[["list-item","＋ Añadir a la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[["note",page==="historia"?"＋ Añadir recuerdo":"＋ Añadir texto"]];
     cfg.forEach(([kind,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>addSpecial(kind));holder.appendChild(b);});
   }
   async function addSpecial(kind){
@@ -101,8 +110,8 @@
   function closeModal(){modal.classList.remove("open");$("pedForm").reset();editing=null;nativeImage=null;}
   function decorate(){if(!active)return;main.querySelectorAll(".ped-block,.shared-content-card[data-shared-id]").forEach(card=>{if(card.querySelector(".ped-block-tools"))return;const tools=document.createElement("div");tools.className="ped-block-tools";const id=card.dataset.blockId||card.dataset.sharedId;const e=document.createElement("button");e.type="button";e.textContent="✎";e.title="Editar";e.addEventListener("click",()=>openModal(id));const d=document.createElement("button");d.type="button";d.textContent="×";d.title="Borrar";d.addEventListener("click",()=>deleteBlock(id));tools.append(e,d);card.appendChild(tools);});main.querySelectorAll("article,li,figure").forEach(el=>{if(el.classList.contains("ped-block")||el.closest(".ped-block")||el.querySelector(".ped-delete"))return;el.style.position=getComputedStyle(el).position==="static"?"relative":el.style.position;const d=document.createElement("button");d.type="button";d.className="ped-delete";d.textContent="×";d.title="Borrar elemento";d.addEventListener("click",()=>hideElement(el));el.appendChild(d);});editable().forEach(el=>{if(el.querySelector(".ped-text-delete"))return;el.style.position=getComputedStyle(el).position==="static"?"relative":el.style.position;const d=document.createElement("button");d.type="button";d.className="ped-text-delete";d.contentEditable="false";d.textContent="×";d.title="Borrar texto";d.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();hideElement(el);});el.appendChild(d);});main.querySelectorAll("img").forEach(img=>{if(img.closest(".ped-block")||img.closest(".shared-content-card[data-shared-id]")||img.parentElement?.querySelector(".ped-image-tools"))return;const p=img.parentElement;if(!p)return;if(getComputedStyle(p).position==="static")p.style.position="relative";const tools=document.createElement("div");tools.className="ped-image-tools";const e=document.createElement("button");e.type="button";e.textContent="✎";e.title="Cambiar foto";e.addEventListener("click",()=>openNativeImage(img));const d=document.createElement("button");d.type="button";d.textContent="×";d.title="Borrar foto";d.addEventListener("click",()=>hideElement(img));tools.append(e,d);p.appendChild(tools);});}
   function hideElement(el){const k=path(el);if(!state.hidden.includes(k))state.hidden.push(k);el.hidden=true;dirty=true;status("Elemento marcado para borrar. Pulsa Guardar cambios.");}
-  function enter(){active=true;specialTools();dirty=false;document.body.classList.add("page-editing");launch.hidden=true;dock.classList.add("active");setTextEdit(true);assignKeys();decorate();status("Toca títulos y textos para cambiarlos. Usa la barra inferior para añadir contenido.");}
-  function exit(){if(dirty&&!confirm("Hay cambios sin guardar. ¿Salir sin guardarlos?"))return;active=false;document.body.classList.remove("page-editing");launch.hidden=false;dock.classList.remove("active");setTextEdit(false);main.querySelectorAll(".ped-delete,.ped-block-tools,.ped-text-delete,.ped-image-tools").forEach(n=>n.remove());}
+  function enter(){active=true;specialTools();if(page==="lista")addListComposer();dirty=false;document.body.classList.add("page-editing");launch.hidden=true;dock.classList.add("active");setTextEdit(true);assignKeys();decorate();status("Toca títulos y textos para cambiarlos. Usa la barra inferior para añadir contenido.");}
+  function exit(){if(dirty&&!confirm("Hay cambios sin guardar. ¿Salir sin guardarlos?"))return;active=false;main.querySelector(".list-edit-entry")?.remove();document.body.classList.remove("page-editing");launch.hidden=false;dock.classList.remove("active");setTextEdit(false);main.querySelectorAll(".ped-delete,.ped-block-tools,.ped-text-delete,.ped-image-tools").forEach(n=>n.remove());}
   async function saveState(){editable().forEach(el=>{state.texts[path(el)]=safeHTML(el.innerHTML);});const payload={page,title:"__page_editor_state_v1__",content:JSON.stringify(state),extra:{kind:"page-editor-state"},position:-9999};status("Guardando…");const r=stateId?await db.from("site_content").update(payload).eq("id",stateId):await db.from("site_content").insert(payload).select("id").single();if(r.error){status("No se pudo guardar: "+r.error.message);return;}if(!stateId)stateId=r.data?.id||null;dirty=false;status("¡Cambios guardados para los dos! ♡");}
   async function deleteBlock(id){if(!confirm("¿Quieres borrar este elemento?"))return;const {error}=await db.from("site_content").delete().eq("id",id);if(error){status("No se pudo borrar: "+error.message);return;}blocks=blocks.filter(b=>b.id!==id);legacy=legacy.filter(b=>b.id!==id);main.querySelector('[data-block-id="'+id+'"],[data-shared-id="'+id+'"]')?.remove();renderBlocks();status("Elemento borrado.");}
   $("pedForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("pedTitle").value.trim()||null,content=$("pedContent").value.trim()||null,url=$("pedUrl").value.trim(),file=$("pedFile").files[0];let uploaded="";if(file){try{status("Subiendo archivo…");uploaded=await upload(file);}catch(err){status("No se pudo subir: "+err.message);return;}}
