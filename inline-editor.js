@@ -39,7 +39,7 @@
   async function upload(file){if(!file)return "";if(file.size>10*1024*1024)throw new Error("El archivo debe ocupar menos de 10 MB.");const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"")||"bin",p="web/"+page+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;const {error}=await db.storage.from("site-media").upload(p,file,{cacheControl:"3600",upsert:false,contentType:file.type||"application/octet-stream"});if(error)throw error;return db.storage.from("site-media").getPublicUrl(p).data.publicUrl;}
 
   function specialMount(){
-    if(page==="lista")return main.querySelector(".list-content ul");
+    if(page==="lista")return main.querySelector("#pendingContinuation");
     if(page==="fechas")return main.querySelector(".milestone-list");
     if(page==="lugares")return main.querySelector(".distance-card");
     return main;
