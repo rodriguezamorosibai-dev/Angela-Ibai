@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editar nuestra web · Ibai &amp; Ángela</title>
+<link rel="stylesheet" href="styles.css?v=heartdropdown20261211">
+<style>
+.editor-wrap{width:min(900px,calc(100% - 28px));margin:30px auto 70px}
+.editor-panel{padding:clamp(20px,4vw,34px);border:1px solid #d6a5bb66;border-radius:18px;background:linear-gradient(145deg,#241521ee,#100b13ee);box-shadow:0 18px 48px #0007;color:#f8e9ed}
+.editor-panel h1,.editor-panel h2{color:#f2d5a5;font-family:'Cormorant Garamond',serif;font-weight:500}
+.editor-panel h1{font-size:clamp(34px,7vw,52px);margin:0 0 8px;text-align:center}
+.editor-lead{text-align:center;color:#e5cbd4;margin:0 0 24px}
+.editor-form{display:grid;gap:13px}
+.editor-form label{display:grid;gap:6px;color:#f2d5a5;font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.editor-form input,.editor-form textarea,.editor-form select{width:100%;box-sizing:border-box;border:1px solid #bd879e88;border-radius:10px;padding:12px 13px;background:#100b13;color:#fff4f7;font:15px 'DM Sans',sans-serif}
+.editor-form textarea{min-height:130px;resize:vertical}
+.editor-form button,.editor-action{border:1px solid #e5b7c8;border-radius:999px;padding:11px 18px;background:#8e3d5b;color:#fff7f9;font:600 12px 'DM Sans',sans-serif;letter-spacing:1px;cursor:pointer}
+.editor-form button:hover,.editor-action:hover{background:#a64e70}
+.editor-status{min-height:22px;margin:12px 0;color:#f2d5a5;font:14px 'DM Sans',sans-serif}
+.editor-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.editor-toolbar h2{margin:0;font-size:30px}
+.editor-items{display:grid;gap:12px;margin-top:18px}
+.editor-item{padding:15px;border:1px solid #d6a5bb44;border-radius:12px;background:#ffffff08}
+.editor-item h3{margin:0 0 6px;color:#f2d5a5;font:500 23px 'Cormorant Garamond',serif}
+.editor-item p{margin:0;color:#ead6dc;white-space:pre-wrap;overflow-wrap:anywhere}
+.editor-item small{display:block;margin-bottom:7px;color:#d4a9b9;font:10px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.editor-item-actions{display:flex;gap:8px;margin-top:12px}
+.editor-item-actions button{border:1px solid #bd879e;border-radius:999px;padding:7px 13px;background:transparent;color:#ffeaf1;cursor:pointer}
+.editor-item-actions button.delete{border-color:#d77d8d;color:#ffb6c3}
+.editor-hidden{display:none!important}
+.editor-back{display:inline-block;margin:0 0 15px;color:#f1bfd0;text-decoration:none}
+@media(max-width:520px){.editor-toolbar{align-items:flex-start}.editor-item-actions button{padding:8px 12px}}
+</style>
+</head>
+<body data-page="editor">
+<header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav id="siteNavigation"><a href="index.html">Volver al inicio</a><a href="historia.html">Historia</a><a href="galeria.html">Galería</a><a href="cartas.html">Cartas</a><a href="lugares.html">Lugares</a><a href="fechas.html">Fechas</a><a href="suenos.html">Sueños</a><a href="casa.html" data-page="casa">Casa</a><a href="lista.html" data-page="lista">Lista</a><a href="bote.html">Bote</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
+<main class="editor-wrap">
+<a class="editor-back" href="index.html">← Volver a nuestra web</a>
+<section class="editor-panel" id="editorPanel">
+<div class="editor-toolbar"><div><h1>Editar nuestra web ♡</h1><p class="editor-lead" style="text-align:left;margin:0">Editor directo · sin cuentas ni contraseñas</p></div></div>
+<h2 id="formHeading">Añadir contenido</h2>
+<form class="editor-form" id="contentForm">
+<input id="entryId" type="hidden">
+<label>¿En qué página aparecerá?<select id="entryPage" required><option value="inicio">Inicio</option><option value="historia">Historia</option><option value="galeria">Galería</option><option value="cartas">Cartas</option><option value="lugares">Lugares</option><option value="fechas">Fechas</option><option value="suenos">Sueños</option><option value="casa">Casa</option><option value="lista">Lista</option><option value="bote">Bote</option></select></label>
+<label>Título<input id="entryTitle" maxlength="160" placeholder="Un recuerdo, una idea, un plan..."></label>
+<label>Texto<textarea id="entryContent" maxlength="12000" placeholder="Escribe aquí lo que quieras añadir..."></textarea></label>
+<label>Foto desde el móvil u ordenador<input id="entryImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><label>O imagen mediante URL<input id="entryImage" type="url" placeholder="https://..."></label>
+<label>Enlace (opcional)<input id="entryLink" type="url" placeholder="https://..."></label>
+<label>Texto del enlace<input id="entryLinkLabel" maxlength="80" placeholder="Ver más"></label>
+<button type="submit" id="saveButton">GUARDAR EN LA WEB</button>
+<button type="button" id="cancelEdit" class="editor-hidden" style="background:transparent">CANCELAR EDICIÓN</button>
+</form>
+<p class="editor-status" id="editorStatus" role="status"></p><p class="editor-lead" style="font-size:13px;text-align:left">Podéis elegir el apartado y añadir un título, texto, foto y enlace. El contenido nuevo aparecerá al final del apartado elegido; las partes originales de diseño especial se conservan.</p>
+<div class="editor-toolbar"><h2>Contenido guardado</h2><select id="filterPage" aria-label="Filtrar por página" style="max-width:180px;background:#100b13;color:#fff;border:1px solid #bd879e;border-radius:9px;padding:9px"><option value="">Todas las páginas</option><option value="inicio">Inicio</option><option value="historia">Historia</option><option value="galeria">Galería</option><option value="cartas">Cartas</option><option value="lugares">Lugares</option><option value="fechas">Fechas</option><option value="suenos">Sueños</option><option value="casa">Casa</option><option value="lista">Lista</option><option value="bote">Bote</option></select></div>
+<div class="editor-items" id="entriesList"></div>
+</section>
+</main>
+<footer>Hecho con ♥ para guardar lo nuestro · Ibai &amp; Ángela</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="app.js?v=editorlibre20261214"></script><script src="editor.js?v=editorlibre20261214"></script>
+</body></html>
