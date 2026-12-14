@@ -204,5 +204,6 @@
   $("pedSavePage").addEventListener("click",saveTexts);
   $("pedClose").addEventListener("click",exit);
   launch.addEventListener("click",async()=>{if(!stateRowId||!blocks.length)await load();renderBlocks();enter();});
-  const observer=new MutationObserver(()=>{if(active)decorateBlocks();});observer.observe(main,{childList:true,subtree:true});\n  load().then(renderBlocks);
+  const observer=new MutationObserver(()=>{if(active)decorateBlocks();});observer.observe(main,{childList:true,subtree:true});
+  load().then(renderBlocks);
 })();
