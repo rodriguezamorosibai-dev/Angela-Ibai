@@ -30,7 +30,7 @@
   document.body.appendChild(modal);
   const $=id=>document.getElementById(id);
   const status=m=>{if($("pedStatus"))$("pedStatus").textContent=m;};
-  let active=false,dirty=false,stateRowId=null,state={texts:{},hidden:[]},blocks=[],legacyRows=[],editingBlock=null,currentType="text";
+  let active=false,dirty=false,stateRowId=null,state={texts:{},hidden:[],images:{}},blocks=[],legacyRows=[],editingBlock=null,currentType="text",uploadedNativeImageUrl="";
 
   function elementPath(el){
     const parts=[];let node=el;
@@ -89,7 +89,7 @@
       else{el.contentEditable="false";delete el.dataset.pedText;el.removeEventListener("input",onTextInput);}
     });
   }
-  function onTextInput(e){const el=e.currentTarget;state.texts[elementPath(el)]=el.innerHTML;dirty=true;status("Texto modificado. Pulsa «Guardar textos».");}
+  function onTextInput(e){const el=e.currentTarget;state.texts[elementPath(el)]=safeMarkup(el.innerHTML);dirty=true;status("Texto modificado. Pulsa «Guardar textos».");}
   function blockMarkup(item){
     const extra=item.extra||{},type=extra.block_type||"text";
     const card=document.createElement("article");card.className="shared-content-card ped-block";card.dataset.blockId=item.id;
@@ -116,7 +116,7 @@
   }
   function decorateBlocks(){
     if(!active)return;
-    main.querySelectorAll(".ped-block").forEach(card=>{
+    main.querySelectorAll(".ped-block,.shared-content-card[data-shared-id]").forEach(card=>{
       if(card.querySelector(".ped-block-tools"))return;
       const tools=document.createElement("div");tools.className="ped-block-tools";
       const id=card.dataset.blockId||card.dataset.sharedId;
@@ -138,7 +138,7 @@
   function exit(){
     if(dirty&&!confirm("Hay cambios sin guardar. ¿Salir sin guardarlos?"))return;
     active=false;document.body.classList.remove("page-editing");launch.hidden=false;dock.classList.remove("active");setEditableMode(false);
-    main.querySelectorAll(".ped-delete,.ped-block-tools").forEach(n=>n.remove());
+    main.querySelectorAll(".ped-delete,.ped-block-tools,.ped-text-delete,.ped-image-tools").forEach(n=>n.remove());
   }
   async function saveTexts(){
     editableTexts().forEach(el=>{state.texts[elementPath(el)]=el.innerHTML;});
@@ -149,10 +149,10 @@
     if(!stateRowId)stateRowId=result.data?.id||null;
     dirty=false;status("¡Textos y cambios guardados para los dos! ♡");
   }
-  function openModal(typeOrId){
+  let nativeImageEl=null;\n  function openNativeImage(img){nativeImageEl=img;openModal("image");$("pedModalTitle").textContent="Cambiar foto";$("pedTitle").value=img.alt||"";$("pedUrl").value=state.images[elementPath(img)]||img.src;}\n  function openModal(typeOrId){\n    nativeImageEl=null;
     editingBlock=null;
-    const existing=blocks.find(b=>b.id===typeOrId);
-    if(existing){editingBlock=existing;currentType=existing.extra?.block_type||"text";}
+    const existing=blocks.find(b=>b.id===typeOrId)||legacyRows.find(b=>b.id===typeOrId);
+    if(existing){editingBlock=existing;currentType=existing.extra?.block_type||(existing.image_url?"image":existing.extra?.link_url?"link":"text");}
     else currentType=typeOrId;
     $("pedModalTitle").textContent=existing?"Editar elemento":"Añadir "+({heading:"título",text:"texto",image:"foto",audio:"audio",video:"vídeo",link:"enlace",file:"archivo",divider:"separador",embed:"contenido"}[currentType]||"contenido");
     $("pedTitle").value=existing?.title||"";$("pedContent").value=existing?.content||"";
@@ -182,7 +182,7 @@
         else{payload.extra.media_url=uploaded;payload.extra.file_name=file.name;payload.extra.mime_type=file.type;}
       }catch(err){status("No se pudo subir el archivo: "+err.message);return;}
     }
-    if(["image","audio","video","file"].includes(currentType)&&!file&&!url&&!editingBlock?.image_url&&!editingBlock?.extra?.media_url){status("Selecciona un archivo antes de guardar.");return;}
+    if(["image","audio","video","file"].includes(currentType)&&!file&&!url&&!editingBlock?.image_url&&!editingBlock?.extra?.media_url&&!nativeImageEl){status("Selecciona un archivo o pega una URL antes de guardar.");return;}\n    if(nativeImageEl){const imageUrl=payload.image_url||uploadedNativeImageUrl||url;if(!imageUrl){status("Selecciona una foto o pega su URL.");return;}state.images[elementPath(nativeImageEl)]=imageUrl;nativeImageEl.src=imageUrl;nativeImageEl.alt=title||nativeImageEl.alt;dirty=true;closeModal();status("Foto cambiada. Pulsa «Guardar textos» para conservarla.");return;}
     payload.position=editingBlock?.position??(blocks.length+legacyRows.length);
     status("Guardando elemento…");
     const result=editingBlock?await client.from("site_content").update(payload).eq("id",editingBlock.id).select().single():await client.from("site_content").insert(payload).select().single();
