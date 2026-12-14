@@ -22,18 +22,10 @@ body[data-page="casa"]{background:#09090b url('assets/fondo.svg') center/cover f
 <header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav id="siteNavigation">
 <a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="casa.html" data-page="casa">Casa</a><a href="lista.html" data-page="lista">Lista</a><a href="bote.html" data-page="bote">Bote</a><a href="admin.html">Admin</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
 <main class="casa-wrap">
-<section class="casa-intro"><p class="kicker">NUESTRO RINCÓN EN EL MUNDO · GRANADA</p><h1>La vida que <span>soñamos</span></h1><p>De Madrid al mundo, y del mundo a nuestro hogar. Una villa blanca frente al Mediterráneo, donde cada ventana guarda una vista, cada rincón una historia y siempre nos espera el mejor plan: estar juntos. 🤍</p></section>
-<section class="casa-stage"><div class="casa-hud"><span class="casa-chip" id="casaStatus">VILLA CONTEMPORÁNEA · EXTERIOR 3D</span><span class="casa-chip">COSTA TROPICAL · GRANADA, ESPAÑA</span></div><div id="casa3d" aria-label="Villa mediterránea 3D interactiva"></div>
+<section class="casa-stage"><div id="casa3d" aria-label="Villa mediterránea 3D interactiva"></div>
 <div class="casa-controls">
 <button class="active" data-view="all">Vista exterior</button><button id="poolViewBtn">Piscina y jardín</button><button id="garageViewBtn">Garaje y coches</button><button data-view="lower">Planta baja</button><button data-view="upper">Primera planta</button><button data-view="rooms">Interior abierto</button><button id="resetBtn">Vista inicial</button>
 </div></section>
-<p class="casa-help" id="casaHelp">Arrastra para contemplar la villa desde cualquier ángulo y acerca con la rueda. Usa las vistas para descubrir la fachada, el garaje, la piscina y la distribución interior.</p>
-<div class="casa-specs"><div class="casa-spec"><b>2 plantas</b><span>ESPACIO PARA CRECER</span></div><div class="casa-spec"><b>3 dormitorios</b><span>NOSOTROS · PEQUES · VESTIDOR</span></div><div class="casa-spec"><b>2 baños</b><span>CONFORT PARA TODOS</span></div><div class="casa-spec"><b>Mar privado</b><span>PISCINA · BALCÓN · SOL</span></div></div>
-<div class="casa-details">
-<article class="casa-detail"><h3>Arriba · Nuestro refugio</h3><p>Suite principal con baño, dormitorio para los niños, vestidor independiente, segundo baño y una cocina enorme abierta al salón-comedor. El balcón recorre la fachada y mira directamente al Mediterráneo.</p></article>
-<article class="casa-detail"><h3>Abajo · Todo en su sitio</h3><p>Garaje doble para el Mustang y un Audi clásico, lavandería con zona de plancha, almacén y un gimnasio completo para entrenar sin salir de casa.</p></article>
-<article class="casa-detail"><h3>Fuera · Modo vacaciones</h3><p>Patio amplio, piscina privada, tumbonas, comedor exterior, vegetación mediterránea y el mar al fondo. Granada, luz bonita y tardes que no se acaban.</p></article>
-</div>
 </main>
 <script src="app.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -41,7 +33,7 @@ body[data-page="casa"]{background:#09090b url('assets/fondo.svg') center/cover f
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 import {PointerLockControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/PointerLockControls.js';
-const host=document.getElementById('casa3d'),status=document.getElementById('casaStatus'),help=document.getElementById('casaHelp');
+const host=document.getElementById('casa3d');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xe9b99b);scene.fog=new THREE.Fog(0xe9b99b,78,165);
 const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,220);camera.position.set(29,17,-48);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
@@ -199,7 +191,7 @@ box(garden,13.2,.015,-15.8,6.1,.08,3.5,poolStone,false);
 
 // Add subtle architectural trim and window frames
 for(const g of [lower,upper])g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-function setMode(v){mode=v;lower.visible=v!=='upper';upper.visible=v!=='lower';roof.visible=v==='all';facade.visible=v==='all';garden.visible=true;status.textContent=({all:'VILLA COMPLETA · FACHADA Y JARDÍN',lower:'PLANTA BAJA · ZONA DE DÍA Y SERVICIOS',upper:'PRIMERA PLANTA · DORMITORIOS Y COCINA',rooms:'INTERIOR ABIERTO · DISTRIBUCIÓN'})[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));}
+function setMode(v){mode=v;lower.visible=v!=='upper';upper.visible=v!=='lower';roof.visible=v==='all';facade.visible=v==='all';garden.visible=true;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));}
 document.getElementById('poolViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(29,19,-28);orbit.target.set(0,1,-18);orbit.update()});
 document.getElementById('garageViewBtn').addEventListener('click',()=>{setMode('all');camera.position.set(-20,10,-34);orbit.target.set(-7,1.8,-9);orbit.update()});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.view);camera.position.set(34,b.dataset.view==='upper'?25:23,-39);orbit.target.set(0,b.dataset.view==='upper'?6:4,-1);orbit.update()}));
