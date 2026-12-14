@@ -46,10 +46,10 @@
   }
   function renderSpecial(){
     const mount=specialMount();if(!mount)return;
-    mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".list-content [data-special-id]").forEach(n=>n.remove());
+    mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".list-content [data-special-id],.book-writing-entry").forEach(n=>n.remove());
     special.sort((a,b)=>(a.position||0)-(b.position||0)).forEach(item=>{
       let el;
-      if(page==="lista"&&item.extra?.special_type==="book-text"){el=document.createElement("article");el.className="book-writing-entry";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".book-writing-content")?.appendChild(el);return;}else if(page==="lista"&&item.extra?.special_type==="list-page"){el=document.createElement("div");el.className="list-added-text";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".list-content")?.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
+      if(page==="lista"&&item.extra?.special_type==="book-text"){el=document.createElement("article");el.className="book-writing-entry";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);el.dataset.specialId=item.id;main.querySelector(".book-writing-content")?.appendChild(el);return;}else if(page==="lista"&&item.extra?.special_type==="list-page"){el=document.createElement("div");el.className="list-added-text";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".list-content")?.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
       else if(page==="fechas"){
         el=document.createElement("article");el.className="milestone";
         const date=document.createElement("div");date.className="milestone-date";
