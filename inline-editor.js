@@ -58,7 +58,7 @@
     mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".list-content [data-special-id],.book-writing-entry").forEach(n=>n.remove());
     special.sort((a,b)=>(a.position||0)-(b.position||0)).forEach(item=>{
       let el;
-      else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
+      if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
       else if(page==="fechas"){
         el=document.createElement("article");el.className="milestone";
         const date=document.createElement("div");date.className="milestone-date";
