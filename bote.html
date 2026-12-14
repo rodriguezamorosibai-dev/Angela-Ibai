@@ -20,64 +20,7 @@
 </main>
 <footer>Ibai &amp; Ángela ♥</footer>
 <script>
-(()=> {
- const lid=document.getElementById('jarLid');
- const jar=document.querySelector('.jar-body');
- const inside=document.getElementById('jarInside');
- const note=document.getElementById('redNote');
- const instruction=document.getElementById('boteInstruction');
- const counter=document.getElementById('boteCounter');
- let opened=false,found=false,unfolded=false,number=1,animating=false;
- function updatePaper(){
-  counter.textContent='Papelito '+number;
-  note.querySelector('.note-message').textContent='Aquí irá el texto del papelito '+number+'. ♡';
-  note.setAttribute('aria-label','Abrir el papelito número '+number);
- }
- function pullPaper(){
-  if(!opened||found||animating)return;
-  found=true;
-  updatePaper();
-  note.classList.remove('unfolded','returning');
-  void note.offsetWidth;
-  note.classList.add('visible');
-  counter.hidden=false;
-  instruction.textContent='¡Has sacado un papelito! Pulsa sobre él para leerlo.';
- }
- lid.addEventListener('click',()=>{
-  opened=!opened;
-  lid.classList.toggle('open',opened);
-  lid.setAttribute('aria-label',opened?'Cerrar la tapa del bote':'Abrir la tapa del bote');
-  inside.disabled=!opened;
-  inside.tabIndex=opened?0:-1;
-  instruction.textContent=opened
-   ? (found?'El bote está abierto. Puedes leer el papelito.':'Pulsa en cualquier parte del bote para sacar un papelito.')
-   : 'La tapa está cerrada. Pulsa la tapa para volver a abrir el bote.';
- });
- jar.addEventListener('click',event=>{
-  if(note.contains(event.target))return;
-  pullPaper();
- });
- note.addEventListener('click',()=>{
-  if(!found||animating)return;
-  if(!unfolded){
-   unfolded=true;
-   note.classList.add('unfolded');
-   instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo. Después pulsa el bote para sacar otro. ♡';
-   return;
-  }
-  animating=true;
-  note.classList.remove('unfolded');
-  note.classList.add('returning');
-  instruction.textContent='El papel vuelve al bote…';
-  window.setTimeout(()=>{
-   note.classList.remove('visible','returning');
-   found=false;unfolded=false;number++;updatePaper();animating=false;
-   instruction.textContent=opened
-    ? 'El papelito está guardado. Pulsa en el bote para sacar otro. ♡'
-    : 'El papelito está guardado y la tapa cerrada. Abre la tapa para sacar otro. ♡';
-  },600);
- });
-})();
+(()=>{const lid=document.getElementById('jarLid'),jar=document.querySelector('.jar-body'),inside=document.getElementById('jarInside'),note=document.getElementById('redNote'),instruction=document.getElementById('boteInstruction'),counter=document.getElementById('boteCounter'),db=window.supabase?.createClient('https://gtqtgoggjkrvfdwmqnhq.supabase.co','sb_publishable_HWKmi1__RY87vnhbQ4IFOA_2ACVK92D');let opened=false,found=false,unfolded=false,number=1,animating=false,currentNote=null,notes=[];const edit=document.createElement('button');edit.type='button';edit.textContent='✎ Editar este papel';edit.style.cssText='display:none;position:absolute;z-index:20;left:50%;bottom:-48px;transform:translateX(-50%);border:1px solid #e8b3c8;border-radius:999px;padding:9px 14px;background:#74344f;color:white;cursor:pointer;white-space:nowrap';document.querySelector('.bote-stage').appendChild(edit);const css=document.createElement('style');css.textContent='body.page-editing .bote-stage button{ }body.page-editing .bote-stage>button{display:block!important}body:not(.page-editing) .bote-stage>button{display:none!important}.bote-stage{position:relative}';document.head.appendChild(css);async function load(){if(!db)return;const r=await db.from('site_content').select('id,title,content,position').eq('page','bote').eq('section','bote-note').order('position').order('created_at');notes=r.data||[];}function update(){counter.textContent='Papelito '+number;currentNote=notes.find(x=>x.position===number-1)||null;note.querySelector('.note-message').textContent=currentNote?.content||'Aquí irá el texto del papelito '+number+'. ♡';note.setAttribute('aria-label','Abrir el papelito número '+number);}function pull(){if(!opened||found||animating)return;found=true;update();note.classList.remove('unfolded','returning');void note.offsetWidth;note.classList.add('visible');counter.hidden=false;instruction.textContent='¡Has sacado un papelito! Pulsa sobre él para leerlo.';}lid.addEventListener('click',()=>{opened=!opened;lid.classList.toggle('open',opened);lid.setAttribute('aria-label',opened?'Cerrar la tapa del bote':'Abrir la tapa del bote');inside.disabled=!opened;inside.tabIndex=opened?0:-1;instruction.textContent=opened?(found?'El bote está abierto. Puedes leer el papelito.':'Pulsa en cualquier parte del bote para sacar un papelito.'):'La tapa está cerrada. Pulsa la tapa para volver a abrir el bote.';});jar.addEventListener('click',e=>{if(!note.contains(e.target))pull();});note.addEventListener('click',()=>{if(!found||animating)return;if(!unfolded){unfolded=true;note.classList.add('unfolded');instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo. Después pulsa el bote para sacar otro. ♡';return;}animating=true;note.classList.remove('unfolded');note.classList.add('returning');instruction.textContent='El papel vuelve al bote…';setTimeout(()=>{note.classList.remove('visible','returning');found=false;unfolded=false;number++;update();animating=false;instruction.textContent=opened?'El papelito está guardado. Pulsa en el bote para sacar otro. ♡':'El papelito está guardado y la tapa cerrada. Abre la tapa para sacar otro. ♡';},600);});edit.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();if(!unfolded)return;const value=prompt('Edita lo que pone en este papelito:',note.querySelector('.note-message').textContent);if(value===null)return;const payload={page:'bote',section:'bote-note',title:'Papelito '+number,content:value,position:number-1,extra:{kind:'bote-note'}};const r=currentNote?await db.from('site_content').update(payload).eq('id',currentNote.id).select().single():await db.from('site_content').insert(payload).select().single();if(r.error){alert('No se pudo guardar: '+r.error.message);return;}notes=notes.filter(x=>x.position!==number-1);notes.push(r.data);currentNote=r.data;note.querySelector('.note-message').textContent=value;});load().then(update);})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="public-content.js?v=fullbuilder2_20261214"></script><script src="app.js?v=editorlibre20261214"></script>
 
