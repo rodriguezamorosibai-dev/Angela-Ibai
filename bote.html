@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bote · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=mobilemenu20261214"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bote · Ibai &amp; Ángela</title><link rel="stylesheet" href="styles.css?v=botemenuhotfix20261214"></head>
 <body data-page="bote">
 <header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav id="siteNavigation"><a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="casa.html" data-page="casa">Casa</a><a href="lista.html" data-page="lista">Lista</a><a href="bote.html" data-page="bote">Bote</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
 <main>
@@ -27,5 +27,15 @@ inside.addEventListener('click',()=>{if(!opened||found||animating)return;found=t
 note.addEventListener('click',()=>{if(!found||animating)return;if(!unfolded){unfolded=true;note.classList.add('unfolded');instruction.textContent='Cuando termines de leerlo, pulsa el papel para guardarlo y sacar otro. ♡';return;}animating=true;note.classList.remove('unfolded');note.classList.add('returning');instruction.textContent='El papel vuelve al bote…';window.setTimeout(()=>{note.classList.remove('visible','returning');found=false;unfolded=false;number++;updatePaper();animating=false;instruction.textContent='El papelito está guardado. Pulsa de nuevo dentro del bote para sacar otro. ♡';},600);});
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="public-content.js?v=sharedadmin20261211"></script><script src="app.js?v=botemenufix20261214"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script><script src="public-content.js?v=sharedadmin20261211"></script><script src="app.js?v=botemenuhotfix20261214"></script>
+
+<style>
+/* El índice del bote queda por encima de toda la escena y recibe siempre el toque */
+body[data-page="bote"] .topbar{position:sticky!important;top:0!important;z-index:2147483000!important;isolation:isolate!important;pointer-events:auto!important}
+body[data-page="bote"] .topbar .heart{position:relative!important;z-index:2147483001!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+body[data-page="bote"] .topbar nav#siteNavigation{z-index:2147483002!important;pointer-events:auto!important}
+</style>
+<script>
+(()=>{const header=document.querySelector('body[data-page="bote"] .topbar');const button=header?.querySelector('.heart');const nav=document.getElementById('siteNavigation');if(!header||!button||!nav)return;button.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const open=!header.classList.contains('menu-open');header.classList.toggle('menu-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Cerrar índice':'Abrir índice');},true);})();
+</script>
 </body></html>
