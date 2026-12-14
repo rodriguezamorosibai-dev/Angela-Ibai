@@ -73,7 +73,7 @@
     });
   }
   async function load(){
-    const {data,error}=await client.from("site_content").select("id,title,content,image_url,extra,position,created_at").eq("page",page).order("position",{ascending:true}).order("created_at",{ascending:true});
+    const {data,error}=await client.from("site_content").select("id,section,title,content,image_url,extra,position,created_at").eq("page",page).order("position",{ascending:true}).order("created_at",{ascending:true});
     if(error){status("No se pudo cargar el contenido: "+error.message);return;}
     const rows=data||[];
     const stateRow=rows.find(r=>r.title==="__page_editor_state_v1__");
