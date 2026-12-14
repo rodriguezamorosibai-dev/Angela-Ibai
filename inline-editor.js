@@ -45,22 +45,14 @@
     return main;
   }
   function addListComposer(){
-    if(page!=="lista"||main.querySelector(".list-edit-entry"))return;
-    const ul=main.querySelector(".list-content ul");if(!ul)return;
-    const li=document.createElement("li");li.className="list-edit-entry";
-    li.style.cssText="display:block;padding:12px 0;border:0";
-    const input=document.createElement("textarea");input.rows=2;input.maxLength=2000;input.placeholder="Escribe aquí lo que queréis hacer juntos…";input.setAttribute("aria-label","Escribir una cosa pendiente");input.style.cssText="display:block;box-sizing:border-box;width:100%;min-height:76px;padding:12px 14px;border:1px solid #b9a98c;border-radius:10px;background:#fffdf6;color:#4b3b2b;font:17px/1.45 'Cormorant Garamond',serif;resize:vertical";
-    const button=document.createElement("button");button.type="button";button.textContent="Guardar en el libro";button.style.cssText="display:block;margin:9px 0 0;padding:10px 16px;border:0;border-radius:999px;background:#71334b;color:#fff;cursor:pointer";
-    const submit=async()=>{const content=input.value.trim();if(!content){input.focus();return;}button.disabled=true;status("Guardando en el libro…");if(!db){button.disabled=false;status("No hay conexión para guardar ahora mismo.");return;}const payload={page,section:"page-special",title:null,content,position:special.length,extra:{kind:"page-special",special_type:"list-item"}};const r=await db.from("site_content").insert(payload).select().single();button.disabled=false;if(r.error){status("No se pudo guardar: "+r.error.message);return;}special.push(r.data);renderSpecial();input.value="";input.focus();status("Guardado en el libro. ♡");};
-    button.addEventListener("click",submit);input.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();submit();}});li.append(input,button);ul.appendChild(li);
+    if(page!=="lista")return;
     const right=main.querySelector("#pendingContinuation");
-    if(right&&!right.querySelector(".list-edit-entry-right")){
-      const rli=document.createElement("li");rli.className="list-edit-entry-right";rli.style.cssText="display:block;padding:12px 0;border:0;list-style:none";
-      const rinput=document.createElement("textarea");rinput.rows=3;rinput.maxLength=2000;rinput.placeholder="También puedes escribir aquí…";rinput.setAttribute("aria-label","Escribir en la página derecha");rinput.style.cssText=input.style.cssText;
-      const rbutton=document.createElement("button");rbutton.type="button";rbutton.textContent="Guardar en el libro";rbutton.style.cssText=button.style.cssText;
-      const rsubmit=async()=>{const content=rinput.value.trim();if(!content){rinput.focus();return;}rbutton.disabled=true;status("Guardando en el libro…");if(!db){rbutton.disabled=false;status("No hay conexión para guardar ahora mismo.");return;}const payload={page,section:"page-special",title:null,content,position:special.length,extra:{kind:"page-special",special_type:"list-item"}};const result=await db.from("site_content").insert(payload).select().single();rbutton.disabled=false;if(result.error){status("No se pudo guardar: "+result.error.message);return;}special.push(result.data);renderSpecial();rinput.value="";rinput.focus();status("Guardado en el libro. ♡");};
-      rbutton.addEventListener("click",rsubmit);rinput.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();rsubmit();}});rli.append(rinput,rbutton);right.appendChild(rli);
-    }
+    if(!right||right.querySelector(".list-edit-entry-right"))return;
+    const rli=document.createElement("li");rli.className="list-edit-entry-right";rli.style.cssText="display:block;padding:12px 0;border:0;list-style:none";
+    const rinput=document.createElement("textarea");rinput.rows=4;rinput.maxLength=2000;rinput.placeholder="Escribe aquí vuestros próximos planes…";rinput.setAttribute("aria-label","Escribir en la página derecha");rinput.style.cssText="display:block;box-sizing:border-box;width:100%;min-height:110px;padding:12px 14px;border:1px solid #b9a98c;border-radius:10px;background:#fffdf6;color:#4b3b2b;font:17px/1.45 'Cormorant Garamond',serif;resize:vertical";
+    const rbutton=document.createElement("button");rbutton.type="button";rbutton.textContent="Guardar en el libro";rbutton.style.cssText="display:block;margin:9px 0 0;padding:10px 16px;border:0;border-radius:999px;background:#71334b;color:#fff;cursor:pointer";
+    const rsubmit=async()=>{const content=rinput.value.trim();if(!content){rinput.focus();return;}rbutton.disabled=true;status("Guardando en el libro…");if(!db){rbutton.disabled=false;status("No hay conexión para guardar ahora mismo.");return;}const payload={page,section:"page-special",title:null,content,position:special.length,extra:{kind:"page-special",special_type:"list-item"}};const result=await db.from("site_content").insert(payload).select().single();rbutton.disabled=false;if(result.error){status("No se pudo guardar: "+result.error.message);return;}special.push(result.data);renderSpecial();rinput.value="";rinput.focus();status("Guardado en el libro. ♡");};
+    rbutton.addEventListener("click",rsubmit);rinput.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();rsubmit();}});rli.append(rinput,rbutton);right.appendChild(rli);
   }
   function renderSpecial(){
     const mount=specialMount();if(!mount)return;
