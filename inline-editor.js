@@ -64,7 +64,7 @@
   function uploadFile(file){
     return new Promise(async(resolve,reject)=>{
       if(!file){resolve("");return;}
-      if(file.size>50*1024*1024){reject(new Error("El archivo supera el límite de 50 MB."));return;}
+      if(file.size>10*1024*1024){reject(new Error("El archivo supera el límite de 10 MB."));return;}
       const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"")||"bin";
       const path="web/"+page+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
       const {error}=await client.storage.from("site-media").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||"application/octet-stream"});
@@ -141,7 +141,7 @@
     main.querySelectorAll(".ped-delete,.ped-block-tools,.ped-text-delete,.ped-image-tools").forEach(n=>n.remove());
   }
   async function saveTexts(){
-    editableTexts().forEach(el=>{state.texts[elementPath(el)]=el.innerHTML;});
+    editableTexts().forEach(el=>{state.texts[elementPath(el)]=safeMarkup(el.innerHTML);});
     const payload={page:page,title:"__page_editor_state_v1__",content:JSON.stringify(state),extra:{kind:"page-editor-state"},position:-9999};
     status("Guardando cambios…");
     const result=stateRowId?await client.from("site_content").update(payload).eq("id",stateRowId):await client.from("site_content").insert(payload).select("id").single();
@@ -149,7 +149,10 @@
     if(!stateRowId)stateRowId=result.data?.id||null;
     dirty=false;status("¡Textos y cambios guardados para los dos! ♡");
   }
-  let nativeImageEl=null;\n  function openNativeImage(img){nativeImageEl=img;openModal("image");$("pedModalTitle").textContent="Cambiar foto";$("pedTitle").value=img.alt||"";$("pedUrl").value=state.images[elementPath(img)]||img.src;}\n  function openModal(typeOrId){\n    nativeImageEl=null;
+  let nativeImageEl=null;
+  function openNativeImage(img){nativeImageEl=img;openModal("image");$("pedModalTitle").textContent="Cambiar foto";$("pedTitle").value=img.alt||"";$("pedUrl").value=state.images[elementPath(img)]||img.src;}
+  function openModal(typeOrId){
+    nativeImageEl=null;
     editingBlock=null;
     const existing=blocks.find(b=>b.id===typeOrId)||legacyRows.find(b=>b.id===typeOrId);
     if(existing){editingBlock=existing;currentType=existing.extra?.block_type||(existing.image_url?"image":existing.extra?.link_url?"link":"text");}
@@ -182,7 +185,8 @@
         else{payload.extra.media_url=uploaded;payload.extra.file_name=file.name;payload.extra.mime_type=file.type;}
       }catch(err){status("No se pudo subir el archivo: "+err.message);return;}
     }
-    if(["image","audio","video","file"].includes(currentType)&&!file&&!url&&!editingBlock?.image_url&&!editingBlock?.extra?.media_url&&!nativeImageEl){status("Selecciona un archivo o pega una URL antes de guardar.");return;}\n    if(nativeImageEl){const imageUrl=payload.image_url||uploadedNativeImageUrl||url;if(!imageUrl){status("Selecciona una foto o pega su URL.");return;}state.images[elementPath(nativeImageEl)]=imageUrl;nativeImageEl.src=imageUrl;nativeImageEl.alt=title||nativeImageEl.alt;dirty=true;closeModal();status("Foto cambiada. Pulsa «Guardar textos» para conservarla.");return;}
+    if(["image","audio","video","file"].includes(currentType)&&!file&&!url&&!editingBlock?.image_url&&!editingBlock?.extra?.media_url&&!nativeImageEl){status("Selecciona un archivo o pega una URL antes de guardar.");return;}
+    if(nativeImageEl){const imageUrl=payload.image_url||uploadedNativeImageUrl||url;if(!imageUrl){status("Selecciona una foto o pega su URL.");return;}state.images[elementPath(nativeImageEl)]=imageUrl;nativeImageEl.src=imageUrl;nativeImageEl.alt=title||nativeImageEl.alt;dirty=true;closeModal();status("Foto cambiada. Pulsa «Guardar textos» para conservarla.");return;}
     payload.position=editingBlock?.position??(blocks.length+legacyRows.length);
     status("Guardando elemento…");
     const result=editingBlock?await client.from("site_content").update(payload).eq("id",editingBlock.id).select().single():await client.from("site_content").insert(payload).select().single();
@@ -200,5 +204,5 @@
   $("pedSavePage").addEventListener("click",saveTexts);
   $("pedClose").addEventListener("click",exit);
   launch.addEventListener("click",async()=>{if(!stateRowId||!blocks.length)await load();renderBlocks();enter();});
-  load().then(renderBlocks);
+  const observer=new MutationObserver(()=>{if(active)decorateBlocks();});observer.observe(main,{childList:true,subtree:true});\n  load().then(renderBlocks);
 })();
