@@ -88,7 +88,8 @@
   function specialTools(){
     const holder=$("pedSpecialTools");if(!holder)return;
     holder.innerHTML="";
-    const cfg={lista:[["list-item","＋ Añadir a la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[["note",page==="historia"?"＋ Añadir recuerdo":"＋ Añadir texto"]];
+    if(page==="lista")return;
+    const cfg={fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[["note",page==="historia"?"＋ Añadir recuerdo":"＋ Añadir texto"]];
     cfg.forEach(([kind,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>addSpecial(kind));holder.appendChild(b);});
   }
   async function addSpecial(kind){
