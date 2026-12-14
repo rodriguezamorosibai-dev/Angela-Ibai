@@ -49,7 +49,7 @@
     mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".list-content [data-special-id]").forEach(n=>n.remove());
     special.sort((a,b)=>(a.position||0)-(b.position||0)).forEach(item=>{
       let el;
-      if(page==="lista"&&item.extra?.special_type==="list-page"){el=document.createElement("div");el.className="list-added-text";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".list-content")?.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
+      if(page==="lista"&&item.extra?.special_type==="book-text"){el=document.createElement("article");el.className="book-writing-entry";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".book-writing-content")?.appendChild(el);return;}else if(page==="lista"&&item.extra?.special_type==="list-page"){el=document.createElement("div");el.className="list-added-text";const h=document.createElement("h3");h.textContent=item.title||"";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);main.querySelector(".list-content")?.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
       else if(page==="fechas"){
         el=document.createElement("article");el.className="milestone";
         const date=document.createElement("div");date.className="milestone-date";
@@ -75,10 +75,11 @@
       el.dataset.specialId=item.id;if(!(page==="lista"&&item.extra?.special_type==="list-page"))mount.appendChild(el);
     });
   }
+  const bookWriteButton=$("bookWriteButton");if(bookWriteButton)bookWriteButton.addEventListener("click",()=>addSpecial("book-text"));
   function specialTools(){
     const holder=$("pedSpecialTools");if(!holder)return;
     holder.innerHTML="";
-    const cfg={lista:[["list-item","＋ Añadir a la lista"],["list-page","＋ Añadir texto bajo la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[["note",page==="historia"?"＋ Añadir recuerdo":"＋ Añadir texto"]];
+    const cfg={lista:[["list-item","＋ Añadir a la lista"],["book-text","＋ Escribir en el libro"],["list-page","＋ Añadir texto bajo la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[["note",page==="historia"?"＋ Añadir recuerdo":"＋ Añadir texto"]];
     cfg.forEach(([kind,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>addSpecial(kind));holder.appendChild(b);});
   }
   async function addSpecial(kind){
