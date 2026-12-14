@@ -46,7 +46,7 @@
   }
   function renderSpecial(){
     const mount=specialMount();if(!mount)return;
-    mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());
+    mount.querySelectorAll("[data-special-id]").forEach(n=>n.remove());main.querySelectorAll(".book-page:nth-child(2) [data-special-id]").forEach(n=>n.remove());
     special.sort((a,b)=>(a.position||0)-(b.position||0)).forEach(item=>{
       let el;
       if(page==="lista"&&item.extra?.special_type==="list-page"){const right=main.querySelector(".book-page:nth-child(2)");if(!right)return;el=document.createElement("div");el.className="list-content list-page-content";const h=document.createElement("h2");h.textContent=item.title||"Más planes";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);right.appendChild(el);}else if(page==="lista"){el=document.createElement("li");el.textContent=item.content||item.title||"";}
