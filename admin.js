@@ -3,40 +3,20 @@
   const SUPABASE_KEY = "sb_publishable_HWKmi1__RY87vnhbQ4IFOA_2ACVK92D";
   const client = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
   const $ = id => document.getElementById(id);
-  const loginPanel=$('loginPanel'),editorPanel=$('editorPanel'),loginForm=$('loginForm'),contentForm=$('contentForm');
-  if(!client){$('loginStatus').textContent='No se ha podido cargar el acceso. Recarga la página.';return;}
-  const username='Angela/Ibai';
-  const email='rodriguezamorosibai@gmail.com';
+  const contentForm=$('contentForm');
+  if(!client){$('editorStatus').textContent='No se ha podido cargar el editor. Recarga la página.';return;}
   let entries=[];
   const pageNames={inicio:'Inicio',historia:'Historia',galeria:'Galería',cartas:'Cartas',lugares:'Lugares',fechas:'Fechas',suenos:'Sueños',casa:'Casa',lista:'Lista',bote:'Bote'};
   function status(message){$('editorStatus').textContent=message;}
   function resetForm(){contentForm.reset();$('entryId').value='';$('formHeading').textContent='Añadir contenido';$('saveButton').textContent='GUARDAR EN LA WEB';$('cancelEdit').classList.add('admin-hidden');}
-  async function checkAdmin(){
-    const {data:{session}}=await client.auth.getSession();
-    if(!session){loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');return;}
-    const {data,error}=await client.from('admin_users').select('username').eq('user_id',session.user.id).maybeSingle();
-    if(error||!data){await client.auth.signOut();loginPanel.classList.remove('admin-hidden');editorPanel.classList.add('admin-hidden');$('loginStatus').textContent='Esta cuenta no tiene permisos de administración.';return;}
-    loginPanel.classList.add('admin-hidden');editorPanel.classList.remove('admin-hidden');
-    await loadEntries();
-  }
-  loginForm.addEventListener('submit',async e=>{
-    e.preventDefault();$('loginStatus').textContent='Comprobando acceso…';
-    const typed=$('loginUser').value.trim().toLowerCase();
-    if(typed!==username.toLowerCase()&&typed!==email.toLowerCase()){$('loginStatus').textContent='El usuario no es correcto.';return;}
-    const {error}=await client.auth.signInWithPassword({email,password:$('loginPassword').value});
-    if(error){$('loginStatus').textContent='No se ha podido entrar. Comprueba el usuario y la contraseña.';return;}
-    $('loginPassword').value='';$('loginStatus').textContent='';await checkAdmin();
-  });
-  $('logoutButton').addEventListener('click',async()=>{await client.auth.signOut();resetForm();await checkAdmin();});
   async function loadEntries(){
     status('Cargando contenido…');
     const {data,error}=await client.from('site_content').select('*').order('page').order('position').order('created_at');
     if(error){status('No se pudo cargar el contenido: '+error.message);return;}
-    entries=data||[];renderEntries();status(entries.length?'Cambios compartidos guardados en la nube.':'Todavía no habéis añadido contenido.'); 
+    entries=data||[];renderEntries();status(entries.length?'Cambios guardados y compartidos.':'Todavía no habéis añadido contenido.');
   }
   function renderEntries(){
-    const filter=$('filterPage').value;
-    const list=$('entriesList');list.replaceChildren();
+    const filter=$('filterPage').value,list=$('entriesList');list.replaceChildren();
     const visible=entries.filter(item=>!filter||item.page===filter);
     if(!visible.length){const p=document.createElement('p');p.textContent='No hay contenido guardado en esta página todavía.';list.appendChild(p);return;}
     visible.forEach(item=>{
@@ -84,5 +64,5 @@
     await loadEntries();status('Contenido borrado de la web.');
   }
   $('filterPage').addEventListener('change',renderEntries);
-  checkAdmin();
+  loadEntries();
 })();
