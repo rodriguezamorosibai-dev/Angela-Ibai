@@ -42,7 +42,7 @@
     if(page==="lista")return main.querySelector(".list-content ul");
     if(page==="fechas")return main.querySelector(".milestone-list");
     if(page==="lugares")return main.querySelector(".distance-card");
-    return null;
+    return main;
   }
   function renderSpecial(){
     const mount=specialMount();if(!mount)return;
@@ -62,6 +62,8 @@
         const h=document.createElement("h3");h.textContent=item.title||"Un día especial";
         const p=document.createElement("p");p.textContent=item.content||"";
         copy.append(ico,h,p);el.append(date,copy);
+      } else if(item.extra?.special_type==="note"){
+        el=document.createElement("article");el.className="shared-content-card";el.style.cssText="margin:22px auto;max-width:760px;padding:20px;border:1px solid #d6a5bb66;border-radius:16px;background:#1a101acc;color:#f8e9ed;text-align:left";const h=document.createElement("h3");h.textContent=item.title||"Una nota para nosotros";const p=document.createElement("p");p.textContent=item.content||"";el.append(h,p);
       } else {
         el=document.createElement("article");el.className="shared-content-card";
         el.style.cssText="margin:22px auto 0;max-width:760px;padding:20px;border:1px solid #d6a5bb66;border-radius:16px;background:#1a101acc;color:#f8e9ed;text-align:left";
@@ -76,7 +78,7 @@
   function specialTools(){
     const holder=$("pedSpecialTools");if(!holder)return;
     holder.innerHTML="";
-    const cfg={lista:[["list-item","＋ Añadir a la lista"],["list-page","＋ Añadir texto bajo la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[];
+    const cfg={lista:[["list-item","＋ Añadir a la lista"],["list-page","＋ Añadir texto bajo la lista"]],fechas:[["date","＋ Añadir fecha"]],lugares:[["place","＋ Añadir lugar"]]}[page]||[["note",page==="historia"?"＋ Añadir recuerdo":"＋ Añadir texto"]];
     cfg.forEach(([kind,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>addSpecial(kind));holder.appendChild(b);});
   }
   async function addSpecial(kind){
@@ -84,6 +86,7 @@
     if(kind==="list-item"){content=prompt("¿Qué cosa queréis añadir a la lista?");if(content===null||!content.trim())return;}
     else if(kind==="list-page"){title=prompt("Título de la siguiente hoja (opcional):")||"";content=prompt("Escribe el texto para la siguiente hoja:");if(content===null||!content.trim())return;extra.page_number=2;}
     else if(kind==="date"){title=prompt("¿Qué momento queréis recordar?");if(title===null||!title.trim())return;const date=prompt("Fecha (por ejemplo: 14|AGOSTO|2027). Día|MES|AÑO:")||"";content=prompt("Añade una pequeña descripción (opcional):")||"";extra.date=date;}
+    else if(kind==="note"){title=prompt("Título (opcional):")||"";content=prompt("¿Qué quieres añadir a esta página?");if(content===null||!content.trim())return;}
     else if(kind==="place"){title=prompt("Nombre del lugar:");if(title===null||!title.trim())return;content=prompt("¿Por qué es especial o qué queréis hacer allí?")||"";const url=prompt("Enlace de Google Maps (opcional):")||"";if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw 0;extra.place_url=u.href;}catch{status("El enlace no es válido.");return;}}}
     const payload={page,section:"page-special",title:title||null,content:content||null,position,extra};
     status("Guardando…");const r=await db.from("site_content").insert(payload).select().single();
