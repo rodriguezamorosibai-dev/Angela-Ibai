@@ -55,7 +55,7 @@
     if(uploaded){if(type==="image")payload.image_url=uploaded;else{payload.extra.media_url=uploaded;payload.extra.file_name=file.name;payload.extra.mime_type=file.type;}}
     if(["image","audio","video","file"].includes(type)&&!uploaded&&!url&&!editing?.image_url&&!editing?.extra?.media_url){status("Selecciona un archivo o pega una URL.");return;}
     payload.position=editing?.position??(blocks.length+legacy.length);
-    status("Guardando elemento…");const r=editing?await db.from("site_content").update(payload).eq("id",editing.id).select().single():await db.from("site_content").insert(payload).select().single();if(r.error){status("No se pudo guardar: "+r.error.message);return;}if(editing){blocks=blocks.filter(b=>b.id!==editing.id);legacy=legacy.filter(b=>b.id!==editing.id);}blocks.push(r.data);closeModal();renderBlocks();status("Elemento guardado. ♡");
+    status("Guardando elemento…");const r=editing?await db.from("site_content").update(payload).eq("id",editing.id).select().single():await db.from("site_content").insert(payload).select().single();if(r.error){status("No se pudo guardar: "+r.error.message);return;}if(editing){blocks=blocks.filter(b=>b.id!==editing.id);legacy=legacy.filter(b=>b.id!==editing.id);main.querySelector('[data-shared-id="'+editing.id+'"]')?.remove();}blocks.push(r.data);closeModal();renderBlocks();status("Elemento guardado. ♡");
   });
   $("pedCancel").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
   dock.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.add)));
