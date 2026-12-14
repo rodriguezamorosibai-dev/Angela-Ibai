@@ -20,7 +20,7 @@ body[data-page="casa"]{background:#09090b url('assets/fondo.svg') center/cover f
 </head>
 <body data-page="casa">
 <header class="topbar"><a class="brand" href="index.html">I <span>♡</span> Á</a><nav id="siteNavigation">
-<a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="casa.html" data-page="casa">Casa</a><a href="lista.html" data-page="lista">Lista</a><a href="bote.html" data-page="bote">Bote</a><a href="admin.html">Admin</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
+<a href="index.html" data-page="inicio">Inicio</a><a href="historia.html" data-page="historia">Historia</a><a href="galeria.html" data-page="galeria">Galería</a><a href="cartas.html" data-page="cartas">Cartas</a><a href="lugares.html" data-page="lugares">Lugares</a><a href="fechas.html" data-page="fechas">Fechas</a><a href="suenos.html" data-page="suenos">Sueños</a><a href="casa.html" data-page="casa">Casa</a><a href="lista.html" data-page="lista">Lista</a><a href="bote.html" data-page="bote">Bote</a></nav><button class="heart" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Abrir índice">♡</button></header>
 <main class="casa-wrap">
 <section class="casa-stage"><div id="casa3d" aria-label="Villa mediterránea 3D interactiva"></div>
 </section>
@@ -192,4 +192,6 @@ for(const g of [lower,upper])g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.rec
 function animate(){requestAnimationFrame(animate);orbit.update();renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="public-content.js?v=editoruploads20261214"></script>
 </body></html>
