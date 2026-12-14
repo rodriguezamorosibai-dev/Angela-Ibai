@@ -31,7 +31,7 @@ body[data-page="lista"]{background:radial-gradient(ellipse at 50% 35%,#25334a 0%
 .book-cover .cover-content{backface-visibility:hidden}
 .book-cover:before,.book-cover:after{backface-visibility:hidden}
 .open-hint{margin:12px 0 0;color:#d7c8b1;font:italic 17px 'Cormorant Garamond',serif;transition:opacity .4s}
-.book.open+.open-hint{opacity:0}
+.book.open+.open-hint{opacity:1}
 @media(max-width:650px){.lista-wrap{margin-top:22px}.book-stage{height:620px;width:100%;overflow:hidden}.book{width:44vw;height:540px}.book.open{transform:translateX(-50%)}.book-inside{width:200%;}.book.open .book-inside{transform:scaleX(1)}.book-cover:before{inset:13px}.cover-content{padding-left:30px;padding-right:15px;gap:11px}.cover-title{font-size:clamp(29px,8vw,38px)}.cover-small{font-size:8px;letter-spacing:2px}.cover-bottom{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.book-cover{transition:none}}
 </style>
@@ -57,7 +57,7 @@ body[data-page="lista"]{background:radial-gradient(ellipse at 50% 35%,#25334a 0%
 <footer>Ibai &amp; Ángela ♥</footer>
 <script src="app.js?v=editorlibre20261214"></script>
 <script>
-(()=>{const book=document.getElementById('pendingBook'),cover=document.getElementById('bookCover');cover.addEventListener('click',()=>{const isOpen=book.classList.toggle('open');cover.setAttribute('aria-label',isOpen?'Cerrar el libro rojo':'Abrir el libro rojo');document.getElementById('openHint').textContent=isOpen?'':'Pulsa el libro para abrirlo';});})();
+(()=>{const book=document.getElementById('pendingBook'),cover=document.getElementById('bookCover'),inside=book.querySelector('.book-inside'),hint=document.getElementById('openHint');const setOpen=isOpen=>{book.classList.toggle('open',isOpen);cover.setAttribute('aria-label',isOpen?'Cerrar el libro rojo':'Abrir el libro rojo');hint.textContent=isOpen?'Pulsa una página para cerrar el libro':'Pulsa el libro para abrirlo';};cover.addEventListener('click',()=>setOpen(!book.classList.contains('open')));inside.addEventListener('click',()=>{if(book.classList.contains('open'))setOpen(false);});})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="public-content.js?v=editoruploads20261214"></script>
