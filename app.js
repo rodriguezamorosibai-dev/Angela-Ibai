@@ -15,27 +15,26 @@ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.page===page)a.classL
  for(let i=0;i<3;i++)setTimeout(()=>spawn(i===1?'dot':'heart'),i*1900);
  setInterval(()=>spawn(Math.random()<.42?'heart':'dot'),1900);
 })();
-/* Índice desplegable: inicialización segura en todas las páginas */
+/* Índice desplegable: prioridad máxima y activación directa */
 (()=>{
  const init=()=>{
   const header=document.querySelector('.topbar');
-  const toggle=header?.querySelector('.heart');
+  const toggle=header?.querySelector('button.heart');
   const nav=document.getElementById('siteNavigation');
-  if(!header||!toggle||!nav||toggle.dataset.menuReady==='true')return;
-  toggle.dataset.menuReady='true';
+  if(!header||!toggle||!nav)return;
   const close=()=>{
    header.classList.remove('menu-open');
    toggle.setAttribute('aria-expanded','false');
    toggle.setAttribute('aria-label','Abrir índice');
   };
-  toggle.addEventListener('click',event=>{
+  toggle.onclick=event=>{
    event.preventDefault();
    event.stopPropagation();
    const open=!header.classList.contains('menu-open');
    header.classList.toggle('menu-open',open);
    toggle.setAttribute('aria-expanded',String(open));
    toggle.setAttribute('aria-label',open?'Cerrar índice':'Abrir índice');
-  });
+  };
   nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
   document.addEventListener('keydown',event=>{if(event.key==='Escape')close()});
   document.addEventListener('pointerdown',event=>{if(!header.contains(event.target))close()});
@@ -43,7 +42,6 @@ document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.page===page)a.classL
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
  else init();
 })();
-
 
 /* Acceso flotante al editor privado desde cualquier apartado */
 (()=> {
