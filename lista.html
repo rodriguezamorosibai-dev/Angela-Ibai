@@ -60,5 +60,5 @@ body[data-page="lista"]{min-height:100vh}
 (()=>{const book=document.getElementById('pendingBook'),cover=document.getElementById('bookCover'),inside=book.querySelector('.book-inside'),hint=document.getElementById('openHint');const setOpen=isOpen=>{book.classList.toggle('open',isOpen);cover.setAttribute('aria-label',isOpen?'Cerrar el libro rojo':'Abrir el libro rojo');hint.textContent=isOpen?'Pulsa una página para cerrar el libro':'Pulsa el libro para abrirlo';};cover.addEventListener('click',()=>setOpen(!book.classList.contains('open')));inside.addEventListener('click',()=>{if(book.classList.contains('open'))setOpen(false);});})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="public-content.js?v=fullbuilder20261214"></script>
-<script src="inline-editor.js?v=fullbuilder20261214"></script></body></html>
+<script src="public-content.js?v=fullbuilder2_20261214"></script>
+<script src="inline-editor.js?v=fullbuilder2_20261214"></script></body></html>
