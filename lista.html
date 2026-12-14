@@ -16,15 +16,15 @@ body[data-page="lista"]{background:radial-gradient(ellipse at 50% 35%,#25334a 0%
 .book-inside:before{content:"";position:absolute;left:50%;top:12px;bottom:12px;width:2px;background:#b9a78966;box-shadow:3px 0 8px #6c563533}
 .book-page{width:50%;height:100%;position:relative}
 .list-content{padding:42px 38px 30px 48px;box-sizing:border-box;color:#4b3b2b;background:linear-gradient(90deg,#f8f0df,#fff9eb)}.list-content h2{font:600 34px/1.05 'Cormorant Garamond',serif;text-align:center;color:#263d5b;margin:4px 0 25px;padding-bottom:13px;border-bottom:1px solid #bca77f}.list-content ul{list-style:none;padding:0;margin:0}.list-content li{font:500 19px/1.45 'Cormorant Garamond',serif;padding:5px 0 5px 22px;position:relative;border-bottom:1px dashed #b9a98c88}.list-content li:before{content:"♡";position:absolute;left:0;top:7px;color:#a47769;font-size:13px}@media(max-width:650px){.list-content{padding:30px 18px 22px 26px}.list-content h2{font-size:27px;margin-bottom:18px}.list-content li{font-size:16px;line-height:1.35;padding:4px 0 4px 18px}}
-.book-cover{position:absolute;z-index:3;inset:0 auto 0 0;width:100%;height:100%;border-radius:8px 15px 15px 8px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.72,.15,1);cursor:pointer;background:linear-gradient(135deg,#203f68,#102746 48%,#0b1c34);border:1px solid #b08a4d;box-shadow:inset 0 0 0 7px #183456,inset 0 0 0 9px #b08a4d,inset 12px 0 22px #ffffff12,7px 5px 15px #0007;display:flex;align-items:center;justify-content:center;text-align:center;color:#f1d59a}
-.book-cover:before{content:"";position:absolute;inset:20px;border:1px solid #c9a96f;border-radius:5px;box-shadow:inset 0 0 0 4px #ffffff08}
+.book-cover{position:absolute;z-index:3;inset:0 auto 0 0;width:100%;height:100%;border-radius:8px 15px 15px 8px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.72,.15,1);cursor:pointer;background:linear-gradient(135deg,#8b2945,#641b32 48%,#3b1020);border:1px solid #d49aa9;box-shadow:inset 0 0 0 7px #74213a,inset 0 0 0 9px #d49aa9,inset 12px 0 22px #ffffff12,7px 5px 15px #0007;display:flex;align-items:center;justify-content:center;text-align:center;color:#f1d59a}
+.book-cover:before{content:"";position:absolute;inset:20px;border:1px solid #e1b5c1;border-radius:5px;box-shadow:inset 0 0 0 4px #ffffff08}
 .book-cover:after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,#ffffff05 0 1px,transparent 1px 5px);pointer-events:none}
 .cover-spine{position:absolute;left:13px;top:0;bottom:0;width:20px;border-left:1px solid #d5b77d66;border-right:1px solid #d5b77d44;background:linear-gradient(90deg,#07172b88,#ffffff0a,#07172b55)}
 .cover-content{position:relative;z-index:1;padding:20px 24px 20px 34px;display:flex;flex-direction:column;align-items:center;gap:13px}
-.cover-small{font:500 10px 'DM Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#dfc58f}
-.cover-ornament{font:34px 'Cormorant Garamond',serif;color:#e3c58a;line-height:1}
-.cover-title{font:600 clamp(34px,4.8vw,48px)/.95 'Cormorant Garamond',serif;letter-spacing:1px;text-shadow:0 2px 3px #0008;color:#f4dfb2}
-.cover-bottom{font:italic 16px 'Cormorant Garamond',serif;color:#d7c39d;margin-top:8px}
+.cover-small{font:500 10px 'DM Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f0c4d0}
+.cover-ornament{font:34px 'Cormorant Garamond',serif;color:#f0c4d0;line-height:1}
+.cover-title{font:600 clamp(34px,4.8vw,48px)/.95 'Cormorant Garamond',serif;letter-spacing:1px;text-shadow:0 2px 3px #0008;color:#ffe5ec}
+.cover-bottom{font:italic 16px 'Cormorant Garamond',serif;color:#f0c4d0;margin-top:8px}
 .book.open{transform:translateX(-50%)}
 .book.open .book-inside{transform:scaleX(1)}
 .book.open .book-cover{transform:rotateY(-180deg);pointer-events:none;backface-visibility:hidden}
@@ -47,17 +47,17 @@ body[data-page="lista"]{background:radial-gradient(ellipse at 50% 35%,#25334a 0%
 <section class="book-stage" aria-label="Libro de cosas pendientes">
 <div class="book" id="pendingBook">
 <div class="book-inside"><section class="book-page list-content" aria-label="Primera página: cosas pendientes"><h2>Cosas pendientes</h2><ul><li>Cazar gamusinos</li><li>Foto espalda y uñas</li><li>Pinchito y piti</li><li>Bíceps y nocilla</li><li>Entrenar juntos</li><li>Llaves BJJ</li><li>Uñas</li><li>100 días de racha</li><li>Cable y enchufe</li><li>Hacernos fotos</li></ul></section><section class="book-page" aria-label="Segunda página"></section></div>
-<button class="book-cover" id="bookCover" type="button" aria-label="Abrir el libro azul">
+<button class="book-cover" id="bookCover" type="button" aria-label="Abrir el libro rojo">
 <span class="cover-spine"></span><span class="cover-content"><span class="cover-small">Ibai &amp; Ángela · Nuestro libro</span><span class="cover-ornament">✧</span><span class="cover-title">Cosas<br>pendientes</span><span class="cover-ornament">— ♡ —</span><span class="cover-bottom">Planes que esperan por nosotros</span></span>
 </button>
 </div>
 <p class="open-hint" id="openHint">Pulsa el libro para abrirlo</p>
 </section>
 </main>
-<footer>Hecho con ♥ para guardar lo nuestro · Ibai &amp; Ángela</footer>
+<footer>Ibai &amp; Ángela ♥</footer>
 <script src="app.js?v=editorlibre20261214"></script>
 <script>
-(()=>{const book=document.getElementById('pendingBook'),cover=document.getElementById('bookCover');cover.addEventListener('click',()=>{const isOpen=book.classList.toggle('open');cover.setAttribute('aria-label',isOpen?'Cerrar el libro azul':'Abrir el libro azul');document.getElementById('openHint').textContent=isOpen?'':'Pulsa el libro para abrirlo';});})();
+(()=>{const book=document.getElementById('pendingBook'),cover=document.getElementById('bookCover');cover.addEventListener('click',()=>{const isOpen=book.classList.toggle('open');cover.setAttribute('aria-label',isOpen?'Cerrar el libro rojo':'Abrir el libro rojo');document.getElementById('openHint').textContent=isOpen?'':'Pulsa el libro para abrirlo';});})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="public-content.js?v=editoruploads20261214"></script>
